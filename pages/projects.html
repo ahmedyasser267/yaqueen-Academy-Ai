@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مشاريع AI Kids Masterclass — مشاريع مصغّرة من الجلسات 1-5 ومشروع التخرج النهائي">
+  <meta name="keywords" content="مشاريع AI, Yeqeen Academy, مشروع تخرج, تطبيق عملي">
+  <meta name="author" content="Yeqeen Academy">
+  <meta property="og:title" content="المشاريع | Yeqeen Academy — AI Kids Masterclass">
+  <meta property="og:description" content="طبّق اللي اتعلّمته في مشاريع عملية — من بطاقة AI لمشروع تخرج شامل">
+  <meta property="og:type" content="website">
+  <title>المشاريع | Yeqeen Academy — AI Kids Masterclass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23D60000' rx='20' width='100' height='100'/><text y='68' x='50' text-anchor='middle' font-size='55' fill='white' font-family='Arial' font-weight='bold'>Y</text></svg>">
+</head>
+<body>
+
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">Yeqeen Academy</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <p style="color:var(--text-muted);font-size:0.9rem;">جاري التحميل...</p>
+  </div>
+
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-label="بحث">
+    <div class="search-box">
+      <input type="search" id="search-input" class="search-input" placeholder="ابحث عن جلسة أو درس..." aria-label="بحث في الدروس" autocomplete="off">
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <header class="navbar" role="banner">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo" aria-label="Yeqeen Academy الصفحة الرئيسية">
+        <div class="logo-mark">Y</div>
+        <div class="logo-text">
+          Yeqeen Academy
+          <span>AI Kids Masterclass</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="../index.html">الرئيسية</a>
+        <a href="about.html">عن الدورة</a>
+        <a href="instructor.html">المدرّس</a>
+        <a href="sessions.html">الجلسات</a>
+        <a href="projects.html" class="active">المشاريع</a>
+        <a href="resources.html">المصادر</a>
+        <a href="faq.html">الأسئلة</a>
+        <a href="contact.html">تواصل</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-action="open-search" aria-label="بحث" title="بحث (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" data-action="toggle-theme" aria-label="الوضع الداكن"></button>
+        <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="قائمة الموبايل">
+    <a href="../index.html">الرئيسية</a>
+    <a href="about.html">عن الدورة</a>
+    <a href="instructor.html">المدرّس</a>
+    <a href="sessions.html">الجلسات</a>
+    <a href="projects.html" class="active">المشاريع</a>
+    <a href="resources.html">المصادر</a>
+    <a href="faq.html">الأسئلة الشائعة</a>
+    <a href="contact.html">تواصل معنا</a>
+  </nav>
+
+  <main>
+    <section class="page-hero" aria-labelledby="projects-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <a href="../index.html">الرئيسية</a>
+          <span class="sep">/</span>
+          <span>المشاريع</span>
+        </nav>
+        <h1 id="projects-title">المشاريع</h1>
+        <p>طبّق اللي اتعلّمته في مشاريع عملية — كل جلسة فيها مشروع مصغّر، وفي الآخر مشروع تخرج شامل.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="mini-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">مشاريع الجلسات 1–5</span>
+          <h2 class="section-title" id="mini-title">المشاريع المصغّرة</h2>
+          <p class="section-desc">مشاريع صغيرة تطبّق فيها مهارات كل جلسة — متاحة دلوقتي في الإصدار التجريبي.</p>
+        </div>
+
+        <div class="activity-grid reveal">
+          <article class="activity-card">
+            <div class="act-num">1</div>
+            <h3 style="font-weight:800;margin-bottom:8px;">بطاقة «أنا وAI»</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;">
+              <strong>الجلسة 1 — مقدمة في الذكاء الاصطناعي</strong>
+            </p>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;">
+              اعمل بطاقة شخصية (Poster) بتوضّح: إيه اللي فهمته عن AI، 3 استخدامات آمنة للذكاء الاصطناعي،
+              و3 حاجات ممنوع تعملها. ممكن ترسمها بإيدك أو تستخدم Canva.
+            </p>
+            <div class="skills-list" style="margin-bottom:16px;">
+              <span class="skill-chip">AI Basics</span>
+              <span class="skill-chip">الأمان</span>
+            </div>
+            <a href="../sessions/session-1.html" class="btn btn-primary btn-sm">ابدأ الجلسة 1</a>
+          </article>
+
+          <article class="activity-card">
+            <div class="act-num">2</div>
+            <h3 style="font-weight:800;margin-bottom:8px;">مساعد ChatGPT الشخصي</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;">
+              <strong>الجلسة 2 — ChatGPT Masterclass</strong>
+            </p>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;">
+              أنشئ Project في ChatGPT باسم «مساعدي الدراسي» — ضيف تعليمات مخصصة، جرّب Memory وVoice،
+              واكتب 5 Prompts مختلفة لمهام: تلخيص، شرح، أسئلة تدريبية، ترجمة، وإبداع.
+            </p>
+            <div class="skills-list" style="margin-bottom:16px;">
+              <span class="skill-chip">ChatGPT</span>
+              <span class="skill-chip">Projects</span>
+              <span class="skill-chip">Prompts</span>
+            </div>
+            <a href="../sessions/session-2.html" class="btn btn-primary btn-sm">ابدأ الجلسة 2</a>
+          </article>
+
+          <article class="activity-card">
+            <div class="act-num">3</div>
+            <h3 style="font-weight:800;margin-bottom:8px;">مقارنة الأدوات</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;">
+              <strong>الجلسة 3 — اختيار أداة الذكاء الاصطناعي</strong>
+            </p>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;">
+              اسأل نفس السؤال على ChatGPT وGemini وClaude وPerplexity — قارن الإجابات في جدول:
+              أي أداة أدق؟ أي واحدة أسرع؟ أي واحدة أنسب للبحث؟ اكتب توصيتك النهائية.
+            </p>
+            <div class="skills-list" style="margin-bottom:16px;">
+              <span class="skill-chip">Gemini</span>
+              <span class="skill-chip">Claude</span>
+              <span class="skill-chip">Perplexity</span>
+            </div>
+            <a href="../sessions/session-3.html" class="btn btn-primary btn-sm">ابدأ الجلسة 3</a>
+          </article>
+
+          <article class="activity-card">
+            <div class="act-num">4</div>
+            <h3 style="font-weight:800;margin-bottom:8px;">معرض الصور AI</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;">
+              <strong>الجلسة 4 — توليد الصور</strong>
+            </p>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;">
+              ولّد 4 صور بموضوع واحد (مثلاً: «مدينة المستقبل») باستخدام أدوات مختلفة — Midjourney أو Leonardo
+              أو Ideogram. قارن النتائج واختار الأفضل. اعمل Gallery صغيرة وشاركها مع صحابك.
+            </p>
+            <div class="skills-list" style="margin-bottom:16px;">
+              <span class="skill-chip">Midjourney</span>
+              <span class="skill-chip">Leonardo</span>
+              <span class="skill-chip">Ideogram</span>
+            </div>
+            <a href="../sessions/session-4.html" class="btn btn-primary btn-sm">ابدأ الجلسة 4</a>
+          </article>
+
+          <article class="activity-card">
+            <div class="act-num">5</div>
+            <h3 style="font-weight:800;margin-bottom:8px;">فيديو AI قصير</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;">
+              <strong>الجلسة 5 — توليد الفيديو</strong>
+            </p>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;">
+              اعمل فيديو قصير (5–15 ثانية) بـ Runway أو Pika — من صورة أو من نص.
+              الموضوع: «يوم في حياتي مع AI» أو أي فكرة إبداعية. أضف موسيقى خلفية لو حابب.
+            </p>
+            <div class="skills-list" style="margin-bottom:16px;">
+              <span class="skill-chip">Runway</span>
+              <span class="skill-chip">Pika</span>
+              <span class="skill-chip">Kling</span>
+            </div>
+            <a href="../sessions/session-5.html" class="btn btn-primary btn-sm">ابدأ الجلسة 5</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="grad-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">الجلسة 12 — قريبًا</span>
+          <h2 class="section-title" id="grad-title">مشروع التخرج</h2>
+          <p class="section-desc">المشروع النهائي اللي هتجمع فيه كل مهاراتك — هيتضاف مع الجلسة 12 في الإصدار الكامل.</p>
+        </div>
+
+        <div class="project-box reveal">
+          <h3 style="font-size:1.3rem;font-weight:900;margin-bottom:12px;color:var(--primary);">🎓 مشروع «Portfolio AI الخاص بي»</h3>
+          <p style="color:var(--text-muted);margin-bottom:16px;">
+            في نهاية الدورة الكاملة، هتعمل مشروع تخرج شامل يعرض كل اللي اتعلّمته. المشروع ده هيكون Portfolio
+            (معرض أعمال) شخصي بيورّي مهاراتك في الذكاء الاصطناعي — زي المحترفين بيعملوا.
+          </p>
+          <h4 style="font-weight:800;margin-bottom:8px;">إيه اللي هيكون في المشروع؟</h4>
+          <ul style="color:var(--text-muted);margin-bottom:20px;padding-right:20px;">
+            <li style="margin-bottom:8px;"><strong>صفحة تعريف:</strong> من أنا، ليه اتعلّمت AI، وإيه أهدافي</li>
+            <li style="margin-bottom:8px;"><strong>معرض صور:</strong> 6–10 صور ولّدتها بأدوات مختلفة (Midjourney، Leonardo، Ideogram)</li>
+            <li style="margin-bottom:8px;"><strong>فيديو قصير:</strong> فيديو 30–60 ثانية بـ Runway أو Pika يعرض موضوع اخترته</li>
+            <li style="margin-bottom:8px;"><strong>مقال أو قصة:</strong> نص كتبته بمساعدة ChatGPT أو Claude — مع ذكر إن AI ساعد</li>
+            <li style="margin-bottom:8px;"><strong>تصميم:</strong> بوستر أو عرض تقديمي بـ Canva AI أو Adobe Express</li>
+            <li style="margin-bottom:8px;"><strong>قسم الأمان:</strong> 5 قواعد ذهبية لاستخدام AI بأمان — اللي اتعلّمتها في الدورة</li>
+          </ul>
+          <h4 style="font-weight:800;margin-bottom:8px;">معايير التقييم</h4>
+          <p style="color:var(--text-muted);margin-bottom:16px;">
+            المشروع بيتقيّم على: الإبداع، التنوّع في الأدوات، جودة الـ Prompts، الالتزام بقواعد الأمان،
+            والعرض النهائي. مش محتاج تكون perfect — المهم تورّينا إنك فهمت وتطبّقت.
+          </p>
+          <div class="session-meta">
+            <span class="tag tag-hard">متقدّم</span>
+            <span class="tag">⏱ 90 دقيقة</span>
+            <span class="tag" style="background:var(--warning-soft);color:#C17900;border-color:transparent;">🔒 الجلسة 12 — قريبًا</span>
+          </div>
+        </div>
+
+        <div class="challenge-box reveal" style="margin-top:24px;">
+          <h4 style="font-weight:800;margin-bottom:8px;color:#C17900;">💡 تحدي مبكر (اختياري)</h4>
+          <p style="color:var(--text-muted);margin:0;">
+            لو خلّصت الجلسات 1–5، جرّب تبدأ Draft لمشروع التخرج: اجمع صورك وفيديوهاتك في مجلد واحد،
+            واكتب فقرة «من أنا» — لما الجلسة 12 تنزل، هتكون جاهز!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="ابدأ مشروعك">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2>ابدأ أول مشروع ليك</h2>
+          <p>المشروع المصغّر في الجلسة 1 — بطاقة «أنا وAI» — هتأسّسك على الأمان والأساسيات.</p>
+          <a href="../sessions/session-1.html" class="btn btn-lg">ابدأ الجلسة 1</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo" style="margin-bottom:16px;">
+            <div class="logo-mark">Y</div>
+            <div class="logo-text">Yeqeen Academy<span>AI Kids Masterclass</span></div>
+          </a>
+          <p>منصة تعليمية احترافية لتعلّم الذكاء الاصطناعي من الصفر للاحتراف — لطلاب السن من 10 إلى 16 سنة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>التنقل</h4>
+          <a href="../index.html">الرئيسية</a>
+          <a href="about.html">عن الدورة</a>
+          <a href="sessions.html">الجلسات</a>
+          <a href="projects.html">المشاريع</a>
+        </div>
+        <div class="footer-col">
+          <h4>التعلم</h4>
+          <a href="../sessions/session-1.html">الجلسة 1</a>
+          <a href="../sessions/session-2.html">الجلسة 2</a>
+          <a href="resources.html">المصادر</a>
+          <a href="faq.html">الأسئلة الشائعة</a>
+        </div>
+        <div class="footer-col">
+          <h4>تواصل</h4>
+          <a href="contact.html">اتصل بنا</a>
+          <a href="instructor.html">المدرّس</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Yeqeen Academy. جميع الحقوق محفوظة.</span>
+        <span>تعلّم الذكاء الاصطناعي من الصفر للاحتراف</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

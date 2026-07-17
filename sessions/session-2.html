@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الجلسة 2 — ChatGPT Masterclass | Yeqeen Academy AI Kids Masterclass">
+  <meta name="keywords" content="ChatGPT, Prompt, Projects, Memory, Voice Mode, Yeqeen Academy">
+  <meta name="author" content="Yeqeen Academy">
+  <title>الجلسة 2 — ChatGPT Masterclass | Yeqeen Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23D60000' rx='20' width='100' height='100'/><text y='68' x='50' text-anchor='middle' font-size='55' fill='white' font-family='Arial' font-weight='bold'>Y</text></svg>">
+</head>
+<body data-session="2">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">Yeqeen Academy</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <p style="color:var(--text-muted);font-size:0.9rem;">جاري التحميل...</p>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-label="بحث">
+    <div class="search-box">
+      <input type="search" id="search-input" class="search-input" placeholder="ابحث عن جلسة أو درس..." aria-label="بحث في الدروس" autocomplete="off">
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" role="banner">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo" aria-label="Yeqeen Academy الصفحة الرئيسية">
+        <div class="logo-mark">Y</div>
+        <div class="logo-text">
+          Yeqeen Academy
+          <span>AI Kids Masterclass</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../pages/about.html">عن الدورة</a>
+        <a href="../pages/instructor.html">المدرّس</a>
+        <a href="../pages/sessions.html" class="active">الجلسات</a>
+        <a href="../pages/projects.html">المشاريع</a>
+        <a href="../pages/resources.html">المصادر</a>
+        <a href="../pages/faq.html">الأسئلة</a>
+        <a href="../pages/contact.html">تواصل</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-action="open-search" aria-label="بحث" title="بحث (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" data-action="toggle-theme" aria-label="الوضع الداكن"></button>
+        <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="قائمة الموبايل">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../pages/about.html">عن الدورة</a>
+    <a href="../pages/instructor.html">المدرّس</a>
+    <a href="../pages/sessions.html" class="active">الجلسات</a>
+    <a href="../pages/projects.html">المشاريع</a>
+    <a href="../pages/resources.html">المصادر</a>
+    <a href="../pages/faq.html">الأسئلة الشائعة</a>
+    <a href="../pages/contact.html">تواصل معنا</a>
+  </nav>
+
+  <main>
+    <div class="container lesson-layout">
+
+      <!-- Sidebar -->
+      <aside class="lesson-sidebar" aria-label="فهرس الدرس">
+        <div class="sidebar-title">فهرس الجلسة 2</div>
+        <nav class="sidebar-nav">
+          <a href="#intro">مقدمة الجلسة</a>
+          <a href="#objectives">أهداف الجلسة</a>
+          <a href="#what-you-learn">إيه اللي هتتعلمه</a>
+          <a href="#theory">الشرح الكامل</a>
+          <a href="#keywords">الكلمات الإنجليزية</a>
+          <a href="#scenarios">سيناريوهات عملية</a>
+          <a href="#steps">خطوات إنشاء Project</a>
+          <a href="#media">صور وفيديو</a>
+          <a href="#activities">أنشطة ومشروع</a>
+          <a href="#mistakes">أخطاء شائعة</a>
+          <a href="#summary">الملخص</a>
+          <a href="#homework">الواجب</a>
+          <a href="#quiz">اختبار تفاعلي</a>
+          <a href="#questions">أسئلة تدريبية</a>
+          <a href="#resources">مصادر إضافية</a>
+        </nav>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>تقدم الشهادة</span>
+            <span data-progress-text>0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">الجلسات المكتملة: <span data-progress-count>0 / 5</span></p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="lesson-content">
+
+        <!-- Banner -->
+        <header class="lesson-banner">
+          <div class="lesson-banner-inner">
+            <p class="session-label">الجلسة 2 من 12 — AI Kids Masterclass</p>
+            <h1>ChatGPT Masterclass</h1>
+            <p style="opacity:0.9;font-size:1.05rem;max-width:640px;">احترف ChatGPT من OpenAI — Projects، Memory، Voice Mode، Search، Canvas، Custom GPT، وكتابة Prompts قوية تحصلك على أفضل النتائج.</p>
+            <div class="lesson-banner-meta">
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                60 دقيقة تقريبًا
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                سهل — بعد الجلسة 1
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Project عملي + Prompts
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <!-- 1. Introduction -->
+        <section id="intro" class="content-block reveal">
+          <h2>📖 مقدمة الجلسة</h2>
+          <p>في الجلسة 1 عملت حساب ChatGPT وسألت أول سؤال. النهارده هننقل مستواك خطوة كبيرة: مش بس «تسأل وتستنى» — هتتعلم <strong>تستخدم ChatGPT زي محترف</strong>.</p>
+          <p><strong>ChatGPT</strong> من شركة <strong>OpenAI</strong> — يعني «Chat» (محادثة) + «GPT» (Generative Pre-trained Transformer) — نموذج ذكاء اصطناعي توليدي بيتكلم معاك بالعربي والإنجليزي، ويفهم ملفات، ويقدر يبحث، ويتذكر تفضيلاتك (Memory)، ويتكلم بصوت (Voice Mode).</p>
+          <div class="callout callout-note">
+            <div class="callout-title">📌 ليه Masterclass؟</div>
+            <p>Masterclass = حصة احترافية مركّزة. هنا مش هنكرر «إيه هو AI» — هنركز على <strong>الميزات العملية</strong> اللي هتستخدمها كل يوم في المدرسة والواجبات والمشاريع.</p>
+          </div>
+          <p>هتتعلم كمان أساسيات الـ <strong>Prompt</strong> — يعني إزاي تكتب طلبك بأربع عناصر: <strong>Role + Task + Details + Format</strong> (دور + مهمة + تفاصيل + شكل الإجابة).</p>
+        </section>
+
+        <!-- 2. Objectives -->
+        <section id="objectives" class="content-block reveal">
+          <h2>🎯 أهداف الجلسة</h2>
+          <p>بنهاية الجلسة دي، المفروض تكون قادر على:</p>
+          <ul>
+            <li>تشرح ميزات ChatGPT: Projects، Memory، Voice Mode، Search، Deep Research، Canvas، Custom GPT</li>
+            <li>ترفع ملفات PDF وصور وتطلب من ChatGPT يلخّصها أو يحلّها</li>
+            <li>تكتب Prompt قوي بأربع عناصر (Role, Task, Details, Format)</li>
+            <li>تميّز بين Prompt ضعيف وPrompt قوي — وتعدّل بنفسك</li>
+            <li>تنشئ Project جديد وتسمّيه وترفع فيه ملف دراسي</li>
+            <li>تطبّق قواعد الأمان: لا ملفات شخصية حساسة</li>
+            <li>تكمل مشروع «رحلتي المفضلة» وتحل الكويز و20 سؤال مراجعة</li>
+          </ul>
+        </section>
+
+        <!-- 3. What You Learn -->
+        <section id="what-you-learn" class="content-block reveal">
+          <h2>✨ إيه اللي هتتعلمه</h2>
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="ic-icon">📁</div>
+              <h4>Projects</h4>
+              <p>مجلدات منظمة لكل مادة — علوم، رياضيات، مشروع مدرسة.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🧠</div>
+              <h4>Memory</h4>
+              <p>ChatGPT يفتكر تفضيلاتك — بإذنك — عبر المحادثات.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🎙️</div>
+              <h4>Voice Mode</h4>
+              <p>تتكلم بدل ما تكتب — مناسب للمراجعة السريعة.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🔍</div>
+              <h4>Search & Deep Research</h4>
+              <p>بحث على الإنترنت وبحث عميق لمواضيع كبيرة.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">✍️</div>
+              <h4>Prompt Engineering</h4>
+              <p>Role + Task + Details + Format — صيغة الاحتراف.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">📎</div>
+              <h4>رفع الملفات</h4>
+              <p>PDF، صور الواجب — مع تحذير الخصوصية.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Theory -->
+        <section id="theory" class="content-block reveal">
+          <h2>📚 الشرح الكامل</h2>
+
+          <h3>ChatGPT من OpenAI — إيه اللي بيميّزه؟</h3>
+          <p><strong>ChatGPT</strong> هو مساعد محادثة (Conversational AI) — تكتبله أو تتكلم معاه، وهو يرد بنص، كود، جداول، أو حتى يرسم في Canvas. النسخة المجانية كافية للتعلّم؛ النسخة المدفوعة (Plus) بتدي سرعة أعلى وميزات زي Deep Research وCustom GPT أكتر.</p>
+
+          <h3>Projects — المشاريع 📁</h3>
+          <p><strong>Projects</strong> = مجلدات داخل ChatGPT تجمع محادثات وملفات لمادة واحدة. مثال: «مشروع العلوم» فيه كل أسئلة الأحياء وملف PDF المدرّس.</p>
+          <div class="example-box real">
+            <div class="example-label">مثال من المدرسة</div>
+            <p>بدل ما محادثاتك كلها متلخبطة، اعمل Project لكل مادة: علوم، رياضيات، لغة عربية — وارفع ملفات الدرس جواه.</p>
+          </div>
+
+          <h3>Memory — الذاكرة 🧠</h3>
+          <p><strong>Memory</strong> = ChatGPT يحفظ معلومات عنك عبر الزمن (لو مفعّلة): «أنا بحب الشرح بالعربي المصري»، «أنا في الصف السادس». تقدر تشوفها، تمسحها، أو تقفل Memory من الإعدادات.</p>
+          <div class="callout callout-warn">
+            <div class="callout-title">⚠️ خصوصية Memory</div>
+            <p>متخليش Memory تحفظ عنوان بيتك أو رقم موبايلك. استخدمها لتفضيلات التعلّم بس.</p>
+          </div>
+
+          <h3>Voice Mode — الوضع الصوتي 🎙️</h3>
+          <p><strong>Voice Mode</strong> = تتكلم مع ChatGPT زي ما بتتكلم مع Siri — مناسب لما إيديك مشغولة أو عايز تمرّن نطق إنجليزي. اضغط أيقونة الميكروفون أو Headphones في التطبيق.</p>
+
+          <h3>Search — البحث 🔍</h3>
+          <p><strong>Search</strong> = ChatGPT يبحث على الإنترنت عشان يجيب معلومات حديثة (أخبار، أسعار، أحداث 2026). مفيد لما السؤال محتاج «آخر تحديث» مش بس معلومات قديمة في التدريب.</p>
+
+          <h3>Deep Research — البحث العميق 📊</h3>
+          <p><strong>Deep Research</strong> = ChatGPT يعمل بحث متعدد الخطوات، يجمع مصادر، ويقدّم تقرير أطول — مناسب لمشاريع المدرسة الكبيرة (مع مراجعة المصادر).</p>
+
+          <h3>Canvas — لوحة الكتابة ✏️</h3>
+          <p><strong>Canvas</strong> = مساحة جنب الشات تعدّل فيها نص أو كود — زي Google Docs مصغّر. ممتاز لما ChatGPT يكتبلك مقال وتعدّل فقرات من غير ما تنسخ وتلصق.</p>
+
+          <h3>Custom GPT — روبوتات مخصصة 🤖</h3>
+          <p><strong>Custom GPT</strong> = نسخة ChatGPT مخصّصة لهدف معيّن (مدرّس رياضيات، مدقّق إملاء). OpenAI ومجتمع المستخدمين بينشروا GPTs جاهزة — أو تبني واحد (في الخطط المدفوعة غالبًا).</p>
+
+          <h3>رفع الملفات — PDF وصور 📎</h3>
+          <p>تقدر ترفع <strong>PDF</strong> (ملخص درس)، <strong>صور</strong> (صورة واجب أو لوحة)، أو ملفات نصية. ChatGPT «يقرأ» المحتوى ويجاوب — بس <strong>متارفعش</strong> بطاقة هوية، جواز سفر، أو واجب فيه اسمك الكامل ومدرستك لو مش محتاج.</p>
+
+          <h3>Prompt Basics — أساسيات الأمر القوي</h3>
+          <p>أي Prompt محترف فيه 4 عناصر:</p>
+          <ol>
+            <li><strong>Role (الدور):</strong> «إنت مدرّس علوم لطالب 12 سنة»</li>
+            <li><strong>Task (المهمة):</strong> «لخّصلي الدرس»</li>
+            <li><strong>Details (التفاصيل):</strong> «5 نقاط، بالعربي المصري، من غير كلمات صعبة»</li>
+            <li><strong>Format (الشكل):</strong> «قائمة مرقّمة + مثال واحد»</li>
+          </ol>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>نوع الـ Prompt</th>
+                  <th>مثال</th>
+                  <th>النتيجة المتوقعة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ضعيف ❌</strong></td>
+                  <td>«قولي عن العلوم»</td>
+                  <td>رد عام، طويل، مش مركّز على درسك</td>
+                </tr>
+                <tr>
+                  <td><strong>قوي ✅</strong></td>
+                  <td>«إنت مدرّس علوم. لخّصلي درس الطاقة المتجددة في 5 نقاط لطالب 12 سنة بالعربي المصري. Format: قائمة + emoji واحد لكل نقطة.»</td>
+                  <td>ملخّص واضح، مناسب لسنّك، سهل المراجعة</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tabs">
+            <div class="tab-buttons">
+              <button class="tab-btn active" data-tab="tab-role">Role</button>
+              <button class="tab-btn" data-tab="tab-task">Task</button>
+              <button class="tab-btn" data-tab="tab-details">Details</button>
+              <button class="tab-btn" data-tab="tab-format">Format</button>
+            </div>
+            <div class="tab-panel active" data-panel="tab-role">
+              <p><strong>Role:</strong> يحدّد «شخصية» ChatGPT — مدرّس، كاتب قصص، مدرب كرة. بدون Role، الردود بتكون عامة.</p>
+            </div>
+            <div class="tab-panel" data-panel="tab-task">
+              <p><strong>Task:</strong> إيه اللي عايزه بالظبط — لخّص، حلّ، قارن، اشرح، ترجم.</p>
+            </div>
+            <div class="tab-panel" data-panel="tab-details">
+              <p><strong>Details:</strong> العمر، اللغة، الطول، الموضوع، «من غير غش» — كل ما التفاصيل أوضح، الرد أدق.</p>
+            </div>
+            <div class="tab-panel" data-panel="tab-format">
+              <p><strong>Format:</strong> جدول، قائمة، فقرة، JSON — شكل الإخراج اللي يناسبك.</p>
+            </div>
+          </div>
+
+          <h3>Context Window و Token — ليه مهم؟</h3>
+          <p><strong>Context Window</strong> = «ذاكرة المحادثة» — كام كلمة/Token ChatGPT يقدر يشوفها مرة واحدة. <strong>Token</strong> = وحدة صغيرة من النص (كلمة أو جزء كلمة). لو المحادثة طويلة جدًا، ممكن ينسى أول الشات — الحل: Project جديد أو لخّص اللي فات.</p>
+          <p><strong>Fine-tuning</strong> = تدريب إضافي على بيانات معيّنة — OpenAI بتعمله للشركات؛ إنت كطالب تستخدم الـ Prompt القوي بدل Fine-tuning.</p>
+
+          <h3>أسئلة شائعة</h3>
+          <div class="accordion" data-single="true">
+            <div class="accordion-item">
+              <button class="accordion-header" type="button">
+                هل Memory بتشوف كل محادثاتي؟
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <p>Memory بتحفظ <strong>مقتطفات</strong> انت سمحت بيها أو اللي النظام يعتبرها مفيدة للتخصيص — مش نسخة كاملة من كل شات. تقدر تمسحها من Settings → Personalization → Memory.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header" type="button">
+                هل Voice Mode بيسجّل صوتي؟
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <p>OpenAI لها سياسة خصوصية — الصوت بيتحوّل لنص للرد. متقولش معلومات سرية في Voice Mode. اسأل ولي أمرك قبل التفعيل.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header" type="button">
+                إيه الفرق بين Search و Deep Research؟
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <p><strong>Search</strong> = بحث سريع لسؤال واحد. <strong>Deep Research</strong> = تقرير أطول بعد خطوات بحث متعددة — ياخد دقايق.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Keywords -->
+        <section id="keywords" class="content-block reveal">
+          <h2>🔤 الكلمات الإنجليزية المهمة</h2>
+          <div class="table-wrap">
+            <table class="keywords-table data-table">
+              <thead>
+                <tr>
+                  <th>المصطلح بالإنجليزي</th>
+                  <th>النطق التقريبي</th>
+                  <th>المعنى بالعربي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Prompt</td><td>برومبت</td><td>الأمر أو السؤال اللي بتكتبه لـ ChatGPT</td></tr>
+                <tr><td>Projects</td><td>بروجكتس</td><td>مجلدات منظمة للمحادثات والملفات</td></tr>
+                <tr><td>Memory</td><td>ميموري</td><td>ذاكرة — ChatGPT يفتكر تفضيلاتك</td></tr>
+                <tr><td>Voice Mode</td><td>فويس مود</td><td>الوضع الصوتي — تتكلم بدل الكتابة</td></tr>
+                <tr><td>Deep Research</td><td>ديب ريسيرش</td><td>بحث عميق متعدد الخطوات</td></tr>
+                <tr><td>Canvas</td><td>كانفس</td><td>لوحة تحرير نص/كود جنب الشات</td></tr>
+                <tr><td>Custom GPT</td><td>كاستم GPT</td><td>روبوت ChatGPT مخصّص لهدف معيّن</td></tr>
+                <tr><td>Context Window</td><td>كون텍스트 ويندو</td><td>حدّ «ذاكرة» المحادثة في جلسة واحدة</td></tr>
+                <tr><td>Fine-tuning</td><td>فاين تيونينج</td><td>تدريب إضافي على بيانات محددة</td></tr>
+                <tr><td>Token</td><td>توكن</td><td>وحدة صغيرة من النص — AI بيحسب بيها</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Scenarios -->
+        <section id="scenarios" class="content-block reveal">
+          <h2>🎬 سيناريوهات عملية</h2>
+          <div class="scenario-list">
+            <article class="scenario-card">
+              <h4>السيناريو 1: اختبار Memory 🧠</h4>
+              <p><strong>الموقف:</strong> قلت قبل كده «شرحلي دايمًا بالعربي المصري» — وجيت تاني بدون ما تكرر.</p>
+              <p><strong>التطبيق:</strong> لو Memory مفعّلة، ChatGPT ممكن يفتكر ويرد بالمصري. جرّب: Settings → Personalization → شوف إيه المحفوظ.</p>
+              <p><strong>الأمان:</strong> امسح أي Memory فيها معلومات شخصية.</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 2: Voice Mode 🎙️</h4>
+              <p><strong>الموقف:</strong> إيدك مشغولة وعايز تمرّن على نطق إنجليزي.</p>
+              <p><strong>التطبيق:</strong> فعّل Voice Mode → قول «How do I say hello politely in English?» → اسمع الرد وكرّره.</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 3: Prompt ضعيف vs قوي ✍️</h4>
+              <p><strong>ضعيف:</strong> «ساعدني في الواجب» → رد عام.</p>
+              <p><strong>قوي:</strong> «إنت مدرّس رياضيات. اشرحلي قانون مساحة المثلث لطالب 11 سنة ب3 خطوات + مثال رقمي. Format: قائمة.» → رد مركّز.</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 4: رفع صورة الواجب 📸</h4>
+              <p><strong>الموقف:</strong> صورت سؤال من كتاب المدرسة بالموبايل.</p>
+              <p><strong>التطبيق:</strong> Attach الصورة → «اشرحلي الخطوات من غير ما تحلّ السؤال كامل — عايز أفهم بس.»</p>
+              <p><strong>تحذير:</strong> لو الصورة فيها اسمك أو اسم المدرسة — قصّها أو غطّي البيانات قبل الرفع.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 7. Steps -->
+        <section id="steps" class="content-block reveal">
+          <h2>🛠️ خطوة بخطوة: إنشاء Project ورفع ملف</h2>
+          <p>هنعمل <strong>مشروع علوم</strong> ونرفع PDF ونطلب ملخّص — 9 خطوات مع mockup لكل خطوة.</p>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">⚠️ تحذير أمان</div>
+            <p><strong>ماترفعش</strong> ملفات فيها: رقم قومي، عنوان، تقارير طبية، أو صور شخصية. استخدم ملفات دراسية عامة أو ملخصات من غير بياناتك.</p>
+          </div>
+
+          <div class="steps-practical">
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">1</span>
+                <h4>افتح ChatGPT وسجّل الدخول</h4>
+                <p>من المتصفح: <code style="direction:ltr;">chatgpt.com</code> — Log in بالحساب اللي عملته في الجلسة 1.</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> تأكد إنك على الحساب الصح — اسمك أو الإيميل ظاهر في الزاوية. لو مش مسجّل، ارجع لـ session-1.html خطوات التسجيل.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">https://chatgpt.com</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-logo">ChatGPT</div>
+                    <div class="mock-btn">Log in</div>
+                    <p style="font-size:0.7rem;color:var(--success);">✓ Signed in as student2026@gmail.com</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">2</span>
+                <h4>من الشريط الجانبي — اضغط Projects</h4>
+                <p>في القائمة على اليسار (أو من القائمة ☰ على الموبايل)، دور على <strong>Projects</strong>.</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> Projects بتظهر تحت New chat وSearch. لو مش ظاهرة، حدّث الصفحة أو تأكد إن حسابك مدعوم للميزة (معظم الحسابات المجانية والمدفوعة).
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com — Sidebar</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;text-align:right;">
+                    <div style="width:100%;padding:8px;">
+                      <p style="font-size:0.75rem;color:var(--text-muted);">New chat</p>
+                      <p style="font-size:0.85rem;font-weight:800;color:var(--primary);background:var(--primary-soft);padding:8px;border-radius:8px;">📁 Projects</p>
+                      <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">Explore GPTs</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">3</span>
+                <h4>اضغط + New project</h4>
+                <p>زر إنشاء مشروع جديد — غالبًا «+ New project» أو «Create project».</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> بعد ما تدخل Projects، هتشوف قائمة مشاريعك (فاضية لو أول مرة) وزر إضافة في الأعلى أو النص.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/projects</div>
+                  </div>
+                  <div class="browser-body">
+                    <p style="font-weight:800;">Your Projects</p>
+                    <div class="mock-btn" style="background:var(--primary);">+ New project</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">4</span>
+                <h4>سمّي المشروع — مثال: مشروع العلوم</h4>
+                <p>في خانة الاسم اكتب اسم واضح بالعربي أو الإنجليزي.</p>
+                <div class="step-detail">
+                  <strong>أمثلة أسماء:</strong> مشروع العلوم، Math Helper، واجب التاريخ — الاسم يساعدك تلاقيه بسرعة.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/projects/new</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-form">
+                      <label style="font-size:0.75rem;font-weight:700;">Project name</label>
+                      <div class="mock-field">مشروع العلوم</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">5</span>
+                <h4>اضغط Create</h4>
+                <p>بعد الاسم، Create أو إنشاء — هتفتح واجهة المشروع الجديد.</p>
+                <div class="step-detail">
+                  <strong>اختياري:</strong> ممكن تضيف Instructions للمشروع — «دايمًا رد بالعربي المصري لطالب 12 سنة» — ده بيشتغل زي Role ثابت لكل محادثة في المشروع.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/projects/new</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-btn">Create</div>
+                    <p style="font-size:0.75rem;color:var(--text-muted);">Creating project...</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">6</span>
+                <h4>ارفع ملف — أيقونة Pin أو +</h4>
+                <p>في مربع الشات أو شريط المشروع، دور على <strong>Attach</strong> (📎) أو <strong>+</strong> أو Pin لرفع ملف للمشروع.</p>
+                <div class="step-detail">
+                  <strong>أنواع مدعومة:</strong> PDF، صور (JPG, PNG)، ملفات نصية. حجم الملف له حد — لو كبير، قسّمه أو استخدم ملخص أصغر.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/project/علوم</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-chat">
+                      <p style="font-weight:800;font-size:0.85rem;">مشروع العلوم</p>
+                      <div style="display:flex;gap:8px;align-items:center;">
+                        <span style="font-size:1.2rem;">📎</span>
+                        <span style="font-size:1.2rem;">+</span>
+                        <div class="mock-input" style="flex:1;">Ask about this project...</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">7</span>
+                <h4>اختار PDF واضغط Open</h4>
+                <p>من جهازك اختار ملف PDF — مثال: <code>درس_الطاقة.pdf</code> — Open.</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> هتظهر أيقونة الملف تحت مربع الكتابة أو في قائمة ملفات المشروع. استنى لحد ما يكتمل الرفع (شريط تحميل).
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">File picker</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div style="width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;">
+                      <p style="font-size:0.8rem;">📄 درس_الطاقة_المتجددة.pdf</p>
+                      <div class="mock-btn" style="margin-top:8px;">Open</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">8</span>
+                <h4>اكتب: «لخصلي الملف ده في 5 نقط»</h4>
+                <p>Prompt واضح — Task + Details + Format في جملة واحدة.</p>
+                <div class="step-detail">
+                  <strong>Prompt أقوى:</strong> «إنت مدرّس علوم. لخّصلي الملف المرفوع في 5 نقاط بالعربي المصري لطالب 12 سنة. Format: قائمة مرقّمة.»
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/project/علوم</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div class="mock-chat">
+                      <div class="mock-bubble user">لخصلي الملف ده في 5 نقط بالعربي المصري 📄</div>
+                      <p style="font-size:0.65rem;color:var(--text-light);">📎 درس_الطاقة_المتجددة.pdf attached</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">9</span>
+                <h4>استنى الملخّص — راجعه مع الكتاب</h4>
+                <p>ChatGPT هيكتب 5 نقاط — اقرأها وقارنها بملف PDF الأصلي.</p>
+                <div class="step-detail">
+                  <strong>بعد الملخّص:</strong> لو نقطة ناقصة، اسأل Follow-up: «زود مثال عملي على النقطة 3». احفظ الملخّص في Project — كل المحادثات هنا متجمعة.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/project/علوم</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div class="mock-chat">
+                      <div class="mock-bubble bot">1️⃣ الطاقة المتجددة لا تنفد<br>2️⃣ أمثلة: شمس، رياح<br>3️⃣ أقل تلوثًا<br>4️⃣...<br>5️⃣...</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">🎉 مبروك!</div>
+            <p>لو خلصت الخطوات، إنت عندك Project منظم + ملف مرفوع + Prompt عملي — ده أساس استخدام ChatGPT في المدرسة.</p>
+          </div>
+        </section>
+
+        <!-- 8. Media -->
+        <section id="media" class="content-block reveal">
+          <h2>🖼️ صور وفيديو توضيحي</h2>
+          <div class="media-placeholder image">
+            <span class="ph-icon">🖼️</span>
+            <span class="ph-label">صورة: واجهة Projects في ChatGPT</span>
+            <span class="ph-desc">Placeholder — screenshot للشريط الجانبي وProjects</span>
+          </div>
+          <div class="media-placeholder image">
+            <span class="ph-icon">📸</span>
+            <span class="ph-label">صورة: مقارنة Prompt ضعيف vs قوي</span>
+            <span class="ph-desc">Placeholder — infografic Role+Task+Details+Format</span>
+          </div>
+          <div class="media-placeholder video">
+            <span class="ph-icon">▶️</span>
+            <span class="ph-label">فيديو: Voice Mode في ChatGPT</span>
+            <span class="ph-desc">Placeholder — Yeqeen Academy screen recording</span>
+          </div>
+          <div class="media-placeholder video">
+            <span class="ph-icon">🎬</span>
+            <span class="ph-label">فيديو: رفع PDF وطلب ملخّص</span>
+            <span class="ph-desc">Placeholder — خطوات 6–9 عمليًا</span>
+          </div>
+        </section>
+
+        <!-- 9. Activities -->
+        <section id="activities" class="content-block reveal">
+          <h2>🎯 أنشطة ومشروع وتحدي</h2>
+
+          <h3>أنشطة سريعة</h3>
+          <div class="activity-grid">
+            <div class="activity-card">
+              <span class="act-num">1</span>
+              <h4>Memory Check 🧠</h4>
+              <p>روح Settings → Personalization → Memory. اكتب 3 حاجات محفوظة (أو «فاضي») — وامسح أي حاجة شخصية.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">2</span>
+              <h4>Voice 2 دقايق 🎙️</h4>
+              <p>اسأل ChatGPT صوتيًا: «What is photosynthesis in simple English?» — كرّر النطق.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">3</span>
+              <h4>Prompt Upgrade ✍️</h4>
+              <p>خد Prompt ضعيف «ساعدني في التاريخ» — حوّله لـ 4 عناصر — قارن الردين.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">4</span>
+              <h4>Canvas Try ✏️</h4>
+              <p>اطلب «اكتب فقرة عن النيل في Canvas» — عدّل جملة واحدة في اللوحة.</p>
+            </div>
+          </div>
+
+          <div class="project-box">
+            <h3>📁 المشروع المصغر — «رحلتي المفضلة»</h3>
+            <p><strong>المدة:</strong> 30 دقيقة | <strong>التسليم:</strong> screenshot + نص قصير</p>
+            <ol>
+              <li>اعمل Project اسمه «رحلتي المفضلة».</li>
+              <li>اكتب Prompt: «إنت كاتب سفر. اكتب خطة رحلة 3 أيام لـ [مدينة تختارها] لعائلة مع طفل 12 سنة. Format: جدول أيام + 5 نصائح أمان. بالعربي المصري.»</li>
+              <li>فعّل Search (لو متاح) واسأل: «إيه أفضل وقت تزور فيه [المدينة] في 2026؟»</li>
+              <li>خذ screenshot للرد — من غير معلومات شخصية.</li>
+              <li>اكتب جملتين: إيه اللي ChatGPT عمله صح؟ وإيه اللي لازم تتأكد منه على Google؟</li>
+            </ol>
+          </div>
+
+          <div class="challenge-box">
+            <h3>🏆 التحدي — «Prompt Master»</h3>
+            <p>حوّل الـ Prompts دي من ضعيف لقوي (4 عناصر):</p>
+            <ol>
+              <li>«اعملي واجب» → ?</li>
+              <li>«ترجم» → ?</li>
+              <li>«قصة» → ?</li>
+            </ol>
+            <p style="margin-top:12px;font-weight:700;color:var(--primary);">سلّم 3 Prompts محسّنة + screenshot لأحسن رد.</p>
+          </div>
+        </section>
+
+        <!-- 10. Mistakes -->
+        <section id="mistakes" class="content-block reveal">
+          <h2>❌ أخطاء شائعة — اتحاشاها!</h2>
+          <ul>
+            <li><strong>رفع ملفات شخصية:</strong> بطاقة، جواز، تقرير طبي — NEVER.</li>
+            <li><strong>Prompt قصير جدًا:</strong> «ساعدني» — الرد هيكون عام ومش مفيد.</li>
+            <li><strong>نسيان Format:</strong> من غير Format، ChatGPT ممكن يكتب essay طويل وأنت عايز 5 نقاط.</li>
+            <li><strong>تصديق Search 100%:</strong> Search أحسن من الذاكرة القديمة — بس لسه verify المصادر.</li>
+            <li><strong>Projects بدون اسم:</strong> «New project» × 10 — مش هتلاقي حاجة.</li>
+            <li><strong>Voice Mode في مكان noisy:</strong> الضوضاء بتخلي التعرف على الكلام ضعيف.</li>
+            <li><strong>Custom GPT من غير قراءة:</strong> بعض GPTs من مجتمع غير OpenAI — اقرأ الوصف قبل الاستخدام.</li>
+            <li><strong>نسخ ملخّص PDF كواجب:</strong> الملخّص للمراجعة — مش للتسليم من غير فهم.</li>
+          </ul>
+        </section>
+
+        <!-- 11. Summary -->
+        <section id="summary" class="content-block reveal">
+          <h2>📝 ملخص الجلسة</h2>
+          <div class="summary-box">
+            <ul>
+              <li><strong>ChatGPT</strong> من OpenAI — محادثة، ملفات، صوت، بحث، Canvas، Custom GPT.</li>
+              <li><strong>Projects</strong> تنظّم المواد؛ <strong>Memory</strong> تفضيلات (بحذر).</li>
+              <li><strong>Prompt قوي</strong> = Role + Task + Details + Format.</li>
+              <li>رفع PDF/صور مفيد — <strong>بدون</strong> بيانات حساسة.</li>
+              <li><strong>Context Window / Token</strong> — المحادثة الطويلة لها حد.</li>
+              <li>عملي: Project «مشروع العلوم» + ملخّص 5 نقاط.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 12. Homework -->
+        <section id="homework" class="content-block reveal">
+          <h2>📚 الواجب المنزلي</h2>
+          <div class="homework-box">
+            <h3>واجب الجلسة 2 — قبل الجلسة 3</h3>
+            <ol>
+              <li><strong>Projects:</strong> اعمل Project لكل مادة دراسية (3 Projects على الأقل).</li>
+              <li><strong>Prompts:</strong> اكتب 5 Prompts بـ 4 عناصر — واحد لكل مادة.</li>
+              <li><strong>ملف:</strong> ارفع PDF واحد (درس من غير بياناتك) واطلب ملخّص 5 نقاط — screenshot.</li>
+              <li><strong>Memory:</strong> راجع Settings → Memory — امسح أي حاجة شخصية.</li>
+              <li><strong>مشروع:</strong> سلّم «رحلتي المفضلة» أو نسخة مختصرة (خطة يومين).</li>
+              <li><strong>كويز:</strong> 4/5 على الأقل في الاختبار تحت.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 13. Quiz -->
+        <section id="quiz" class="content-block reveal">
+          <h2>✅ اختبار تفاعلي</h2>
+
+          <div class="quiz-box" data-correct="b" data-explain="Projects = مجلدات منظمة للمحادثات والملفات في ChatGPT.">
+            <p class="quiz-question">1. Projects في ChatGPT بتستخدم لإيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) حذف الحساب</button>
+              <button class="quiz-option" data-value="b" type="button">B) تنظيم محادثات وملفات لمادة واحدة</button>
+              <button class="quiz-option" data-value="c" type="button">C) تغيير كلمة السر</button>
+              <button class="quiz-option" data-value="d" type="button">D) تحميل فيديوهات يوتيوب</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="c" data-explain="Role + Task + Details + Format — الأربع عناصر الأساسية للـ Prompt القوي.">
+            <p class="quiz-question">2. أي مجموعة تمثل عناصر Prompt قوي؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) Email + Password + Login</button>
+              <button class="quiz-option" data-value="b" type="button">B) Like + Share + Comment</button>
+              <button class="quiz-option" data-value="c" type="button">C) Role + Task + Details + Format</button>
+              <button class="quiz-option" data-value="d" type="button">D) Copy + Paste + Delete</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="a" data-explain="Memory تحفظ تفضيلاتك عبر الزمن — بإذنك ومن الإعدادات.">
+            <p class="quiz-question">3. Memory في ChatGPT معناها إيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) ChatGPT يفتكر تفضيلاتك</button>
+              <button class="quiz-option" data-value="b" type="button">B) زيادة RAM في الكمبيوتر</button>
+              <button class="quiz-option" data-value="c" type="button">C) حفظ كلمة السر</button>
+              <button class="quiz-option" data-value="d" type="button">D) مسح كل المحادثات</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="d" data-explain="Voice Mode = التحدث صوتيًا مع ChatGPT.">
+            <p class="quiz-question">4. Voice Mode يسمح بإيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) طباعة PDF</button>
+              <button class="quiz-option" data-value="b" type="button">B) تشغيل ألعاب</button>
+              <button class="quiz-option" data-value="c" type="button">C) إرسال SMS</button>
+              <button class="quiz-option" data-value="d" type="button">D) المحادثة بالصوت</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="b" data-explain="Token = وحدة صغيرة من النص — AI بيحسب الطول بيها.">
+            <p class="quiz-question">5. Token في ChatGPT هو:</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) عملة رقمية</button>
+              <button class="quiz-option" data-value="b" type="button">B) وحدة صغيرة من النص</button>
+              <button class="quiz-option" data-value="c" type="button">C) نوع فيروس</button>
+              <button class="quiz-option" data-value="d" type="button">D) زر الحذف</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <h3>صح أم غلط؟</h3>
+
+          <div class="tf-box" data-correct="false" data-explain="ممنوع رفع ملفات فيها بيانات شخصية حساسة.">
+            <p class="quiz-question">6. آمن أرفع بطاقتي الشخصية عشان ChatGPT يقرأها.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="true" data-explain="Canvas لوحة تحرير جنب الشات — ممتازة للتعديل.">
+            <p class="quiz-question">7. Canvas بتسمحلك تعدّل نص أو كود في مساحة منفصلة.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="true" data-explain="Deep Research = بحث عميق متعدد الخطوات — أطول من Search العادي.">
+            <p class="quiz-question">8. Deep Research أعمق من Search العادي.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="false" data-explain="Prompt ضعيف = رد عام. Prompt قوي = رد مركّز.">
+            <p class="quiz-question">9. «قولي عن العلوم» Prompt قوي جدًا.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </section>
+
+        <!-- 14. Training Questions -->
+        <section id="questions" class="content-block reveal">
+          <h2>💬 20 سؤال تدريبي مع إجابات نموذجية</h2>
+          <button class="btn btn-outline reveal-answers-btn" data-action="reveal-answers" type="button">أظهر الإجابات</button>
+
+          <div class="qa-list">
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">1.</span> ChatGPT من أنهي شركة؟</div>
+              <div class="qa-a">من شركة OpenAI — واحدة من أكبر شركات الذكاء الاصطناعي التوليدي.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">2.</span> إيه Projects؟</div>
+              <div class="qa-a">Projects = مجلدات داخل ChatGPT تجمع محادثات وملفات لمشروع أو مادة واحدة — زي «مشروع العلوم».</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">3.</span> إيه Memory؟</div>
+              <div class="qa-a">Memory = ميزة ChatGPT يحفظ فيها تفضيلاتك (زي اللغة أو أسلوب الشرح) عبر المحادثات — تقدر تشوفها وتمسحها.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">4.</span> إيه Voice Mode؟</div>
+              <div class="qa-a">Voice Mode = تتكلم مع ChatGPT بالصوت بدل الكتابة — مفيد للمراجعة والنطق.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">5.</span> إيه Search في ChatGPT؟</div>
+              <div class="qa-a">Search = ChatGPT يبحث على الإنترنت لجلب معلومات حديثة — أخبار، أحداث، أسعار.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">6.</span> إيه Deep Research؟</div>
+              <div class="qa-a">Deep Research = بحث عميق متعدد الخطوات يجمع مصادر ويقدّم تقرير أطول — للمشاريع الكبيرة.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">7.</span> إيه Canvas؟</div>
+              <div class="qa-a">Canvas = لوحة تحرير جنب الشات — تعدّل فيها نص أو كود من غير نسخ ولصق كتير.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">8.</span> إيه Custom GPT؟</div>
+              <div class="qa-a">Custom GPT = نسخة ChatGPT مخصّصة لهدف (مدرّس، مدقّق) — جاهزة من OpenAI أو المجتمع.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">9.</span> إيه أنواع الملفات اللي أقدر أرفعها؟</div>
+              <div class="qa-a">PDF، صور (JPG, PNG)، ملفات نصية — حسب حدود الحساب. متارفعش ملفات شخصية حساسة.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">10.</span> اذكر 4 عناصر Prompt قوي.</div>
+              <div class="qa-a">Role (الدور) + Task (المهمة) + Details (التفاصيل) + Format (شكل الإجابة).</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">11.</span> مثال Prompt ضعيف وقوي.</div>
+              <div class="qa-a">ضعيف: «ساعدني في العلوم». قوي: «إنت مدرّس علوم. لخّصلي درس الخلية في 5 نقاط لطالب 12 سنة بالعربي. Format: قائمة.»</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">12.</span> إيه Context Window؟</div>
+              <div class="qa-a">Context Window = حدّ «ذاكرة» المحادثة — كام Token ChatGPT يشوفها مرة واحدة قبل ما «ينسى» بداية الشات.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">13.</span> إيه Token؟</div>
+              <div class="qa-a">Token = وحدة صغيرة من النص (كلمة أو جزء) — AI بيحسب الطول والتكلفة بيها.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">14.</span> إيه Fine-tuning؟</div>
+              <div class="qa-a">Fine-tuning = تدريب إضافي على بيانات محددة — للشركات غالبًا. الطالب يستخدم Prompt قوي بدلها.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">15.</span> ليه متارفعش ملفات شخصية؟</div>
+              <div class="qa-a">الخصوصية والأمان — الملفات بتت proces على سيرفرات OpenAI. بطاقة أو عنوان = خطر.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">16.</span> إزاي أمسح Memory؟</div>
+              <div class="qa-a">Settings → Personalization → Memory — شوف المحفوظ وامسح أو عطّل Memory.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">17.</span> إيه الفرق بين Search و Deep Research؟</div>
+              <div class="qa-a">Search سريع لسؤال واحد. Deep Research تقرير أطول بعد خطوات بحث متعددة.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">18.</span> إزاي أنشئ Project؟</div>
+              <div class="qa-a">Sidebar → Projects → + New project → اسم → Create → ارفع ملفات واسأل.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">19.</span> إيه Follow-up؟</div>
+              <div class="qa-a">Follow-up = سؤال متابعة في نفس المحادثة — «وضّح النقطة 3» — من غير ما تبدأ من الأول.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">20.</span> إيه أهم إنجاز عملي في الجلسة 2؟</div>
+              <div class="qa-a">Project «مشروع العلوم» + رفع PDF + Prompt «لخصلي في 5 نقط» + فهم Role+Task+Details+Format.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15. Resources -->
+        <section id="resources" class="content-block reveal">
+          <h2>🔗 مصادر إضافية</h2>
+          <div class="resource-links">
+            <a href="https://chatgpt.com" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">💬</span>
+              <span>ChatGPT — chatgpt.com</span>
+            </a>
+            <a href="https://openai.com" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">🏢</span>
+              <span>OpenAI — openai.com</span>
+            </a>
+            <a href="session-1.html" class="resource-link">
+              <span class="rl-icon">⬅️</span>
+              <span>الجلسة 1 — مقدمة AI</span>
+            </a>
+            <a href="session-3.html" class="resource-link">
+              <span class="rl-icon">➡️</span>
+              <span>الجلسة 3 — اختيار أدوات AI</span>
+            </a>
+            <a href="../pages/resources.html" class="resource-link">
+              <span class="rl-icon">📚</span>
+              <span>صفحة المصادر — Yeqeen Academy</span>
+            </a>
+          </div>
+          <div class="callout callout-note" style="margin-top:24px;">
+            <div class="callout-title">📌 الجلسة الجاية</div>
+            <p>في <strong>الجلسة 3</strong> هنتعلم إمتى نستخدم Gemini، Claude، Perplexity، Copilot، Meta AI، وGrok — كل أداة لها مكان!</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Complete Bar -->
+  <div class="complete-bar">
+    <div class="cert-progress">
+      <svg class="cert-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="18" fill="none" stroke="var(--border)" stroke-width="4"/>
+        <circle class="cert-ring-fill" cx="22" cy="22" r="18" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+      </svg>
+      <span>تقدم الشهادة: <strong data-progress-text>0%</strong></span>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <a href="session-1.html" class="btn btn-outline">الجلسة السابقة</a>
+      <a href="../pages/sessions.html" class="btn btn-outline">كل الجلسات</a>
+      <button class="btn btn-primary" data-action="complete-lesson" data-session="2">أكملت الجلسة — سجّل تقدمي</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo" style="margin-bottom:16px;">
+            <div class="logo-mark">Y</div>
+            <div class="logo-text">Yeqeen Academy<span>AI Kids Masterclass</span></div>
+          </a>
+          <p>منصة تعليمية احترافية لتعلّم الذكاء الاصطناعي من الصفر للاحتراف — لطلاب السن من 10 إلى 16 سنة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>التنقل</h4>
+          <a href="../index.html">الرئيسية</a>
+          <a href="../pages/about.html">عن الدورة</a>
+          <a href="../pages/sessions.html">الجلسات</a>
+          <a href="../pages/projects.html">المشاريع</a>
+        </div>
+        <div class="footer-col">
+          <h4>التعلم</h4>
+          <a href="session-1.html">الجلسة 1</a>
+          <a href="session-2.html">الجلسة 2</a>
+          <a href="session-3.html">الجلسة 3</a>
+          <a href="../pages/faq.html">الأسئلة الشائعة</a>
+        </div>
+        <div class="footer-col">
+          <h4>تواصل</h4>
+          <a href="../pages/contact.html">اتصل بنا</a>
+          <a href="../pages/instructor.html">المدرّس</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Yeqeen Academy. جميع الحقوق محفوظة.</span>
+        <span>تعلّم الذكاء الاصطناعي من الصفر للاحتراف</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

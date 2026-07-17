@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تعرف على دورة AI Kids Masterclass من Yeqeen Academy — تعلّم الذكاء الاصطناعي من الصفر للاحتراف لطلاب من 10 إلى 16 سنة بالعامية المصرية">
+  <meta name="keywords" content="عن الدورة, AI Kids, Yeqeen Academy, ذكاء اصطناعي للأطفال, تعليم AI">
+  <meta name="author" content="Yeqeen Academy">
+  <meta property="og:title" content="عن الدورة | Yeqeen Academy — AI Kids Masterclass">
+  <meta property="og:description" content="دورة شاملة لتعلّم الذكاء الاصطناعي — 12 جلسة، تطبيق عملي، ومحتوى باللهجة المصرية">
+  <meta property="og:type" content="website">
+  <title>عن الدورة | Yeqeen Academy — AI Kids Masterclass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23D60000' rx='20' width='100' height='100'/><text y='68' x='50' text-anchor='middle' font-size='55' fill='white' font-family='Arial' font-weight='bold'>Y</text></svg>">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">Yeqeen Academy</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <p style="color:var(--text-muted);font-size:0.9rem;">جاري التحميل...</p>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-label="بحث">
+    <div class="search-box">
+      <input type="search" id="search-input" class="search-input" placeholder="ابحث عن جلسة أو درس..." aria-label="بحث في الدروس" autocomplete="off">
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" role="banner">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo" aria-label="Yeqeen Academy الصفحة الرئيسية">
+        <div class="logo-mark">Y</div>
+        <div class="logo-text">
+          Yeqeen Academy
+          <span>AI Kids Masterclass</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="../index.html">الرئيسية</a>
+        <a href="about.html" class="active">عن الدورة</a>
+        <a href="instructor.html">المدرّس</a>
+        <a href="sessions.html">الجلسات</a>
+        <a href="projects.html">المشاريع</a>
+        <a href="resources.html">المصادر</a>
+        <a href="faq.html">الأسئلة</a>
+        <a href="contact.html">تواصل</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-action="open-search" aria-label="بحث" title="بحث (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" data-action="toggle-theme" aria-label="الوضع الداكن"></button>
+        <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="قائمة الموبايل">
+    <a href="../index.html">الرئيسية</a>
+    <a href="about.html" class="active">عن الدورة</a>
+    <a href="instructor.html">المدرّس</a>
+    <a href="sessions.html">الجلسات</a>
+    <a href="projects.html">المشاريع</a>
+    <a href="resources.html">المصادر</a>
+    <a href="faq.html">الأسئلة الشائعة</a>
+    <a href="contact.html">تواصل معنا</a>
+  </nav>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="about-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <a href="../index.html">الرئيسية</a>
+          <span class="sep">/</span>
+          <span>عن الدورة</span>
+        </nav>
+        <h1 id="about-title">عن الدورة</h1>
+        <p>AI Kids Masterclass — رحلتك الكاملة لتعلّم الذكاء الاصطناعي من الصفر للاحتراف، بمحتوى مصمّم خصيصًا لطلاب من 10 إلى 16 سنة.</p>
+      </div>
+    </section>
+
+    <!-- Course Description -->
+    <section class="section" aria-labelledby="desc-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">مقدمة الكتاب التدريبي</span>
+          <h2 class="section-title" id="desc-title">إيه هي AI Kids Masterclass؟</h2>
+        </div>
+        <div class="content-block reveal">
+          <p>
+            مرحبًا بيك في <strong>Yeqeen Academy</strong> — منصة تعليمية احترافية بتقدّم لك دورة <strong>AI Kids Masterclass</strong>،
+            اللي هتعلّمك إزاي تستخدم الذكاء الاصطناعي في حياتك اليومية، في المدرسة، وفي مشاريعك الإبداعية.
+            الدورة دي مش كتاب تقيل ولا محاضرة مملة — دي تجربة تعليمية تفاعلية بالكامل، مكتوبة بالعامية المصرية
+            عشان تفهم كل حاجة من غير ما تحس إن الموضوع صعب أو معقّد.
+          </p>
+          <p>
+            الذكاء الاصطناعي بقى في كل حاجة حواليك: يوتيوب بيقترحلك فيديوهات، الموبايل بيفهم صوتك،
+            والمدرسة بتطلب منك مشاريع وتقارير. اللي هيتعلّم يستخدم AI صح من دلوقتي هيكون عنده ميزة كبيرة —
+            مش بس في المدرسة، لكن في المستقبل كمان. الدورة دي هتاخدك خطوة بخطوة من «إيه هو الذكاء الاصطناعي؟»
+            لحد ما تقدر تولّد صور، فيديوهات، وتكتب prompts احترافية زي المحترفين.
+          </p>
+          <p>
+            كل جلسة في الدورة مبنية على الكتاب التدريبي الرسمي لـ Yeqeen Academy، وفيها شرح نظري مبسّط،
+            خطوات عملية بالصور، أنشطة تفاعلية، مشاريع مصغّرة، تحديات، كويزات، وواجب منزلي —
+            عشان تتأكد إنك فاهم ومطبّق مش بس قارئ.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who Is It For -->
+    <section class="section section-alt" aria-labelledby="audience-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">الفئة المستهدفة</span>
+          <h2 class="section-title" id="audience-title">الدورة دي لمين؟</h2>
+          <p class="section-desc">مصمّمة للأطفال والمراهقين اللي عايزين يبدأوا رحلتهم مع الذكاء الاصطناعي بشكل آمن وصح.</p>
+        </div>
+        <div class="info-cards reveal">
+          <div class="info-card">
+            <div class="ic-icon" aria-hidden="true">🎯</div>
+            <h4>من 10 إلى 16 سنة</h4>
+            <p>المحتوى مكتوب بلغة بسيطة ومناسبة للسن ده — من الصف الرابع لحد الثانوي الإعدادي.</p>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon" aria-hidden="true">🚀</div>
+            <h4>مبتدئين تمامًا</h4>
+            <p>مش محتاج أي خبرة سابقة في البرمجة أو التكنولوجيا. بنبدأ من الصفر ونبني مع بعض.</p>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon" aria-hidden="true">💡</div>
+            <h4>فضوليين ومبدعين</h4>
+            <p>لو بتحب تجرب حاجات جديدة، تعمل صور وفيديوهات، أو تذاكر أذكى — الدورة دي ليك.</p>
+          </div>
+        </div>
+        <div class="summary-box reveal">
+          <h3 style="font-weight:800;margin-bottom:12px;">ملاحظة مهمة لأولياء الأمور</h3>
+          <p style="color:var(--text-muted);margin:0;">
+            الدورة بتعلّم الطالب إزاي يستخدم AI بأمان: منغشّش، منكتبش معلومات شخصية،
+            ونتأكد من أي معلومة مهمة قبل ما نثق فيها. يُفضّل إشراف ولي الأمر للطلاب تحت 16 سنة
+            عند إنشاء حسابات على أدوات الذكاء الاصطناعي.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session Structure -->
+    <section class="section" aria-labelledby="structure-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">هيكل كل جلسة</span>
+          <h2 class="section-title" id="structure-title">إيه اللي هتلاقيه في كل جلسة؟</h2>
+          <p class="section-desc">كل جلسة من الـ 12 جلسة متقسّمة بشكل منظم عشان تتعلّم بأفضل طريقة.</p>
+        </div>
+        <div class="features-grid reveal">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            </div>
+            <h3>أهداف التعلّم</h3>
+            <p>في بداية كل جلسة، هتعرف بالظبط إيه اللي هتتعلّمه — أهداف واضحة ومحددة قبل ما تبدأ.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3>شرح نظري مبسّط</h3>
+            <p>مفاهيم AI، ML، Deep Learning، وGenerative AI — كلها بتتشرح بالعربي بأمثلة من حياتك اليومية.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>تطبيق عملي خطوة بخطوة</h3>
+            <p>خطوات مفصّلة بالصور — تفتح الأداة وتطبّق مع الشرح. مش هتقرأ بس، هتعمل بإيدك.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>أنشطة تفاعلية</h3>
+            <p>تمارين سريعة، سيناريوهات واقعية، وتحديات صغيرة عشان تثبّت اللي اتعلّمته.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3>مشروع مصغّر</h3>
+            <p>في آخر كل جلسة، مشروع صغير تطبّق فيه كل اللي اتعلّمته — زي بطاقة AI أو صورة أو فيديو.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>كويز وواجب منزلي</h3>
+            <p>أسئلة تفاعلية (اختيار من متعدد، صح/غلط) وواجب تطبّقه لوحدك — مع إجابات للمراجعة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beta Note -->
+    <section class="section section-alt" aria-labelledby="beta-title">
+      <div class="container">
+        <div class="content-block reveal" style="border-color:rgba(214,0,0,0.25);">
+          <div class="hero-badge" style="margin-bottom:16px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+            الإصدار التجريبي (Beta)
+          </div>
+          <h2 id="beta-title" style="font-size:1.4rem;font-weight:800;margin-bottom:12px;">الجلسات المتاحة حاليًا: 1 إلى 5</h2>
+          <p>
+            الدورة الكاملة فيها 12 جلسة، لكن في الإصدار التجريبي الحالي، الجلسات من 1 لـ 5 متاحة للتعلّم فورًا:
+          </p>
+          <ul style="margin:16px 0;color:var(--text-muted);">
+            <li style="margin-bottom:8px;"><strong>الجلسة 1:</strong> مقدمة في الذكاء الاصطناعي — أساسيات AI والأمان والأخلاقيات</li>
+            <li style="margin-bottom:8px;"><strong>الجلسة 2:</strong> ChatGPT Masterclass — Projects، Memory، Voice، وكتابة الـ Prompt</li>
+            <li style="margin-bottom:8px;"><strong>الجلسة 3:</strong> اختيار أداة الذكاء الاصطناعي — Gemini، Claude، Perplexity، Copilot</li>
+            <li style="margin-bottom:8px;"><strong>الجلسة 4:</strong> توليد الصور — Midjourney، Leonardo، Ideogram، Firefly</li>
+            <li style="margin-bottom:8px;"><strong>الجلسة 5:</strong> توليد الفيديو — Runway، Pika، Kling، Luma، Veo</li>
+          </ul>
+          <p style="margin:0;">
+            الجلسات من 6 لـ 12 (تصميم، برمجة، صوت، إنتاجية، مدرسة، أتمتة، ومشروع التخرج)
+            هتتضاف في الإصدارات الجاية. تابعنا عشان تعرف أول ما تنزل!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Outcomes -->
+    <section class="section" aria-labelledby="outcomes-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">مخرجات التعلّم</span>
+          <h2 class="section-title" id="outcomes-title">إيه اللي هتقدر تعمله بعد الدورة؟</h2>
+        </div>
+        <div class="content-block reveal">
+          <div class="summary-box">
+            <ul>
+              <li>تفهم إيه هو الذكاء الاصطناعي والفرق بين Machine Learning وDeep Learning وGenerative AI</li>
+              <li>تستخدم ChatGPT باحتراف — Projects، Memory، Voice، Search، Canvas، وكتابة Prompts قوية</li>
+              <li>تختار الأداة المناسبة لكل مهمة — Gemini، Claude، Perplexity، Copilot، Meta AI، Grok</li>
+              <li>تولّد صور احترافية بـ Midjourney وLeonardo وIdeogram وAdobe Firefly</li>
+              <li>تعمل فيديوهات بالذكاء الاصطناعي بـ Runway وPika وKling وLuma وVeo</li>
+              <li>تطبّق قواعد الأمان والأخلاقيات — منغشّش، منكتبش بيانات شخصية، وتراجع المعلومات</li>
+              <li>تستخدم AI في المدرسة — تلخيص، خرائط ذهنية، عروض تقديمية، ومذاكرة أذكى</li>
+              <li>تكمّل مشروع تخرج يعرض كل مهاراتك في نهاية الدورة</li>
+            </ul>
+          </div>
+        </div>
+        <div class="stats-row reveal" style="margin-top:32px;">
+          <div class="stat-card">
+            <div class="stat-number" data-count="12" data-suffix="">0</div>
+            <div class="stat-label">جلسة تعليمية</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-count="30" data-suffix="+">0</div>
+            <div class="stat-label">أداة AI</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-count="100" data-suffix="+">0</div>
+            <div class="stat-label">سؤال تدريبي</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-count="12" data-suffix="">0</div>
+            <div class="stat-label">مشروع عملي</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" aria-label="ابدأ التعلّم">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2>جاهز تبدأ رحلتك؟</h2>
+          <p>الجلسة الأولى مجانية ومش محتاجة أي خبرة — خد إذن أهلك وابدأ دلوقتي.</p>
+          <a href="../sessions/session-1.html" class="btn btn-lg">ابدأ الجلسة الأولى</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo" style="margin-bottom:16px;">
+            <div class="logo-mark">Y</div>
+            <div class="logo-text">Yeqeen Academy<span>AI Kids Masterclass</span></div>
+          </a>
+          <p>منصة تعليمية احترافية لتعلّم الذكاء الاصطناعي من الصفر للاحتراف — لطلاب السن من 10 إلى 16 سنة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>التنقل</h4>
+          <a href="../index.html">الرئيسية</a>
+          <a href="about.html">عن الدورة</a>
+          <a href="sessions.html">الجلسات</a>
+          <a href="projects.html">المشاريع</a>
+        </div>
+        <div class="footer-col">
+          <h4>التعلم</h4>
+          <a href="../sessions/session-1.html">الجلسة 1</a>
+          <a href="../sessions/session-2.html">الجلسة 2</a>
+          <a href="resources.html">المصادر</a>
+          <a href="faq.html">الأسئلة الشائعة</a>
+        </div>
+        <div class="footer-col">
+          <h4>تواصل</h4>
+          <a href="contact.html">اتصل بنا</a>
+          <a href="instructor.html">المدرّس</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Yeqeen Academy. جميع الحقوق محفوظة.</span>
+        <span>تعلّم الذكاء الاصطناعي من الصفر للاحتراف</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الجلسة 5 — توليد الفيديو بالذكاء الاصطناعي | Yeqeen Academy AI Kids Masterclass">
+  <meta name="keywords" content="توليد فيديو, AI video, Pika, Runway, Text to Video, Yeqeen Academy">
+  <meta name="author" content="Yeqeen Academy">
+  <title>الجلسة 5 — توليد الفيديو بالذكاء الاصطناعي | Yeqeen Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23D60000' rx='20' width='100' height='100'/><text y='68' x='50' text-anchor='middle' font-size='55' fill='white' font-family='Arial' font-weight='bold'>Y</text></svg>">
+</head>
+<body>
+
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">Yeqeen Academy</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <p style="color:var(--text-muted);font-size:0.9rem;">جاري التحميل...</p>
+  </div>
+
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-label="بحث">
+    <div class="search-box">
+      <input type="search" id="search-input" class="search-input" placeholder="ابحث عن جلسة أو درس..." aria-label="بحث في الدروس" autocomplete="off">
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <header class="navbar" role="banner">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo" aria-label="Yeqeen Academy الصفحة الرئيسية">
+        <div class="logo-mark">Y</div>
+        <div class="logo-text">Yeqeen Academy<span>AI Kids Masterclass</span></div>
+      </a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../pages/about.html">عن الدورة</a>
+        <a href="../pages/instructor.html">المدرّس</a>
+        <a href="../pages/sessions.html" class="active">الجلسات</a>
+        <a href="../pages/projects.html">المشاريع</a>
+        <a href="../pages/resources.html">المصادر</a>
+        <a href="../pages/faq.html">الأسئلة</a>
+        <a href="../pages/contact.html">تواصل</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-action="open-search" aria-label="بحث" title="بحث (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" data-action="toggle-theme" aria-label="الوضع الداكن"></button>
+        <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="قائمة الموبايل">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../pages/about.html">عن الدورة</a>
+    <a href="../pages/instructor.html">المدرّس</a>
+    <a href="../pages/sessions.html" class="active">الجلسات</a>
+    <a href="../pages/projects.html">المشاريع</a>
+    <a href="../pages/resources.html">المصادر</a>
+    <a href="../pages/faq.html">الأسئلة الشائعة</a>
+    <a href="../pages/contact.html">تواصل معنا</a>
+  </nav>
+
+  <main>
+    <div class="container lesson-layout">
+
+      <aside class="lesson-sidebar" aria-label="فهرس الدرس">
+        <div class="sidebar-title">فهرس الجلسة 5</div>
+        <nav class="sidebar-nav">
+          <a href="#intro">مقدمة الجلسة</a>
+          <a href="#objectives">أهداف الجلسة</a>
+          <a href="#what-you-learn">إيه اللي هتتعلمه</a>
+          <a href="#theory">الشرح الكامل</a>
+          <a href="#keywords">الكلمات الإنجليزية</a>
+          <a href="#scenarios">سيناريوهات عملية</a>
+          <a href="#steps">خطوات أول فيديو</a>
+          <a href="#media">صور وفيديو</a>
+          <a href="#activities">أنشطة ومشروع</a>
+          <a href="#mistakes">أخطاء شائعة</a>
+          <a href="#summary">الملخص</a>
+          <a href="#homework">الواجب</a>
+          <a href="#quiz">اختبار تفاعلي</a>
+          <a href="#questions">أسئلة تدريبية</a>
+          <a href="#resources">مصادر إضافية</a>
+        </nav>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>تقدم الشهادة</span>
+            <span data-progress-text>0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">الجلسات المكتملة: <span data-progress-count>0 / 5</span></p>
+        </div>
+      </aside>
+
+      <div class="lesson-content">
+
+        <header class="lesson-banner">
+          <div class="lesson-banner-inner">
+            <p class="session-label">الجلسة 5 من 12 — AI Kids Masterclass</p>
+            <h1>توليد الفيديو بالذكاء الاصطناعي</h1>
+            <p style="opacity:0.9;font-size:1.05rem;max-width:640px;">AI Video Generation — من الصور للحركة! هتتعلم Text to Video، Image to Video، Lip Sync — وتعمل أول فيديو على Pika.</p>
+            <div class="lesson-banner-meta">
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                90 دقيقة تقريبًا
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                متوسط — بعد الجلسة 4
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                تطبيق عملي + كويز
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <section id="intro" class="content-block reveal">
+          <h2>📖 مقدمة الجلسة</h2>
+          <p>في <strong>الجلسة 4</strong> اتعلمت إزاي AI يرسم <strong>صور</strong> ثابتة. النهارده هنشوف إزاي الصور <strong>تتحرك</strong> — فيديو من كلماتك أو من صورة!</p>
+          <p>تخيّل إنك بتقول: «قطة بتجري في حديقة» — وفي دقايق تلاقي فيديو 3–5 ثواني قدامك. ده <strong>AI Video Generation</strong> — أصعب من الصور شوية، بس النتائج «wow»!</p>
+          <div class="callout callout-note">
+            <div class="callout-title">📌 ملاحظة مهمة</div>
+            <p>الفيديو = <strong>Frames (إطارات)</strong> — صور كتير ورا بعض بسرعة. 24 FPS = 24 صورة في الثانية. AI بيولّد كل Frame ويربطهم — زي flipbook!</p>
+          </div>
+          <p>هنتعرف على 6 أدوات فيديو، مفاهيم Text to Video و Image to Video و Lip Sync، و<strong>هنعمل أول فيdeo على Pika</strong> في 9 خطوات — مع تحذير: الفيديو بياخد وقت أطول، متقفلش الصفحة!</p>
+          <div class="callout callout-tip">
+            <div class="callout-title">💡 نصيحة قبل ما تبدأ</div>
+            <p>جهّز إيميل للتسجيل في Pika. وخد إذن ولي أمرك — بعض أدوات الفيديو فيها limits مجانية.</p>
+          </div>
+        </section>
+
+        <section id="objectives" class="content-block reveal">
+          <h2>🎯 أهداف الجلسة</h2>
+          <p>بنهاية الجلسة دي، المفروض تكون قادر على:</p>
+          <ul>
+            <li>تشرح إزاي AI Video Generation بيشتغل (Frames + FPS)</li>
+            <li>تميّز بين Text to Video، Image to Video، Lip Sync، Camera Motion</li>
+            <li>تعرف 6 أدوات فيديو ومتى تستخدم كل واحدة</li>
+            <li>تكتب Prompt فيdeo: حركة + مدة + aspect ratio</li>
+            <li>تولّد أول فيdeo على Pika في 9 خطوات</li>
+            <li>تعمل مشروع «حكاية بالصور المتحركة» (3 مشاهد)</li>
+            <li>تجرب تحدي Lip Sync</li>
+            <li>تحل الكويز وتجاوب على 20 سؤال مراجعة</li>
+          </ul>
+        </section>
+
+        <section id="what-you-learn" class="content-block reveal">
+          <h2>✨ إيه اللي هتتعلمه</h2>
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="ic-icon">🎬</div>
+              <h4>كيف يعمل AI الفيديو</h4>
+              <p>Frames + FPS — من flipbook للفيديو الكامل.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🛠️</div>
+              <h4>6 أدوات فيديو</h4>
+              <p>Runway، Pika، Kling، Luma، Veo، Hailuo.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">📝</div>
+              <h4>Text & Image to Video</h4>
+              <p>من كلمات أو من صورة — حركة وcamera motion.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🎥</div>
+              <h4>9 خطوات Pika</h4>
+              <p>عملي كامل مع mock-video و mock-play.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">👄</div>
+              <h4>Lip Sync</h4>
+              <p>مزامنة الشفاه مع الصوت — talking avatars.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">✅</div>
+              <h4>اختبار وتدريب</h4>
+              <p>كويز MCQ + صح/غلط + 20 Q&A.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="theory" class="content-block reveal">
+          <h2>📚 الشرح الكامل</h2>
+
+          <h3>إزاي AI Video Generation بيشتغل؟</h3>
+          <p>الفيديو مش «سحر» — هو <strong>صور كتير ورا بعض</strong>. لما تتفرج على فيلم، شاشة بتعرض 24 أو 30 أو 60 <strong>Frame</strong> (إطار) كل ثانية — عينك بتدمجهم فتبان الحركة.</p>
+
+          <div class="example-box real">
+            <div class="example-label">تشبيه Flipbook 📖</div>
+            <p>تخيّل دفتر رسم — في كل صفحة رسمت قطة في مكان مختلف: صفحة 1 قطة شمال، صفحة 2 شوية يمين، صفحة 3 أكتر... لما تقلب الصفحات <strong>بسرعة</strong> — القطة «بتتحرك»!</p>
+            <p>AI Video نفس الفكرة: بيولّد Frame 1، Frame 2، Frame 3... ويربطهم. بس بدل ما ترسم بإيدك — AI «يتخيل» الحركة من Prompt أو صورة.</p>
+          </div>
+
+          <div class="diagram-box">
+            <div class="flow-row">
+              <div class="flow-node">📝 Prompt<br><small>أو صورة</small></div>
+              <span class="flow-arrow">←</span>
+              <div class="flow-node alt">🖼️ Frames<br><small>إطارات</small></div>
+              <span class="flow-arrow">←</span>
+              <div class="flow-node">⚙️ Render<br><small>معالجة</small></div>
+              <span class="flow-arrow">←</span>
+              <div class="flow-node alt">🎬 Video<br><small>MP4</small></div>
+            </div>
+            <p style="text-align:center;margin-top:20px;font-size:0.9rem;color:var(--text-muted);">Prompt/Image → Frames (24–60/sec) → Rendering → Video — أبطأ من الصور!</p>
+          </div>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">⏳ تحذير مهم</div>
+            <p>توليد الفيديو بياخد <strong>وقت أطول</strong> من الصور — 1–5 دقايق أو أكتر. <strong>متقفلش الصفحة</strong> ومتروحش تطبيق تاني — ممكن يفشل التوليد!</p>
+          </div>
+
+          <h3>مفاهيم أساسية</h3>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr><th>المفهوم</th><th>بالإنجليزي</th><th>الشرح</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Text to Video</strong></td>
+                  <td>Text → Video</td>
+                  <td>تكتب وصف — AI يولّد فيdeo. مثال: «cat running in garden»</td>
+                </tr>
+                <tr>
+                  <td><strong>Image to Video</strong></td>
+                  <td>Image → Video</td>
+                  <td>ترفع صورة — AI يحرّكها. مثال: صورة قطة → قطة بتتحرك</td>
+                </tr>
+                <tr>
+                  <td><strong>Lip Sync</strong></td>
+                  <td>Lip Synchronization</td>
+                  <td>مزامنة شفاه شخصية مع صوت — talking head، avatar</td>
+                </tr>
+                <tr>
+                  <td><strong>Camera Motion</strong></td>
+                  <td>Camera Movement</td>
+                  <td>حركة الكاميرا: zoom in، pan left، orbit — «الكاميرا بتتحرك»</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Frame Rate (FPS) و Duration و Resolution</h3>
+          <ul>
+            <li><strong>Frame Rate (FPS):</strong> عدد الإطارات في الثانية — 24 FPS (سينما)، 30 FPS (YouTube)، 60 FPS (ألعاب، smooth)</li>
+            <li><strong>Duration:</strong> مدة الفيديو — 3s، 5s، 10s — AI غالبًا 3–10 ثواني في Free tier</li>
+            <li><strong>Resolution:</strong> الدقة — 720p، 1080p، 4K — أعلى = أبطأ وأغلى</li>
+            <li><strong>Rendering:</strong> المعالجة النهائية — تحويل Frames لفيديو MP4</li>
+          </ul>
+
+          <h3>أدوات توليد الفيديو — 6 بطاقات</h3>
+          <div class="tools-grid">
+
+            <article class="tool-card">
+              <h4>Runway</h4>
+              <p class="tool-company">Runway ML — runwayml.com</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>رائدة AI Video — Gen-3، Image to Video، Extend، Lip Sync.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>جودة احترافية، أفلام قصيرة، commercials، motion design.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني محدود (125 credits) — Paid للاستخدام الكثيف.</dd>
+                <dt>مميزات</dt>
+                <dd>Gen-3 Alpha، Motion Brush، Extend video، Act-One (Lip Sync).</dd>
+                <dt>إيجابيات</dt>
+                <dd>أفضل جودة، tools متقدمة، community كبير.</dd>
+                <dt>سلبيات</dt>
+                <dd>Credits بتخلص، تعلم curve، مدفوع للمحترفين.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://runwayml.com" target="_blank" rel="noopener">runwayml.com</a></dd>
+                <dt>بدائل</dt>
+                <dd>Pika، Kling AI</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Pika</h4>
+              <p class="tool-company">Pika Labs — pika.art</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>أداة فيdeo سهلة — Text/Image to Video — مناسبة Yeqeen Academy!</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd><strong>أفضل بداية</strong> — واجهة بسيطة، free tier، سريعة نسبيًا.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني محدود — Pika Pro للفيديوهات أكتر.</dd>
+                <dt>مميزات</dt>
+                <dd>Text to Video، Image to Video، Modify region، Expand canvas.</dd>
+                <dt>إيجابيات</dt>
+                <dd>سهل جدًا، مناسب أطفال، نتائج حلوة، community Discord.</dd>
+                <dt>سلبيات</dt>
+                <dd>مدة قصيرة (3–4s)، جودة أقل من Runway، queue أحيانًا.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://pika.art" target="_blank" rel="noopener">pika.art</a></dd>
+                <dt>بدائل</dt>
+                <dd>Luma Dream Machine، Hailuo</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Kling AI</h4>
+              <p class="tool-company">Kuaishou — klingai.com</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>AI فيdeo صيني — جودة عالية، حركة واقعية، 10s فيdeo.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>فيديوهات أطول (5–10s)، realistic motion، characters.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني محدود — credits يومية.</dd>
+                <dt>مميزات</dt>
+                <dd>Text/Image to Video، long duration، high quality motion.</dd>
+                <dt>إيجابيات</dt>
+                <dd>مدة أطول، realistic، free tier كويس.</dd>
+                <dt>سلبيات</dt>
+                <dd>واجهة أحيانًا صيني، queue، policies مختلفة.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://klingai.com" target="_blank" rel="noopener">klingai.com</a></dd>
+                <dt>بدائل</dt>
+                <dd>Runway، Luma</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Luma Dream Machine</h4>
+              <p class="tool-company">Luma AI — lumalabs.ai</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>Dream Machine — Text/Image to Video — realistic physics.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>حركة طبيعية، فيزياء واقعية (مية، نار، gravity).</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني محدود — Plus للاستخدام أكتر.</dd>
+                <dt>مميزات</dt>
+                <dd>Realistic motion، Image to Video قوي، fast generation.</dd>
+                <dt>إيجابيات</dt>
+                <dd>Physics جيدة، سهل، نتائج cinematic.</dd>
+                <dt>سلبيات</dt>
+                <dd>Free محدود، 5s max غالبًا.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://lumalabs.ai" target="_blank" rel="noopener">lumalabs.ai</a></dd>
+                <dt>بدائل</dt>
+                <dd>Pika، Kling</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Veo (Google)</h4>
+              <p class="tool-company">Google DeepMind — gemini.google.com</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>نموذج فيdeo Google — Veo 2 — داخل Gemini/VideoFX.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>تكامل Google، جودة عالية، cinematic.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>محدود — Google AI Pro/Ultra.</dd>
+                <dt>مميزات</dt>
+                <dd>Long video، audio، high resolution، Google ecosystem.</dd>
+                <dt>إيجابيات</dt>
+                <dd>Google backing، quality، safety filters.</dd>
+                <dt>سلبيات</dt>
+                <dd>مش متاح للكل، waitlist، محدود geographically.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></dd>
+                <dt>بدائل</dt>
+                <dd>Runway، Sora (OpenAI)</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Hailuo</h4>
+              <p class="tool-company">MiniMax — hailuoai.video</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>AI فيdeo — Text/Image to Video — realistic characters.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>شخصيات realistic، Lip Sync، free tier سخي.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني محدود — credits يومية.</dd>
+                <dt>مميزات</dt>
+                <dd>Character animation، Lip Sync، Image to Video.</dd>
+                <dt>إيجابيات</dt>
+                <dd>Free tier كويس، Lip Sync، realistic faces.</dd>
+                <dt>سلبيات</dt>
+                <dd>Queue، policies، interface mixed languages.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://hailuoai.video" target="_blank" rel="noopener">hailuoai.video</a></dd>
+                <dt>بدائل</dt>
+                <dd>Runway Act-One، D-ID</dd>
+              </dl>
+            </article>
+
+          </div>
+
+          <h3>Prompt للفيديو — نصائح</h3>
+          <div class="prompt-box" data-prompt="A cute orange cat running happily in a green garden, flowers swaying, sunny day, smooth camera follow, cinematic, 4 seconds">
+            <div class="prompt-label">📋 Prompt فيdeo — انسخ وعدّل</div>
+          </div>
+          <ul>
+            <li>اذكر <strong>الحركة</strong>: running، flying، waving، dancing</li>
+            <li>اذكر <strong>Camera Motion</strong>: zoom in، pan left، static، follow shot</li>
+            <li>حدد <strong>Duration</strong> و <strong>Aspect</strong> في الأداة — مش دايمًا في Prompt</li>
+            <li>Image to Video: ارفع صورة واضحة — AI يحرّكها</li>
+          </ul>
+
+          <div class="callout callout-fact">
+            <div class="callout-title">🔬 حقيقة</div>
+            <p>AI Video أصعب من الصور — لازم يتوقع <strong>الحركة</strong> بين Frames مش صورة واحدة. عشان كده بياخد وقت أطول و credits أكتر!</p>
+          </div>
+        </section>
+
+        <section id="keywords" class="content-block reveal">
+          <h2>🔤 الكلمات الإنجليزية المهمة</h2>
+          <div class="table-wrap">
+            <table class="keywords-table data-table">
+              <thead>
+                <tr><th>المصطلح</th><th>النطق</th><th>المعنى</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Text to Video</td><td>تكست تو فيديو</td><td>من نص إلى فيdeo</td></tr>
+                <tr><td>Image to Video</td><td>إيمج تو فيديو</td><td>من صورة إلى فيdeo متحرك</td></tr>
+                <tr><td>Lip Sync</td><td>ليب سينk</td><td>مزامنة الشفاه مع الصوت</td></tr>
+                <tr><td>Camera Motion</td><td>كاميرا موشن</td><td>حركة الكاميرا — zoom، pan</td></tr>
+                <tr><td>Frame</td><td>فريم</td><td>إطار — صورة واحدة في الفيديو</td></tr>
+                <tr><td>Frame Rate (FPS)</td><td>فريم ريت</td><td>عدد الإطارات في الثانية</td></tr>
+                <tr><td>Rendering</td><td>رندرينج</td><td>معالجة وإخراج الفيديو النهائي</td></tr>
+                <tr><td>Duration</td><td>دوريشن</td><td>مدة الفيدio بالثواني</td></tr>
+                <tr><td>Resolution</td><td>رزوليوشن</td><td>الدقة — 720p، 1080p، 4K</td></tr>
+                <tr><td>Generate</td><td>جينيريت</td><td>توليد / إنشاء</td></tr>
+                <tr><td>Extend</td><td>إكستند</td><td>تمديد الفيدio — إضافة ثواني</td></tr>
+                <tr><td>Credits</td><td>كريدits</td><td>رصيد استخدام — كل فيdeo يخصم credits</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="scenarios" class="content-block reveal">
+          <h2>🎬 سيناريوهات عملية</h2>
+          <div class="scenario-list">
+            <article class="scenario-card">
+              <h4>السيناريو 1: Text to Video — مشهد قصير 🐱</h4>
+              <p><strong>الموقف:</strong> عايز فيdeo 3 ثواني لقطة بتجري.</p>
+              <p><strong>Prompt:</strong> «Orange cat running in garden, sunny, smooth motion, camera follow»</p>
+              <p><strong>Duration:</strong> 3s | <strong>Aspect:</strong> 16:9 لـ YouTube أو 9:16 لـ TikTok</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 2: Image to Video — صورة من الجلسة 4 🖼️</h4>
+              <p><strong>الموقف:</strong> عندك صورة قطة من Image Creator — عايزها «تتحرك».</p>
+              <p><strong>الحل:</strong> Pika → Image to Video → Upload الصورة → Prompt: «cat blinks and tail wags gently»</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 3: Camera Motion — منظر 🏔️</h4>
+              <p><strong>الموقف:</strong> منظر جبل — عايز الكاميرا «تطير» فوق.</p>
+              <p><strong>Prompt:</strong> «Mountain landscape, drone camera flying forward, cinematic, golden hour»</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 4: Lip Sync — شخصية بتتكلم 👄</h4>
+              <p><strong>الموقف:</strong> avatar يشرح درس — فم يتحرك مع صوت.</p>
+              <p><strong>الحل:</strong> Runway Act-One أو Hailuo Lip Sync — صورة + ملف صوت → فيdeo synced.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="steps" class="content-block reveal">
+          <h2>🛠️ خطوة بخطوة: أول فيdeo على Pika</h2>
+          <p>هنعمل أول فيdeo على <strong>Pika</strong> — أسهل أداة للمبتدئين. 9 خطوات مع mockups:</p>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">⚠️ تحذير — مهم جدًا!</div>
+            <p>الفيدio بياخد <strong>1–5 دقايق</strong> (أحيانًا أكتر). <strong>متقفلش الصفحة</strong> — متروحش YouTube — استنى لحد ما يخلص!</p>
+          </div>
+
+          <div class="steps-practical">
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">1</span>
+                <h4>افتح pika.art</h4>
+                <p>من المتصفح — Chrome أو Edge.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> اكتب <code style="direction:ltr;">pika.art</code> في شريط العنوان → Enter. هتشوف صفحة Pika الرئيسية.</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">https://pika.art</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-logo">Pika</div>
+                    <p style="font-size:0.8rem;">AI Video Generation</p>
+                    <div class="mock-btn">Get Started</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">2</span>
+                <h4>اعمل حساب / سجّل دخول</h4>
+                <p>Sign up with Google أو Email — بإذن ولي الأمر.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> اضغط «Sign up» أو «Log in» → Continue with Google (أسهل) أو Email. أكمل التسجيل — verify الإيميل لو مطلوب.</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">pika.art/login</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-btn" style="width:85%;">Continue with Google</div>
+                    <div class="mock-btn" style="width:85%;background:var(--card);color:var(--text);border:1px solid var(--border);">Sign up with Email</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">3</span>
+                <h4>اضغط Create / New Generation</h4>
+                <p>زر إنشاء فيdeo جديد — في Dashboard أو +.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> بعد Login، دور على «Create» أو «+ New» أو «Generate». هتفتح واجهة التوليد.</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">pika.art/create</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-btn" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">+ Create Video</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">4</span>
+                <h4>اختار Text to Video أو Image to Video</h4>
+                <p>Text = من كلمات. Image = من صورة (من الجلسة 4!).</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> Tabs أو buttons: «Text to Video» و «Image to Video». للمرة الأولى: Text to Video. Image to Video: Upload صورة + Prompt للحركة.</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">pika.art/create — Mode</div>
+                  </div>
+                  <div class="browser-body" style="flex-direction:row;gap:8px;flex-wrap:wrap;justify-content:center;">
+                    <div class="mock-btn" style="flex:1;min-width:100px;background:var(--primary);">Text to Video</div>
+                    <div class="mock-btn" style="flex:1;min-width:100px;background:var(--card);border:1px solid var(--border);">Image to Video</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">5</span>
+                <h4>اكتب Prompt</h4>
+                <p>وصف الحركة — Subject + Action + Camera.</p>
+                <div class="step-detail">
+                  <strong>Prompt جاهز:</strong>
+                  <div class="prompt-box" data-prompt="A cute orange cat running happily in a green garden with flowers, sunny day, smooth camera follow, cinematic motion">
+                    <div class="prompt-label">📋 انسخ الـ Prompt</div>
+                  </div>
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">pika.art — Prompt</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div class="mock-input" style="width:100%;direction:ltr;text-align:left;font-size:0.65rem;">A cute orange cat running in a green garden, sunny, camera follow</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">6</span>
+                <h4>اختار Duration و Aspect Ratio</h4>
+                <p>Duration: 3s أو 4s. Aspect: 16:9 أو 9:16.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> Settings أو Options: Duration (3 seconds recommended للتعلم). Aspect Ratio: 16:9 landscape أو 9:16 portrait لـ TikTok.</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">pika.art — Settings</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;font-size:0.75rem;">
+                    <p><strong>Duration:</strong> 3 sec ▼</p>
+                    <p><strong>Aspect:</strong> 16:9 ▼</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">7</span>
+                <h4>اضغط Generate</h4>
+                <p>يبدأ Rendering — استنى!</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> اضغط «Generate» أو «Create». هتشوف progress bar أو «Generating...». <strong>متقفلش الصفحة!</strong></div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">pika.art — Generating</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-btn">Generate</div>
+                    <p style="font-size:0.7rem;color:var(--primary);margin-top:8px;">⏳ Generating video... 2:34 remaining</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">8</span>
+                <h4>استنى وراجع الفيدio</h4>
+                <p>لما يخلص — شغّل وشوف الحركة.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> بعد 1–5 دقايق، الفيدio يظهر. اضغط Play — شوف: الحركة smooth؟ القطة واضحة؟ لو مش عاجبك، Generate تاني بـ Prompt مختلف.</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">pika.art — Result</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div class="mock-video">
+                      <div class="mock-play">▶</div>
+                    </div>
+                    <p style="font-size:0.65rem;text-align:center;margin-top:6px;">🐱 Cat running in garden — 3 sec</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">9</span>
+                <h4>حمّل الفيدio (Download)</h4>
+                <p>Save MP4 — للمشروع أو الواجب.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> اضغط Download أو ⋮ → Download. احفظ: <code>session5-cat-garden.mp4</code>. 🎉 مبروك — أول فيdeo AI!</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">Download complete</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-btn" style="background:var(--success);">⬇ Download MP4</div>
+                    <p style="font-size:0.75rem;margin-top:8px;">✓ session5-cat-garden.mp4 saved</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">🎉 مبروك!</div>
+            <p>لو وصلت للخطوة 9، إنت عملت أول فيdeo AI — اضغط «أكملت الجلسة» تحت!</p>
+          </div>
+        </section>
+
+        <section id="media" class="content-block reveal">
+          <h2>🖼️ صور وفيديو توضيحي</h2>
+          <div class="media-placeholder image">
+            <span class="ph-icon">🎞️</span>
+            <span class="ph-label">صورة: Frames → Video — Flipbook analogy</span>
+            <span class="ph-desc">Infographic — 24 frames = 1 second</span>
+          </div>
+          <div class="media-placeholder image">
+            <span class="ph-icon">📊</span>
+            <span class="ph-label">صورة: Text vs Image to Video</span>
+            <span class="ph-desc">مقارنة المسارين</span>
+          </div>
+          <div class="media-placeholder video">
+            <span class="ph-icon">▶️</span>
+            <span class="ph-label">فيديو: جولة Pika — Yeqeen Academy</span>
+            <span class="ph-desc">Screen recording — 9 خطوات (قريبًا)</span>
+          </div>
+          <div class="media-placeholder video">
+            <span class="ph-icon">👄</span>
+            <span class="ph-label">فيديو: Lip Sync demo — Runway/Hailuo</span>
+            <span class="ph-desc">Talking avatar example</span>
+          </div>
+        </section>
+
+        <section id="activities" class="content-block reveal">
+          <h2>🎯 أنشطة ومشروع وتحدي</h2>
+
+          <h3>أنشطة سريعة</h3>
+          <div class="activity-grid">
+            <div class="activity-card">
+              <span class="act-num">1</span>
+              <h4>Text vs Image 🖼️</h4>
+              <p>نفس الموضوع — Text to Video و Image to Video (صورة من الجلسة 4). قارن.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">2</span>
+              <h4>Camera Motion 🎥</h4>
+              <p>Prompt: «zoom in slowly on flower» vs «static shot» — لاحظ الفرق.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">3</span>
+              <h4>Duration Test ⏱️</h4>
+              <p>3s vs 4s — أيهما أوضح؟ Credits بتختلف؟</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">4</span>
+              <h4>Tool Peek 🔍</h4>
+              <p>شوف Runway و Luma — compare interfaces (من غير generate لو credits محدود).</p>
+            </div>
+          </div>
+
+          <div class="project-box">
+            <h3>📁 المشروع المصغر — «حكاية بالصور المتحركة»</h3>
+            <p><strong>المدة:</strong> 60 دقيقة | <strong>3 مشاهد (scenes)</strong></p>
+            <ol>
+              <li><strong>Scene 1 — البداية:</strong> شخصية تظهر — «Hero walks into village»</li>
+              <li><strong>Scene 2 — المشكلة:</strong> «Dragon appears in sky, villagers run»</li>
+              <li><strong>Scene 3 — النهاية:</strong> «Hero raises sword, sunset, epic»</li>
+              <li>كل scene: Prompt + Generate على Pika — 3s each.</li>
+              <li>اربط الـ 3 فيdeo في CapCut أو Clipchamp (free) — story قصيرة ~9 ثواني.</li>
+              <li>سلّم: MP4 نهائي + 3 Prompts مكتوبة.</li>
+            </ol>
+          </div>
+
+          <div class="challenge-box">
+            <h3>🏆 التحدي — Lip Sync</h3>
+            <p>خلّي شخصية «تتكلم»:</p>
+            <ol>
+              <li>ولّد أو ارفع صورة وجه (كرتون أو realistic) — من الجلسة 4.</li>
+              <li>سجّل 5 ثواني صوت (اقرأ جملة: «أنا بتعلم AI في Yeqeen Academy»).</li>
+              <li>جرب Hailuo Lip Sync أو Runway Act-One (بإذن أهلك).</li>
+              <li>الهدف: فم يتحرك مع الصوت — Lip Sync واضح!</li>
+            </ol>
+            <p style="margin-top:12px;font-weight:700;color:var(--primary);">صعب شوية — بس النتيجة «magic»! 🎬</p>
+          </div>
+        </section>
+
+        <section id="mistakes" class="content-block reveal">
+          <h2>❌ أخطاء شائعة — اتحاشاها!</h2>
+          <ul>
+            <li><strong>إغلاق الصفحة أثناء Generate:</strong> الفيدio يفشل — استنى!</li>
+            <li><strong>Prompt بدون حركة:</strong> «cat in garden» — ثابت. أضف: running، flying، waving.</li>
+            <li><strong>Duration طويل في Free:</strong> 10s ممكن يفشل — ابدأ بـ 3s.</li>
+            <li><strong>Image to Video بصورة blur:</strong> صورة واضحة = فيdeo أحسن.</li>
+            <li><strong>توقع Runway من Pika Free:</strong> كل أداة ليها جودة — Pika للتعلم.</li>
+            <li><strong>نسيان Aspect:</strong> TikTok = 9:16 — مش 16:9.</li>
+            <li><strong>Lip Sync من غير صوت واضح:</strong> صوت noise = sync غلط.</li>
+            <li><strong>استنى 10 ثواني بس:</strong> الفيدio بياخد دقايق — صبر!</li>
+          </ul>
+          <div class="callout callout-warn">
+            <div class="callout-title">⚠️ أكبر غلطة</div>
+            <p>تقفل التاب و«تنسى» — ارجع تلاقي Generation failed. <strong>استنى على الصفحة!</strong></p>
+          </div>
+        </section>
+
+        <section id="summary" class="content-block reveal">
+          <h2>📝 ملخص الجلسة</h2>
+          <div class="summary-box">
+            <ul>
+              <li>AI Video = Frames (24–60/sec) — flipbook analogy.</li>
+              <li>Text to Video، Image to Video، Lip Sync، Camera Motion.</li>
+              <li>6 أدوات: Runway، Pika، Kling، Luma، Veo، Hailuo.</li>
+              <li>FPS، Duration، Resolution، Rendering، Credits.</li>
+              <li>9 خطوات Pika — Prompt + Duration + Aspect → Download.</li>
+              <li>تحذير: متقفلش الصفحة — الفيدio بياخد وقت!</li>
+              <li>مشروع: حكاية 3 مشاهد. تحدي: Lip Sync.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="homework" class="content-block reveal">
+          <h2>📚 الواجب المنزلي</h2>
+          <div class="homework-box">
+            <h3>واجب الجلسة 5</h3>
+            <ol>
+              <li><strong>2 فيdeo (30 دق):</strong> Text to Video + Image to Video (صورة من الجلسة 4).</li>
+              <li><strong>مشروع:</strong> «حكاية بالصور المتحركة» — 3 scenes + MP4 merged.</li>
+              <li><strong>تحدي:</strong> Lip Sync — screenshot أو فيdeo.</li>
+              <li><strong>كلمات:</strong> Text to Video، Frame Rate، Lip Sync، Rendering، Duration.</li>
+              <li><strong>كويز:</strong> 4/5 على الأقل.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="quiz" class="content-block reveal">
+          <h2>✅ اختبار تفاعلي</h2>
+
+          <div class="quiz-box" data-correct="b" data-explain="Frame = إطار — صورة واحدة. 24 FPS = 24 frame في الثانية.">
+            <p class="quiz-question">1. Frame في الفيدio معناها إيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) الصوت</button>
+              <button class="quiz-option" data-value="b" type="button">B) صورة واحدة في الفيدio</button>
+              <button class="quiz-option" data-value="c" type="button">C) مدة الفيدio</button>
+              <button class="quiz-option" data-value="d" type="button">D) حجم الملف</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="a" data-explain="Text to Video = من نص/وصف إلى فيdeo متحرك.">
+            <p class="quiz-question">2. Text to Video يعني إيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) من كلمات إلى فيdeo</button>
+              <button class="quiz-option" data-value="b" type="button">B) من فيdeo إلى نص</button>
+              <button class="quiz-option" data-value="c" type="button">C) حذف الفيدio</button>
+              <button class="quiz-option" data-value="d" type="button">D) تكبير الصورة</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="c" data-explain="Image to Video = ترفع صورة — AI يحرّكها.">
+            <p class="quiz-question">3. Image to Video بيستخدم إيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) ملف PDF</button>
+              <button class="quiz-option" data-value="b" type="button">B) إيميل</button>
+              <button class="quiz-option" data-value="c" type="button">C) صورة ثابتة → فيdeo متحرك</button>
+              <button class="quiz-option" data-value="d" type="button">D) موسيقى بس</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="d" data-explain="Lip Sync = مزامنة الشفاه مع الصوت — talking avatar.">
+            <p class="quiz-question">4. Lip Sync معناها إيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) حذف الصوت</button>
+              <button class="quiz-option" data-value="b" type="button">B) تكبير الفيدio</button>
+              <button class="quiz-option" data-value="c" type="button">C) إبطاء الفيدio</button>
+              <button class="quiz-option" data-value="d" type="button">D) مزامنة الشفاه مع الصوت</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="b" data-explain="Pika — pika.art — أسهل للمبتدئين في Yeqeen Academy.">
+            <p class="quiz-question">5. أول فيdeo في الدرس عملناه على إيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) YouTube</button>
+              <button class="quiz-option" data-value="b" type="button">B) Pika</button>
+              <button class="quiz-option" data-value="c" type="button">C) TikTok Editor</button>
+              <button class="quiz-option" data-value="d" type="button">D) PowerPoint</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <h3>صح أم غلط؟</h3>
+
+          <div class="tf-box" data-correct="true" data-explain="صح — الفيدio = frames ورا بعض. Flipbook analogy.">
+            <p class="quiz-question">6. الفيدio عبارة عن صور كتير (frames) ورا بعض.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="false" data-explain="غلط — توليد الفيدio أبطأ. متقفلش الصفحة!">
+            <p class="quiz-question">7. توليد فيdeo AI أسرع من الصور — 5 ثواني.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="true" data-explain="Camera Motion = zoom، pan، orbit — حركة الكاميرا.">
+            <p class="quiz-question">8. Camera Motion يعني الكاميرا تتحرك (zoom, pan).</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="false" data-explain="Runway جودة عالية — Pika أسهل للمبتدئين.">
+            <p class="quiz-question">9. Pika أصعب من Runway للمبتدئين.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="true" data-explain="Rendering = المعالجة النهائية — Frames → MP4.">
+            <p class="quiz-question">10. Rendering = تحويل الإطارات لفيدio نهائي.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </section>
+
+        <section id="questions" class="content-block reveal">
+          <h2>💬 20 سؤال تدريبي مع إجابات نموذجية</h2>
+          <button class="btn btn-outline reveal-answers-btn" data-action="reveal-answers" type="button">أظهر الإجابات</button>
+          <div class="qa-list">
+            <div class="qa-item"><div class="qa-q"><span class="q-num">1.</span> إزاي AI Video Generation بيشتغل؟</div><div class="qa-a">AI يولّد Frames (صور) متتالية ويربطهم — 24–60 frame/sec. Flipbook analogy — صور كتير بسرعة = حركة.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">2.</span> إيه Text to Video؟</div><div class="qa-a">تكتب Prompt — AI يولّد فيdeo من الوصف. مثال: «cat running in garden».</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">3.</span> إيه Image to Video؟</div><div class="qa-a">ترفع صورة ثابتة — AI يحرّكها. مثال: صورة قطة → قطة بتتحرك.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">4.</span> إيه Lip Sync؟</div><div class="qa-a">مزامنة شفاه شخصية/avatar مع ملف صوت — talking head.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">5.</span> إيه Camera Motion؟</div><div class="qa-a">حركة الكاميرا في الفيدio: zoom in، pan left، drone fly، static.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">6.</span> إيه Frame Rate (FPS)؟</div><div class="qa-a">عدد الإطارات في الثانية — 24 (سينما)، 30 (YouTube)، 60 (smooth/games).</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">7.</span> إيه Rendering؟</div><div class="qa-a">المعالجة النهائية — تحويل Frames + effects → ملف MP4.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">8.</span> ليه Pika مناسب للمبتدئين؟</div><div class="qa-a">واجهة بسيطة، free tier، Text/Image to Video، نتائج حلوة — Yeqeen Academy choice.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">9.</span> Runway vs Pika؟</div><div class="qa-a">Runway: جودة احترافية، credits، Gen-3. Pika: أسهل، free، 3–4s — للتعلم.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">10.</span> ليه متقفلش الصفحة أثناء Generate؟</div><div class="qa-a">Generation بياخد 1–5+ دقايق — إغلاق = fail. استنى على نفس التاب!</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">11.</span> إيه Duration في AI Video؟</div><div class="qa-a">مدة الفيدio بالثواني — Free غالبًا 3–5s، Paid أطول.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">12.</span> Kling AI مميز في إيه؟</div><div class="qa-a">فيدioهات أطول (5–10s)، realistic motion، free credits.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">13.</span> Luma Dream Machine؟</div><div class="qa-a">Realistic physics — مية، gravity — cinematic motion.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">14.</span> Veo (Google)؟</div><div class="qa-a">نموذج فيdeo Google — gemini.google.com — جودة عالية، محدود availability.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">15.</span> Hailuo Lip Sync؟</div><div class="qa-a">hailuoai.video — Lip Sync + realistic characters — free tier.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">16.</span> Prompt فيdeo — إيه المهم؟</div><div class="qa-a">الحركة (running، flying) + Camera Motion (follow، zoom) + وصف المشهد.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">17.</span> مشروع «حكاية بالصور المتحركة»؟</div><div class="qa-a">3 scenes — بداية، مشكلة، نهاية — 3 فيdeoهات Pika → merge في CapCut.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">18.</span> Aspect 9:16 لإيه؟</div><div class="qa-a">TikTok، Reels، Stories — portrait vertical.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">19.</span> Credits في أدوات الفيدio؟</div><div class="qa-a">رصيد استخدام — كل generation يخصم credits — Free محدود يوميًا.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">20.</span> أول خطوة عملية في الجلسة؟</div><div class="qa-a">9 خطوات Pika — Text to Video — cat in garden — Download session5-cat-garden.mp4.</div></div>
+          </div>
+        </section>
+
+        <section id="resources" class="content-block reveal">
+          <h2>🔗 مصادر إضافية</h2>
+          <div class="resource-links">
+            <a href="https://pika.art" class="resource-link" target="_blank" rel="noopener noreferrer"><span class="rl-icon">🎬</span><span>Pika — pika.art (الدرس العملي)</span></a>
+            <a href="https://runwayml.com" class="resource-link" target="_blank" rel="noopener noreferrer"><span class="rl-icon">🎥</span><span>Runway — runwayml.com</span></a>
+            <a href="https://klingai.com" class="resource-link" target="_blank" rel="noopener noreferrer"><span class="rl-icon">🎞️</span><span>Kling AI — klingai.com</span></a>
+            <a href="https://lumalabs.ai" class="resource-link" target="_blank" rel="noopener noreferrer"><span class="rl-icon">✨</span><span>Luma Dream Machine — lumalabs.ai</span></a>
+            <a href="https://hailuoai.video" class="resource-link" target="_blank" rel="noopener noreferrer"><span class="rl-icon">👄</span><span>Hailuo — Lip Sync — hailuoai.video</span></a>
+            <a href="session-4.html" class="resource-link"><span class="rl-icon">⬅️</span><span>الجلسة 4 — توليد الصور (السابقة)</span></a>
+            <a href="../pages/resources.html" class="resource-link"><span class="rl-icon">📚</span><span>صفحة المصادر — Yeqeen Academy</span></a>
+          </div>
+          <div class="callout callout-note" style="margin-top:24px;">
+            <div class="callout-title">📌 تهانينا!</div>
+            <p>كملت <strong>الجلسات 4 و 5</strong> — صور + فيdeo! جهّز مشروع «حكاية بالصور المتحركة» للعرض في الجلسة الجاية.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="complete-bar">
+    <div class="cert-progress">
+      <svg class="cert-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="18" fill="none" stroke="var(--border)" stroke-width="4"/>
+        <circle class="cert-ring-fill" cx="22" cy="22" r="18" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+      </svg>
+      <span>تقدم الشهادة: <strong data-progress-text>0%</strong></span>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <a href="../pages/sessions.html" class="btn btn-outline">كل الجلسات</a>
+      <button class="btn btn-primary" data-action="complete-lesson" data-session="5">أكملت الجلسة — سجّل تقدمي</button>
+    </div>
+  </div>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo" style="margin-bottom:16px;">
+            <div class="logo-mark">Y</div>
+            <div class="logo-text">Yeqeen Academy<span>AI Kids Masterclass</span></div>
+          </a>
+          <p>منصة تعليمية احترافية لتعلّم الذكاء الاصطناعي من الصفر للاحتراف — لطلاب السن من 10 إلى 16 سنة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>التنقل</h4>
+          <a href="../index.html">الرئيسية</a>
+          <a href="../pages/about.html">عن الدورة</a>
+          <a href="../pages/sessions.html">الجلسات</a>
+          <a href="../pages/projects.html">المشاريع</a>
+        </div>
+        <div class="footer-col">
+          <h4>التعلم</h4>
+          <a href="session-4.html">الجلسة 4</a>
+          <a href="session-5.html">الجلسة 5</a>
+          <a href="../pages/resources.html">المصادر</a>
+          <a href="../pages/faq.html">الأسئلة الشائعة</a>
+        </div>
+        <div class="footer-col">
+          <h4>تواصل</h4>
+          <a href="../pages/contact.html">اتصل بنا</a>
+          <a href="../pages/instructor.html">المدرّس</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Yeqeen Academy. جميع الحقوق محفوظة.</span>
+        <span>تعلّم الذكاء الاصطناعي من الصفر للاحتراف</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="../js/script.js"></script>
+</body>
+</html>

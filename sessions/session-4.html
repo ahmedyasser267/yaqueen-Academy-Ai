@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الجلسة 4 — توليد الصور بالذكاء الاصطناعي | Yeqeen Academy AI Kids Masterclass">
+  <meta name="keywords" content="توليد صور, AI images, Midjourney, Prompt Engineering, Yeqeen Academy">
+  <meta name="author" content="Yeqeen Academy">
+  <title>الجلسة 4 — توليد الصور بالذكاء الاصطناعي | Yeqeen Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23D60000' rx='20' width='100' height='100'/><text y='68' x='50' text-anchor='middle' font-size='55' fill='white' font-family='Arial' font-weight='bold'>Y</text></svg>">
+</head>
+<body>
+
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">Yeqeen Academy</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <p style="color:var(--text-muted);font-size:0.9rem;">جاري التحميل...</p>
+  </div>
+
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-label="بحث">
+    <div class="search-box">
+      <input type="search" id="search-input" class="search-input" placeholder="ابحث عن جلسة أو درس..." aria-label="بحث في الدروس" autocomplete="off">
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <header class="navbar" role="banner">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo" aria-label="Yeqeen Academy الصفحة الرئيسية">
+        <div class="logo-mark">Y</div>
+        <div class="logo-text">Yeqeen Academy<span>AI Kids Masterclass</span></div>
+      </a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../pages/about.html">عن الدورة</a>
+        <a href="../pages/instructor.html">المدرّس</a>
+        <a href="../pages/sessions.html" class="active">الجلسات</a>
+        <a href="../pages/projects.html">المشاريع</a>
+        <a href="../pages/resources.html">المصادر</a>
+        <a href="../pages/faq.html">الأسئلة</a>
+        <a href="../pages/contact.html">تواصل</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-action="open-search" aria-label="بحث" title="بحث (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" data-action="toggle-theme" aria-label="الوضع الداكن"></button>
+        <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="قائمة الموبايل">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../pages/about.html">عن الدورة</a>
+    <a href="../pages/instructor.html">المدرّس</a>
+    <a href="../pages/sessions.html" class="active">الجلسات</a>
+    <a href="../pages/projects.html">المشاريع</a>
+    <a href="../pages/resources.html">المصادر</a>
+    <a href="../pages/faq.html">الأسئلة الشائعة</a>
+    <a href="../pages/contact.html">تواصل معنا</a>
+  </nav>
+
+  <main>
+    <div class="container lesson-layout">
+
+      <aside class="lesson-sidebar" aria-label="فهرس الدرس">
+        <div class="sidebar-title">فهرس الجلسة 4</div>
+        <nav class="sidebar-nav">
+          <a href="#intro">مقدمة الجلسة</a>
+          <a href="#objectives">أهداف الجلسة</a>
+          <a href="#what-you-learn">إيه اللي هتتعلمه</a>
+          <a href="#theory">الشرح الكامل</a>
+          <a href="#keywords">الكلمات الإنجليزية</a>
+          <a href="#scenarios">سيناريوهات عملية</a>
+          <a href="#steps">خطوات أول صورة</a>
+          <a href="#media">صور وفيديو</a>
+          <a href="#activities">أنشطة ومشروع</a>
+          <a href="#mistakes">أخطاء شائعة</a>
+          <a href="#summary">الملخص</a>
+          <a href="#homework">الواجب</a>
+          <a href="#quiz">اختبار تفاعلي</a>
+          <a href="#questions">أسئلة تدريبية</a>
+          <a href="#resources">مصادر إضافية</a>
+        </nav>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>تقدم الشهادة</span>
+            <span data-progress-text>0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">الجلسات المكتملة: <span data-progress-count>0 / 5</span></p>
+        </div>
+      </aside>
+
+      <div class="lesson-content">
+
+        <header class="lesson-banner">
+          <div class="lesson-banner-inner">
+            <p class="session-label">الجلسة 4 من 12 — AI Kids Masterclass</p>
+            <h1>توليد الصور بالذكاء الاصطناعي</h1>
+            <p style="opacity:0.9;font-size:1.05rem;max-width:640px;">AI Image Generation — هتتعلم إزاي AI بيرسم صور من كلماتك، وتجرب أدوات زي Microsoft Image Creator وتكتب Prompts احترافية.</p>
+            <div class="lesson-banner-meta">
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                90 دقيقة تقريبًا
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                متوسط — بعد ChatGPT
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                تطبيق عملي + كويز
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <section id="intro" class="content-block reveal">
+          <h2>📖 مقدمة الجلسة</h2>
+          <p>أهلاً بيك في <strong>الجلسة 4</strong> من Yeqeen Academy! في الجلسات اللي فاتت اتعلمت إزاي AI يتكلم معاك (ChatGPT). النهارده هنشوف <strong>إزاي AI يرسم</strong> — مش بس يكتب!</p>
+          <p>تخيّل إنك بتقول لـ AI: «ارسم قطة بتلعب بكرة في غروب الشمس بأسلوب كرتون» — وفي ثواني تلاقي 4 صور مختلفة قدامك. ده مش سحر — ده <strong>AI Image Generation</strong> (توليد الصور بالذكاء الاصطناعي).</p>
+          <div class="callout callout-note">
+            <div class="callout-title">📌 ملاحظة مهمة</div>
+            <p>الصور اللي AI بيولّدها <strong>مش حقيقية</strong> — اتعملت من صفر بناءً على وصفك. زي ما الرسّام بيرسم من خياله، AI «اتدرب» على ملايين الصور واتعلم يقلّد الأنماط.</p>
+          </div>
+          <p>في الجلسة دي هنفهم إزاي الصور بتتولّد، نتعرف على 6 أدوات مشهورة، ونتعلم <strong>Prompt Engineering للصور</strong> — يعني إزاي تكتب وصف يطلع صورة حلوة. وبعدين <strong>هنعمل أول صورة بإيدنا</strong> على Microsoft Image Creator خطوة بخطوة.</p>
+          <div class="callout callout-tip">
+            <div class="callout-title">💡 نصيحة قبل ما تبدأ</div>
+            <p>جهّز حساب Microsoft (Outlook/Hotmail) — هنستخدمه في Microsoft Image Creator. وخد إذن ولي أمرك قبل ما تفتح أي موقع جديد.</p>
+          </div>
+        </section>
+
+        <section id="objectives" class="content-block reveal">
+          <h2>🎯 أهداف الجلسة</h2>
+          <p>بنهاية الجلسة دي، المفروض تكون قادر على:</p>
+          <ul>
+            <li>تشرح إزاي AI Image Generation بيشتغل (بالتشبيه والمصنع)</li>
+            <li>تميّز بين 6 أدوات توليد صور ومتى تستخدم كل واحدة</li>
+            <li>تكتب Prompt صورة كامل: Subject + Style + Lighting + Camera + Aspect + Negative</li>
+            <li>تعرف أنماط الرسم (Realistic, Cartoon, Anime...) وإضاءات وزوايا</li>
+            <li>تطبّق Negative Prompt و Character Consistency</li>
+            <li>تولّد أول صورة على Microsoft Image Creator في 8 خطوات</li>
+            <li>تعمل مشروع «شخصية كرتونية خاصة» وتحدي Ideogram poster</li>
+            <li>تحل الكويز وتجاوب على 20 سؤال مراجعة</li>
+          </ul>
+        </section>
+
+        <section id="what-you-learn" class="content-block reveal">
+          <h2>✨ إيه اللي هتتعلمه</h2>
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="ic-icon">🎨</div>
+              <h4>كيف يعمل AI الصور</h4>
+              <p>ملايين الصور + تشبيه الشيف — من Data للصورة النهائية.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🛠️</div>
+              <h4>6 أدوات مشهورة</h4>
+              <p>ChatGPT Images، Midjourney، Leonardo، Firefly، Ideogram، Image Creator.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">✍️</div>
+              <h4>Prompt Engineering</h4>
+              <p>Subject، Style، Lighting، Camera، Aspect، Negative Prompt.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🖼️</div>
+              <h4>8 خطوات عملية</h4>
+              <p>Microsoft Image Creator مع browser mockups لكل خطوة.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🎭</div>
+              <h4>أنماط وزوايا</h4>
+              <p>Realistic، Cartoon، Anime، Watercolor، 3D Render + إضاءات وزوايا.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">✅</div>
+              <h4>اختبار وتدريب</h4>
+              <p>كويز MCQ + صح/غلط + 20 سؤال مع إجابات.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="theory" class="content-block reveal">
+          <h2>📚 الشرح الكامل</h2>
+
+          <h3>إزاي AI Image Generation بيشتغل؟</h3>
+          <p>أدوات توليد الصور (زي Midjourney و DALL·E) اتدربت على <strong>ملايين الصور</strong> من الإنترنت — قطة، كلب، منظر، شخص، كرتون، واقعي... AI شاف patterns: «القطة ليها ودان مدببة»، «الغروب لونه برتقالي»، «الكرتون فيه خطوط سميكة».</p>
+
+          <div class="example-box real">
+            <div class="example-label">تشبيه الشيف 👨‍🍳</div>
+            <p>تخيّل شيف اتذوق <strong>مليون طبق</strong> في حياته — بيتza، كشري، sushi، حلويات... لما تقوله «عايز حاجة حلوة زي الكنافة بس بشكل جديد»، هو <strong>مش بينسخ</strong> كنافة — بيخلط أفكار من كل اللي ذاقه ويطلع طبق جديد.</p>
+            <p>AI الصور نفس الفكرة: «ذاق» ملايين الصور — لما تكتب Prompt، بيخلط patterns ويطلع صورة <strong>جديدة</strong> من وصفك.</p>
+          </div>
+
+          <div class="diagram-box">
+            <div class="flow-row">
+              <div class="flow-node">📝 Prompt<br><small>وصفك</small></div>
+              <span class="flow-arrow">←</span>
+              <div class="flow-node alt">🧠 Model<br><small>نموذج الصور</small></div>
+              <span class="flow-arrow">←</span>
+              <div class="flow-node">🎲 Noise<br><small>ضجيج عشوائي</small></div>
+              <span class="flow-arrow">←</span>
+              <div class="flow-node alt">🖼️ Image<br><small>الصورة النهائية</small></div>
+            </div>
+            <p style="text-align:center;margin-top:20px;font-size:0.9rem;color:var(--text-muted);">AI يبدأ من «ضجيج» وي refine لحد ما يطابق وصفك — زي نحت من بلوكة</p>
+          </div>
+
+          <div class="callout callout-fact">
+            <div class="callout-title">🔬 حقيقة علمية</div>
+            <p>أغلب أدوات الصور الحديثة تستخدم <strong>Diffusion Models</strong> — النموذج يتعلم إزاي «يمسح» الضجيج خطوة خطوة لحد ما تظهر صورة واضحة. مش محتاج تفهم الرياضيات — بس تعرف: Prompt أحسن = صورة أحسن!</p>
+          </div>
+
+          <h3>أدوات توليد الصور — مقارنة شاملة</h3>
+          <p>دي أشهر 6 أدوات في 2026 — كل واحدة ليها نقاط قوة. اقرأ البطاقات واختار اللي يناسب مشروعك:</p>
+
+          <div class="tools-grid">
+
+            <article class="tool-card">
+              <h4>ChatGPT Images</h4>
+              <p class="tool-company">OpenAI — داخل chatgpt.com</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>توليد صور من جوه محادثة ChatGPT — تكتب وصف وتاخد صورة في نفس الشات.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>لو عندك ChatGPT أصلاً — مش محتاج موقع تاني. سهل للمبتدئين.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني محدود — Plus/Paid لصور أكتر وجودة أعلى.</dd>
+                <dt>مميزات</dt>
+                <dd>سهل، عربي، تعديل بالمحادثة («غيّر اللون»)، تكامل مع النص.</dd>
+                <dt>إيجابيات</dt>
+                <dd>مفيش موقع جديد، follow-up سهل، مناسب للمشاريع المدرسية.</dd>
+                <dt>سلبيات</dt>
+                <dd>تحكم أقل في Style، مفيش Seed، جودة أقل من Midjourney أحيانًا.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a></dd>
+                <dt>بدائل</dt>
+                <dd>Microsoft Image Creator، Leonardo AI</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Midjourney</h4>
+              <p class="tool-company">Midjourney Inc. — midjourney.com</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>أشهر أداة صور فنية — جودة عالية جدًا، واقعية وخيالية.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>لما عايز صورة «احترافية» — posters، concept art، خيال علمي.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مدفوع بس — plans من ~$10/شهر. مفيش free tier دائم.</dd>
+                <dt>مميزات</dt>
+                <dd>جودة خرافية، Styles كتير، Upscale، Variations، Community.</dd>
+                <dt>إيجابيات</dt>
+                <dd>أفضل جودة في السوق، نتائج «wow»، Discord community.</dd>
+                <dt>سلبيات</dt>
+                <dd>مدفوع، Discord (مش موقع بسيط)، Prompts بالإنجليزي أفضل.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://midjourney.com" target="_blank" rel="noopener">midjourney.com</a></dd>
+                <dt>بدائل</dt>
+                <dd>Leonardo AI، Adobe Firefly</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Leonardo AI</h4>
+              <p class="tool-company">Leonardo.Ai — leonardo.ai</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>منصة صور + games assets — واجهة ويب سهلة، models كتير.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>شخصيات ألعاب، icons، illustrations — free tokens يوميًا.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني محدود (~150 tokens/يوم) — Paid للاستخدام الكثيف.</dd>
+                <dt>مميزات</dt>
+                <dd>Character Reference، Canvas edit، Models جاهزة، Real-time.</dd>
+                <dt>إيجابيات</dt>
+                <dd>Free tier كويس، واجهة واضحة، Character Consistency.</dd>
+                <dt>سلبيات</dt>
+                <dd>Tokens بتخلص، بعض الموديلات مدفوعة، Ads في Free.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://leonardo.ai" target="_blank" rel="noopener">leonardo.ai</a></dd>
+                <dt>بدائل</dt>
+                <dd>Midjourney، Ideogram</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Adobe Firefly</h4>
+              <p class="tool-company">Adobe — firefly.adobe.com</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>AI صور من Adobe — آمن تجاريًا، متكامل مع Photoshop.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>مشاريع مدرسية/تجارية — Adobe بيدرب على content licensed.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني محدود — Creative Cloud للاستخدام الكامل.</dd>
+                <dt>مميزات</dt>
+                <dd>Text to Image، Generative Fill، Style Reference، Commercial safe.</dd>
+                <dt>إيجابيات</dt>
+                <dd>حقوق استخدام أوضح، جودة Adobe، Text effects.</dd>
+                <dt>سلبيات</dt>
+                <dd>أقل «wow» من Midjourney، محتاج Adobe account.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://firefly.adobe.com" target="_blank" rel="noopener">firefly.adobe.com</a></dd>
+                <dt>بدائل</dt>
+                <dd>Canva AI، Microsoft Image Creator</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Ideogram</h4>
+              <p class="tool-company">Ideogram — ideogram.ai</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>AI صور <strong>ممتاز في كتابة النص</strong> على الصورة — posters، logos.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>لما محتاج كلمة أو جملة <strong>واضحة</strong> في الصورة (Midjourney ضعيف في ده).</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني محدود — Plus للصور أكتر وPriority.</dd>
+                <dt>مميزات</dt>
+                <dd>Typography قوي، Magic Prompt، Remix، Styles.</dd>
+                <dt>إيجابيات</dt>
+                <dd>أفضل أداة للنص في الصور، posters احترافية، سهل.</dd>
+                <dt>سلبيات</dt>
+                <dd>Character consistency أضعف، Free محدود.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://ideogram.ai" target="_blank" rel="noopener">ideogram.ai</a></dd>
+                <dt>بدائل</dt>
+                <dd>Canva، Adobe Firefly (Text)</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Microsoft Image Creator</h4>
+              <p class="tool-company">Microsoft — bing.com/images/create</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>توليد صور مجاني من Microsoft — powered by DALL·E — 4 صور كل مرة.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd><strong>أفضل بداية للمبتدئين</strong> — مجاني، عربي، حساب Microsoft بس.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني مع Boosts يومية — Microsoft Rewards لل boosts إضافية.</dd>
+                <dt>مميزات</dt>
+                <dd>4 variations، Download، Share، Prompt بالعربي، سهل جدًا.</dd>
+                <dt>إيجابيات</dt>
+                <dd>100% مجاني للتعلم، مناسب Yeqeen Academy، واجهة بسيطة.</dd>
+                <dt>سلبيات</dt>
+                <dd>Queue أحيانًا، جودة أقل من Midjourney، مفيش advanced controls.</dd>
+                <dt>الموقع</dt>
+                <dd><a href="https://bing.com/images/create" target="_blank" rel="noopener">bing.com/images/create</a></dd>
+                <dt>بدائل</dt>
+                <dd>ChatGPT Images، Leonardo AI Free</dd>
+              </dl>
+            </article>
+
+          </div>
+
+          <h3>Prompt Engineering للصور ✍️</h3>
+          <p>Prompt Engineering = فن كتابة الوصف — كل ما الوصف أوضح، الصورة أحسن. الصيغة الذهبية:</p>
+
+          <div class="prompt-box" data-prompt="A cute orange cat playing with a red ball, sunset golden hour lighting, cartoon style, close-up shot, soft shadows, vibrant colors, 4K quality">
+            <div class="prompt-label">📋 Prompt Formula — انسخ وعدّل</div>
+            <p style="direction:ltr;text-align:left;font-family:monospace;font-size:0.85rem;margin:8px 0;">[Subject] + [Style] + [Lighting] + [Camera Angle] + [Aspect Ratio] + [Negative Prompt]</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>العنصر</th>
+                  <th>بالإنجليزي</th>
+                  <th>مثال</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Subject — الموضوع</strong></td>
+                  <td>Subject</td>
+                  <td>A cute orange cat playing with a red ball</td>
+                </tr>
+                <tr>
+                  <td><strong>Style — الأسلوب</strong></td>
+                  <td>Style</td>
+                  <td>cartoon style / realistic / anime / watercolor</td>
+                </tr>
+                <tr>
+                  <td><strong>Lighting — الإضاءة</strong></td>
+                  <td>Lighting</td>
+                  <td>soft lighting / golden hour / dramatic lighting</td>
+                </tr>
+                <tr>
+                  <td><strong>Camera — زاوية الكاميرا</strong></td>
+                  <td>Camera Angle</td>
+                  <td>close-up / wide shot / bird's eye view</td>
+                </tr>
+                <tr>
+                  <td><strong>Aspect — نسبة الأبعاد</strong></td>
+                  <td>Aspect Ratio</td>
+                  <td>1:1 square / 16:9 landscape / 9:16 portrait</td>
+                </tr>
+                <tr>
+                  <td><strong>Negative — استبعاد</strong></td>
+                  <td>Negative Prompt</td>
+                  <td>blurry, ugly, extra fingers, text, watermark</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>أنماط الرسم (Styles)</h3>
+          <div class="info-cards">
+            <div class="info-card"><div class="ic-icon">📷</div><h4>Realistic</h4><p>واقعي — زي صورة حقيقية. مثال: «photorealistic portrait»</p></div>
+            <div class="info-card"><div class="ic-icon">🎨</div><h4>Cartoon</h4><p>كرتون — خطوط ملونة، Disney/Pixar. مثال: «cartoon style, colorful»</p></div>
+            <div class="info-card"><div class="ic-icon">🇯🇵</div><h4>Anime</h4><p>أنمي ياباني — عيون كبيرة، ألوان زاهية. مثال: «anime style, manga»</p></div>
+            <div class="info-card"><div class="ic-icon">🖌️</div><h4>Watercolor</h4><p>ألوان مائية — ناعم، فني. مثال: «watercolor painting, soft edges»</p></div>
+            <div class="info-card"><div class="ic-icon">🎮</div><h4>3D Render</h4><p>ثلاثي الأبعاد — ألعاب، Blender. مثال: «3D render, Unreal Engine»</p></div>
+          </div>
+
+          <h3>الإضاءة (Lighting)</h3>
+          <ul>
+            <li><strong>Soft Lighting</strong> — إضاءة ناعمة، مناسبة portraits وصور هادية</li>
+            <li><strong>Golden Hour</strong> — غروب/شروق — ألوان دافئة برتقالية (مثالي للمناظر)</li>
+            <li><strong>Dramatic Lighting</strong> — تباين قوي، ظلال — أفلام، mystery</li>
+          </ul>
+
+          <h3>زوايا الكاميرا (Camera Angles)</h3>
+          <ul>
+            <li><strong>Close-up</strong> — قريب — وجه، تفاصيل صغيرة</li>
+            <li><strong>Wide Shot</strong> — بعيد — منظر كامل، شخصية في بيئة</li>
+            <li><strong>Bird's Eye View</strong> — من فوق — خريطة، مدينة، طاولة</li>
+          </ul>
+
+          <h3>نسب الأبعاد (Aspect Ratio)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>النسبة</th><th>الاسم</th><th>الاستخدام</th></tr></thead>
+              <tbody>
+                <tr><td>1:1</td><td>Square</td><td>Instagram post، avatar، icon</td></tr>
+                <tr><td>16:9</td><td>Landscape</td><td>YouTube thumbnail، عرض تقديمي، خلفية</td></tr>
+                <tr><td>9:16</td><td>Portrait</td><td>TikTok، Reels، Story، موبايل</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Negative Prompt — «متعملش كده!»</h3>
+          <p>Negative Prompt = اللي <strong>مش</strong> عايزه في الصورة. AI أحيانًا بيضيف أصابع زيادة أو blur — Negative Prompt يمنعه:</p>
+          <div class="example-box real">
+            <div class="example-label">مثال Negative Prompt</div>
+            <p style="direction:ltr;text-align:left;"><code>blurry, ugly, deformed, extra fingers, bad anatomy, watermark, text, logo, low quality</code></p>
+          </div>
+
+          <h3>Character Consistency — نفس الشخصية</h3>
+          <p>Character Consistency = إن الشخصية تفضل <strong>نفس الشكل</strong> في أكتر من صورة — زي بطل كوميكس. أدوات زي Leonardo (Character Reference) و Midjourney (--cref) بتساعد. أو اكتب نفس الوصف بالظبط + Seed (رقم عشوائي ثابت).</p>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">⚠️ أمان وحقوق</div>
+            <p>① متولّدش صور لناس حقيقيين من غير إذن. ② متستخدمش صور AI للغش في مسابقات «رسم». ③ بعض الصور فيها bias — AI اتدرب على data فيها stereotypes. ④ اسأل ولي أمرك قبل أي اشتراك مدفوع.</p>
+          </div>
+        </section>
+
+        <section id="keywords" class="content-block reveal">
+          <h2>🔤 الكلمات الإنجليزية المهمة</h2>
+          <div class="table-wrap">
+            <table class="keywords-table data-table">
+              <thead>
+                <tr><th>المصطلح</th><th>النطق</th><th>المعنى</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Prompt Engineering</td><td>برومبت إنجينيرينج</td><td>هندسة الأوامر — كتابة وصف احترافي</td></tr>
+                <tr><td>Style</td><td>ستايل</td><td>أسلوب الرسم — realistic, cartoon...</td></tr>
+                <tr><td>Lighting</td><td>لايتينج</td><td>الإضاءة في الصورة</td></tr>
+                <tr><td>Camera Angle</td><td>كاميرا آنجل</td><td>زاوية التصوير — close-up, wide...</td></tr>
+                <tr><td>Aspect Ratio</td><td>اسبكت ريشيو</td><td>نسبة العرض للارتفاع — 1:1, 16:9</td></tr>
+                <tr><td>Negative Prompt</td><td>نيجاتيف برومبت</td><td>وصف اللي مش عايزه في الصورة</td></tr>
+                <tr><td>Character Consistency</td><td>كاراكتر كonsistency</td><td>ثبات شكل الشخصية بين الصور</td></tr>
+                <tr><td>Render</td><td>رندر</td><td>توليد/إخراج الصورة النهائية</td></tr>
+                <tr><td>Upscale</td><td>أبسكيل</td><td>تكبير الصورة بجودة أعلى</td></tr>
+                <tr><td>Seed</td><td>سيد</td><td>رقم عشوائي — نفس Seed = نتائج مشابهة</td></tr>
+                <tr><td>Diffusion</td><td>ديفيوzhn</td><td>نموذج ينظّف ضجيج لحد ما تظهر صورة</td></tr>
+                <tr><td>Variation</td><td>فارييشن</td><td>نسخة مختلفة من نفس الفكرة</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="scenarios" class="content-block reveal">
+          <h2>🎬 سيناريوهات عملية</h2>
+          <div class="scenario-list">
+            <article class="scenario-card">
+              <h4>السيناريو 1: Style — مشروع مدرسة 🎨</h4>
+              <p><strong>الموقف:</strong> المدرّسة طلبت رسم «هرم أهرامات» لعرض PowerPoint.</p>
+              <p><strong>Prompt صح:</strong> «Ancient Egyptian pyramid at sunset, watercolor painting style, golden hour, wide shot, 16:9»</p>
+              <p><strong>Prompt غلط:</strong> «هرم» — هيطلع أي حاجة، مش watercolor.</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 2: Negative Prompt — أصابع زيادة ✋</h4>
+              <p><strong>الموقف:</strong> AI رسم شخصية بـ 6 أصابع!</p>
+              <p><strong>الحل:</strong> أضف Negative: «extra fingers, deformed hands, bad anatomy» — أو جرب Variation تانية.</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 3: Aspect Ratio — TikTok vs YouTube 📱</h4>
+              <p><strong>الموقف:</strong> عايز صورة لـ TikTok (عمودي) و YouTube (أفقي).</p>
+              <p><strong>الحل:</strong> TikTok → 9:16 portrait. YouTube thumbnail → 16:9 landscape. نفس الموضوع، Aspect مختلف!</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 4: Character Consistency — بطل كوميكس 🦸</h4>
+              <p><strong>الموقف:</strong> عايز 3 صور لنفس البطل: واقف، جري، نايم.</p>
+              <p><strong>الحل:</strong> اكتب وصف الشخصية <strong>بالظبط</strong> في كل Prompt: «Blue-haired boy, red cape, yellow boots» + غيّر Action بس. أو استخدم Leonardo Character Reference.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="steps" class="content-block reveal">
+          <h2>🛠️ خطوة بخطوة: أول صورة على Microsoft Image Creator</h2>
+          <p>هنعمل أول صورة مجانية على <strong>Microsoft Image Creator</strong> — أسهل أداة للمبتدئين. اتبع الخطوات مع كل mockup:</p>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">⚠️ قبل ما تبدأ</div>
+            <p>① حساب Microsoft (Outlook/Hotmail). ② إذن ولي الأمر. ③ Prompt جاهز: «A cute orange cat playing with a red ball, sunset, cartoon style, close-up»</p>
+          </div>
+
+          <div class="steps-practical">
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">1</span>
+                <h4>افتح bing.com/images/create</h4>
+                <p>من Chrome أو Edge — اكتب العنوان في شريط العنوان.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> افتح المتصفح → اكتب <code style="direction:ltr;">bing.com/images/create</code> → Enter. هتشوف صفحة «Image Creator from Microsoft Designer».</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">https://bing.com/images/create</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-logo" style="font-size:1rem;">Image Creator</div>
+                    <p style="font-size:0.75rem;color:var(--text-muted);">Powered by DALL·E</p>
+                    <p style="font-size:0.8rem;font-weight:700;">Create images from words with AI</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">2</span>
+                <h4>سجّل دخول حساب Microsoft</h4>
+                <p>اضغط Sign in — استخدم Outlook أو Hotmail أو حساب Microsoft تاني.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> لو مش مسجل، اضغط «Sign in» أعلى اليمين → أدخل الإيميل وكلمة السر. لو مفيش حساب، «Create one» — بإذن أهلك.</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">login.microsoftonline.com</div>
+                  </div>
+                  <div class="browser-body">
+                    <p style="font-weight:800;margin-bottom:8px;">Sign in</p>
+                    <div class="mock-field" style="direction:ltr;text-align:left;">student2026@outlook.com</div>
+                    <div class="mock-btn">Next</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">3</span>
+                <h4>دور على خانة «Describe the image you want»</h4>
+                <p>مربع كبير في نص الصفحة — هنا هتكتب الـ Prompt.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> بعد تسجيل الدخول، هتلاقي مربع نص مكتوب «Describe the image you want» أو «صف الصورة اللي عايزها». اضغط جواه — المؤشر يومض.</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">bing.com/images/create</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <label style="font-size:0.75rem;font-weight:700;">Describe the image you want</label>
+                    <div class="mock-input" style="width:100%;min-height:60px;opacity:0.6;">Click here to type...</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">4</span>
+                <h4>اكتب Prompt مفصّل</h4>
+                <p>Subject + Style + Lighting + Camera — كل ما أوضح، أحسن!</p>
+                <div class="step-detail">
+                  <strong>Prompt جاهز:</strong>
+                  <div class="prompt-box" data-prompt="A cute orange cat playing with a red ball, sunset golden hour lighting, cartoon style, close-up shot, soft shadows, vibrant colors">
+                    <div class="prompt-label">📋 انسخ الـ Prompt</div>
+                  </div>
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">bing.com/images/create</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div class="mock-input" style="width:100%;direction:ltr;text-align:left;font-size:0.7rem;">A cute orange cat playing with a red ball, sunset golden hour, cartoon style, close-up</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">5</span>
+                <h4>اضغط Create (إنشاء)</h4>
+                <p>زر أزرق أو أحمر جنب المربع — يبدأ التوليد.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> بعد ما تكتب Prompt، اضغط «Create» أو «Join & Create». AI هيبدأ يشتغل — ممكن تشوف loading أو «Creating your images...».</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">bing.com/images/create</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-btn" style="background:linear-gradient(135deg,#0078d4,#005a9e);">Create</div>
+                    <p style="font-size:0.7rem;color:var(--text-muted);margin-top:8px;">⏳ Creating your images...</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">6</span>
+                <h4>استنى — 4 صور هتظهر</h4>
+                <p>Microsoft بيطلع 4 variations — اختار الأحلى!</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> بعد 10–30 ثانية (أحيانًا أطول)، هتظهر 4 صور في grid. كل واحدة interpretation مختلفة لنفس الـ Prompt. دور على الأنسب.</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">bing.com/images/create — Results</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div class="mock-grid-4">
+                      <div class="mock-img-thumb">🐱</div>
+                      <div class="mock-img-thumb">🐱</div>
+                      <div class="mock-img-thumb">🐱</div>
+                      <div class="mock-img-thumb">🐱</div>
+                    </div>
+                    <p style="font-size:0.65rem;text-align:center;margin-top:6px;">4 variations — اختار واحدة</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">7</span>
+                <h4>اضغط على الصورة لتكبيرها</h4>
+                <p>Click to enlarge — شوف التفاصيل قبل التحميل.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> اضغط على أي صورة من الـ 4 — هتفتح أكبر. شوف: هل القطة واضحة؟ الألوان حلوة؟ لو مش عاجباك، جرب Prompt تاني أو Variation.</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">Image preview — enlarged</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-img-thumb" style="width:100%;aspect-ratio:1;font-size:3rem;">🐱⚽🌅</div>
+                    <p style="font-size:0.7rem;margin-top:6px;">Click outside to close</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">8</span>
+                <h4>حمّل الصورة (Download)</h4>
+                <p>Save — احفظ على الجهاز للمشروع أو الواجب.</p>
+                <div class="step-detail"><strong>بالتفصيل:</strong> اضغط «Download» أو «Save» أو كليك يمين → Save image as. احفظ في مجلد «Yeqeen Projects». سمّي الملف: <code>session4-cat-cartoon.png</code></div>
+                <div class="step-detail"><strong>🎉 مبروك!</strong> أول صورة AI ليك — اضغط «أكملت الجلسة» تحت!</div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">Download complete</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-btn" style="background:var(--success);">⬇ Download</div>
+                    <p style="font-size:0.75rem;margin-top:8px;">✓ session4-cat-cartoon.png saved</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <section id="media" class="content-block reveal">
+          <h2>🖼️ صور وفيديو توضيحي</h2>
+          <div class="media-placeholder image">
+            <span class="ph-icon">🎨</span>
+            <span class="ph-label">صورة: Prompt Formula — Subject + Style + Lighting</span>
+            <span class="ph-desc">Infographic يوضح عناصر الـ Prompt</span>
+          </div>
+          <div class="media-placeholder image">
+            <span class="ph-icon">🖼️</span>
+            <span class="ph-label">صورة: مقارنة Styles — Realistic vs Cartoon vs Anime</span>
+            <span class="ph-desc">نفس الموضوع بـ 3 أنماط مختلفة</span>
+          </div>
+          <div class="media-placeholder video">
+            <span class="ph-icon">▶️</span>
+            <span class="ph-label">فيديو: جولة Microsoft Image Creator</span>
+            <span class="ph-desc">Screen recording — Yeqeen Academy (قريبًا)</span>
+          </div>
+          <div class="media-placeholder video">
+            <span class="ph-icon">🎬</span>
+            <span class="ph-label">فيديو: Midjourney vs Ideogram — Text in Images</span>
+            <span class="ph-desc">مقارنة كتابة النص على الصور</span>
+          </div>
+        </section>
+
+        <section id="activities" class="content-block reveal">
+          <h2>🎯 أنشطة ومشروع وتحدي</h2>
+
+          <h3>أنشطة سريعة (15–20 دقيقة)</h3>
+          <div class="activity-grid">
+            <div class="activity-card">
+              <span class="act-num">1</span>
+              <h4>Style Swap 🎨</h4>
+              <p>نفس Prompt «قطة بكرة» — جرب 3 Styles: realistic، cartoon، anime. قارن النتائج.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">2</span>
+              <h4>Negative Test ✋</h4>
+              <p>ولّد صورة شخص — لو في extra fingers، أضف Negative Prompt وجرب تاني.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">3</span>
+              <h4>Aspect Challenge 📐</h4>
+              <p>نفس الموضوع — 3 صور: 1:1، 16:9، 9:16. لاحظ الفرق.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">4</span>
+              <h4>Tool Compare 🛠️</h4>
+              <p>نفس Prompt على Image Creator و ChatGPT Images — أيهما أحسن؟</p>
+            </div>
+          </div>
+
+          <div class="project-box">
+            <h3>📁 المشروع المصغر — «شخصية كرتونية خاصة»</h3>
+            <p><strong>المدة:</strong> 45 دقيقة | <strong>التسليم:</strong> 3 صور + وصف Prompt</p>
+            <ol>
+              <li>اختر شخصية خيالية: بطل خارق، حيوان، robot — بالعربي اكتب الوصف.</li>
+              <li>اكتب Prompt كامل: Subject + Style (cartoon) + Lighting + Camera.</li>
+              <li>ولّد 3 صور: واقف، يتحرك، يضحك — Character Consistency (نفس الوصف).</li>
+              <li>احفظ الـ 3 صور + اكتب الـ Prompts في ملف Word.</li>
+              <li>اختياري: اعمل storyboard بسيط — 3 مشاهد للشخصية.</li>
+            </ol>
+          </div>
+
+          <div class="challenge-box">
+            <h3>🏆 التحدي — Ideogram Poster with Text</h3>
+            <p>Ideogram الأقوى في كتابة النص على الصور:</p>
+            <ol>
+              <li>افتح <a href="https://ideogram.ai" target="_blank" rel="noopener">ideogram.ai</a> (بإذن أهلك).</li>
+              <li>Prompt: «Poster for Yeqeen Academy AI Kids, text 'Yeqeen Academy' in bold, colorful, cartoon style, 16:9»</li>
+              <li>تأكد إن كلمة «Yeqeen Academy» <strong>واضحة ومقروءة</strong> في الصورة.</li>
+              <li>لو النص غلط، جرب Magic Prompt أو عدّل الوصف.</li>
+            </ol>
+            <p style="margin-top:12px;font-weight:700;color:var(--primary);">الجائزة: أحسن poster — اعرضه في الجلسة الجاية!</p>
+          </div>
+        </section>
+
+        <section id="mistakes" class="content-block reveal">
+          <h2>❌ أخطاء شائعة — اتحاشاها!</h2>
+          <ul>
+            <li><strong>Prompt قصير جدًا:</strong> «قطة» — هيطلع أي قطة. أضف Style، Lighting، Camera.</li>
+            <li><strong>نسيان Negative Prompt:</strong> extra fingers، blur — أضف «bad anatomy, blurry».</li>
+            <li><strong>Aspect غلط:</strong> صورة TikTok بـ 16:9 — هتتقص. استخدم 9:16.</li>
+            <li><strong>توقع Midjourney من Image Creator:</strong> كل أداة ليها جودة مختلفة — Image Creator للتعلم.</li>
+            <li><strong>Character مختلف كل مرة:</strong> غيّر الوصف = شخصية جديدة. ثبّت الوصف!</li>
+            <li><strong>نسخ صور AI كرسم:</strong> في مسابقات «ارسم» — AI مش رسم بإيدك.</li>
+            <li><strong>Prompt بالعربي في Midjourney:</strong> الإنجليزي أفضل — Image Creator يقبل عربي.</li>
+            <li><strong>إغلاق الصفحة أثناء التوليد:</strong> استنى لحد ما الصور تظهر!</li>
+          </ul>
+        </section>
+
+        <section id="summary" class="content-block reveal">
+          <h2>📝 ملخص الجلسة</h2>
+          <div class="summary-box">
+            <ul>
+              <li>AI Image Generation = تدريب على ملايين الصور + Prompt → صورة جديدة (تشبيه الشيف).</li>
+              <li>6 أدوات: ChatGPT Images، Midjourney، Leonardo، Firefly، Ideogram، Image Creator.</li>
+              <li>Prompt = Subject + Style + Lighting + Camera + Aspect + Negative.</li>
+              <li>Styles: Realistic، Cartoon، Anime، Watercolor، 3D Render.</li>
+              <li>Lighting: Soft، Golden hour، Dramatic. Angles: Close-up، Wide، Bird's eye.</li>
+              <li>Aspect: 1:1، 16:9، 9:16. Character Consistency + Seed للثبات.</li>
+              <li>عملي: 8 خطوات على Microsoft Image Creator — أول صورة!</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="homework" class="content-block reveal">
+          <h2>📚 الواجب المنزلي</h2>
+          <div class="homework-box">
+            <h3>واجب الجلسة 4 — قبل الجلسة 5</h3>
+            <ol>
+              <li><strong>3 صور (30 دق):</strong> ولّد 3 صور بـ Prompts مختلفة — Style، Lighting، Aspect.</li>
+              <li><strong>مشروع:</strong> سلّم «شخصية كرتونية خاصة» — 3 صور + Prompts.</li>
+              <li><strong>تحدي:</strong> Ideogram poster — screenshot للنتيجة.</li>
+              <li><strong>كلمات:</strong> احفظ 5: Prompt Engineering، Negative Prompt، Aspect Ratio، Upscale، Seed.</li>
+              <li><strong>كويز:</strong> 4/5 على الأقل في الاختبار تحت.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="quiz" class="content-block reveal">
+          <h2>✅ اختبار تفاعلي</h2>
+
+          <div class="quiz-box" data-correct="b" data-explain="Prompt Engineering = هندسة الأوامر — كتابة وصف احترافي للصورة.">
+            <p class="quiz-question">1. Prompt Engineering للصور معناها إيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) برمجة AI</button>
+              <button class="quiz-option" data-value="b" type="button">B) كتابة وصف احترافي للصورة</button>
+              <button class="quiz-option" data-value="c" type="button">C) تحميل صور من Google</button>
+              <button class="quiz-option" data-value="d" type="button">D) حذف الصور</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="c" data-explain="Ideogram الأقوى في كتابة النص على الصور — posters و logos.">
+            <p class="quiz-question">2. أي أداة الأفضل لكتابة نص واضح على poster؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) Midjourney</button>
+              <button class="quiz-option" data-value="b" type="button">B) ChatGPT Images</button>
+              <button class="quiz-option" data-value="c" type="button">C) Ideogram</button>
+              <button class="quiz-option" data-value="d" type="button">D) Calculator</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="a" data-explain="Negative Prompt = اللي مش عايزه — extra fingers, blurry, ugly.">
+            <p class="quiz-question">3. Negative Prompt بيستخدم لإيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) استبعاد حاجات مش عايزها (extra fingers)</button>
+              <button class="quiz-option" data-value="b" type="button">B) إضافة ألوان</button>
+              <button class="quiz-option" data-value="c" type="button">C) تكبير الصورة</button>
+              <button class="quiz-option" data-value="d" type="button">D) حذف الحساب</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="d" data-explain="9:16 = Portrait — مناسب TikTok و Reels و Stories.">
+            <p class="quiz-question">4. Aspect Ratio 9:16 مناسب لإيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) YouTube thumbnail</button>
+              <button class="quiz-option" data-value="b" type="button">B) Instagram square</button>
+              <button class="quiz-option" data-value="c" type="button">C) Desktop wallpaper</button>
+              <button class="quiz-option" data-value="d" type="button">D) TikTok / Reels (عمودي)</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="b" data-explain="Microsoft Image Creator على bing.com/images/create — مجاني للمبتدئين.">
+            <p class="quiz-question">5. أول صورة في الدرس عملناها على إيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) Midjourney</button>
+              <button class="quiz-option" data-value="b" type="button">B) Microsoft Image Creator</button>
+              <button class="quiz-option" data-value="c" type="button">C) Photoshop</button>
+              <button class="quiz-option" data-value="d" type="button">D) Paint</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <h3>صح أم غلط؟</h3>
+
+          <div class="tf-box" data-correct="true" data-explain="صح — AI اتدرب على ملايين الصور ويتعلم patterns.">
+            <p class="quiz-question">6. AI Image Generation بيتعلم من ملايين الصور.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="false" data-explain="Midjourney مدفوع — Image Creator مجاني للتعلم.">
+            <p class="quiz-question">7. Midjourney مجاني 100% للكل.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="true" data-explain="Character Consistency = نفس الشخصية في أكتر من صورة.">
+            <p class="quiz-question">8. Character Consistency يعني نفس الشخصية في صور متعددة.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="false" data-explain="Prompt قصير = نتائج ضعيفة — أضف Style, Lighting, Camera.">
+            <p class="quiz-question">9. Prompt «قطة» بس كفاية لصورة احترافية.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="true" data-explain="Seed = رقم — نفس Seed + Prompt = نتائج مشابهة.">
+            <p class="quiz-question">10. Seed رقم بيأثر على نتيجة الصورة.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </section>
+
+        <section id="questions" class="content-block reveal">
+          <h2>💬 20 سؤال تدريبي مع إجابات نموذجية</h2>
+          <button class="btn btn-outline reveal-answers-btn" data-action="reveal-answers" type="button">أظهر الإجابات</button>
+          <div class="qa-list">
+            <div class="qa-item"><div class="qa-q"><span class="q-num">1.</span> إزاي AI Image Generation بيشتغل؟</div><div class="qa-a">AI اتدرب على ملايين الصور — يتعلم patterns (أشكال، ألوان، أنماط). لما تكتب Prompt، بيخلط patterns ويطلع صورة جديدة — زي شيف ذاق مليون طبق.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">2.</span> إيه Prompt Engineering للصور؟</div><div class="qa-a">كتابة وصف احترافي: Subject + Style + Lighting + Camera + Aspect + Negative — كل عنصر يحسّن النتيجة.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">3.</span> اذكر 3 أدوات توليد صور.</div><div class="qa-a">Midjourney، Microsoft Image Creator، Ideogram — (+ ChatGPT Images، Leonardo، Firefly).</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">4.</span> ليه Microsoft Image Creator مناسب للمبتدئين؟</div><div class="qa-a">مجاني، واجهة بسيطة، حساب Microsoft بس، 4 صور كل مرة، Prompt بالعربي.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">5.</span> إيه Subject في الـ Prompt؟</div><div class="qa-a">الموضوع الرئيسي — «A cute orange cat playing with a red ball» — إيه في الصورة.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">6.</span> اذكر 3 Styles للرسم.</div><div class="qa-a">Realistic، Cartoon، Anime — (+ Watercolor، 3D Render).</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">7.</span> إيه Golden Hour lighting؟</div><div class="qa-a">إضاءة غروب/شروق — ألوان دافئة برتقالية — مناسبة للمناظر.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">8.</span> Close-up vs Wide shot؟</div><div class="qa-a">Close-up = قريب (وجه، تفاصيل). Wide = بعيد (منظر كامل، بيئة).</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">9.</span> Aspect 16:9 لإيه؟</div><div class="qa-a">Landscape — YouTube thumbnail، عرض تقديمي، خلفية desktop.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">10.</span> إيه Negative Prompt؟</div><div class="qa-a">اللي مش عايزه: blurry, extra fingers, ugly, watermark, bad anatomy.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">11.</span> إيه Character Consistency؟</div><div class="qa-a">نفس الشخصية في أكتر من صورة — ثبّت الوصف أو استخدم Character Reference.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">12.</span> ليه Ideogram مميز؟</div><div class="qa-a">أقوى في كتابة النص على الصور — posters، logos — Midjourney ضعيف في ده.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">13.</span> Midjourney مجاني ولا مدفوع؟</div><div class="qa-a">مدفوع — plans من ~$10/شهر. جودة عالية جدًا.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">14.</span> إيه Upscale؟</div><div class="qa-a">تكبير الصورة بجودة أعلى — Midjourney و Leonardo يدعموه.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">15.</span> إيه Seed؟</div><div class="qa-a">رقم عشوائي — نفس Seed + Prompt = نتائج مشابهة. للتكرار.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">16.</span> كام صورة Image Creator بيطلع كل مرة؟</div><div class="qa-a">4 variations — interpretations مختلفة لنفس الـ Prompt.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">17.</span> تشبيه الشيف في الدرس؟</div><div class="qa-a">شيف ذاق مليون طبق — لما تطلب حاجة جديدة، بيخلط أفكار. AI «ذاق» مليون صورة.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">18.</span> Adobe Firefly ليه «commercial safe»؟</div><div class="qa-a">Adobe بيدرب على content licensed — حقوق استخدام أوضح للمشاريع.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">19.</span> Leonardo AI free tier؟</div><div class="qa-a">~150 tokens/يوم مجانًا — Character Reference، models كتير.</div></div>
+            <div class="qa-item"><div class="qa-q"><span class="q-num">20.</span> أول خطوة عملية في الجلسة؟</div><div class="qa-a">8 خطوات على bing.com/images/create — Prompt قطة + cartoon + sunset — Download أول صورة.</div></div>
+          </div>
+        </section>
+
+        <section id="resources" class="content-block reveal">
+          <h2>🔗 مصادر إضافية</h2>
+          <div class="resource-links">
+            <a href="https://bing.com/images/create" class="resource-link" target="_blank" rel="noopener noreferrer"><span class="rl-icon">🖼️</span><span>Microsoft Image Creator — bing.com/images/create</span></a>
+            <a href="https://ideogram.ai" class="resource-link" target="_blank" rel="noopener noreferrer"><span class="rl-icon">📝</span><span>Ideogram — ideogram.ai (Text in images)</span></a>
+            <a href="https://leonardo.ai" class="resource-link" target="_blank" rel="noopener noreferrer"><span class="rl-icon">🎮</span><span>Leonardo AI — leonardo.ai</span></a>
+            <a href="https://midjourney.com" class="resource-link" target="_blank" rel="noopener noreferrer"><span class="rl-icon">🎨</span><span>Midjourney — midjourney.com</span></a>
+            <a href="session-3.html" class="resource-link"><span class="rl-icon">⬅️</span><span>الجلسة 3 — (السابقة)</span></a>
+            <a href="session-5.html" class="resource-link"><span class="rl-icon">➡️</span><span>الجلسة 5 — توليد الفيديو (التالي)</span></a>
+          </div>
+          <div class="callout callout-note" style="margin-top:24px;">
+            <div class="callout-title">📌 الجلسة الجاية</div>
+            <p>في <strong>الجلسة 5</strong> هنتعلم <strong>AI Video Generation</strong> — Text to Video، Image to Video، Lip Sync — على Pika و Runway!</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="complete-bar">
+    <div class="cert-progress">
+      <svg class="cert-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="18" fill="none" stroke="var(--border)" stroke-width="4"/>
+        <circle class="cert-ring-fill" cx="22" cy="22" r="18" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+      </svg>
+      <span>تقدم الشهادة: <strong data-progress-text>0%</strong></span>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <a href="../pages/sessions.html" class="btn btn-outline">كل الجلسات</a>
+      <button class="btn btn-primary" data-action="complete-lesson" data-session="4">أكملت الجلسة — سجّل تقدمي</button>
+    </div>
+  </div>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo" style="margin-bottom:16px;">
+            <div class="logo-mark">Y</div>
+            <div class="logo-text">Yeqeen Academy<span>AI Kids Masterclass</span></div>
+          </a>
+          <p>منصة تعليمية احترافية لتعلّم الذكاء الاصطناعي من الصفر للاحتراف — لطلاب السن من 10 إلى 16 سنة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>التنقل</h4>
+          <a href="../index.html">الرئيسية</a>
+          <a href="../pages/about.html">عن الدورة</a>
+          <a href="../pages/sessions.html">الجلسات</a>
+          <a href="../pages/projects.html">المشاريع</a>
+        </div>
+        <div class="footer-col">
+          <h4>التعلم</h4>
+          <a href="session-4.html">الجلسة 4</a>
+          <a href="session-5.html">الجلسة 5</a>
+          <a href="../pages/resources.html">المصادر</a>
+          <a href="../pages/faq.html">الأسئلة الشائعة</a>
+        </div>
+        <div class="footer-col">
+          <h4>تواصل</h4>
+          <a href="../pages/contact.html">اتصل بنا</a>
+          <a href="../pages/instructor.html">المدرّس</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Yeqeen Academy. جميع الحقوق محفوظة.</span>
+        <span>تعلّم الذكاء الاصطناعي من الصفر للاحتراف</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="../js/script.js"></script>
+</body>
+</html>

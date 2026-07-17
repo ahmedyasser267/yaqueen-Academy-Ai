@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الجلسة 1 — مقدمة في الذكاء الاصطناعي | Yeqeen Academy AI Kids Masterclass">
+  <meta name="keywords" content="ذكاء اصطناعي, AI, ChatGPT, تعليم أطفال, Yeqeen Academy">
+  <meta name="author" content="Yeqeen Academy">
+  <title>الجلسة 1 — مقدمة في الذكاء الاصطناعي | Yeqeen Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23D60000' rx='20' width='100' height='100'/><text y='68' x='50' text-anchor='middle' font-size='55' fill='white' font-family='Arial' font-weight='bold'>Y</text></svg>">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">Yeqeen Academy</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <p style="color:var(--text-muted);font-size:0.9rem;">جاري التحميل...</p>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-label="بحث">
+    <div class="search-box">
+      <input type="search" id="search-input" class="search-input" placeholder="ابحث عن جلسة أو درس..." aria-label="بحث في الدروس" autocomplete="off">
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" role="banner">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo" aria-label="Yeqeen Academy الصفحة الرئيسية">
+        <div class="logo-mark">Y</div>
+        <div class="logo-text">
+          Yeqeen Academy
+          <span>AI Kids Masterclass</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../pages/about.html">عن الدورة</a>
+        <a href="../pages/instructor.html">المدرّس</a>
+        <a href="../pages/sessions.html" class="active">الجلسات</a>
+        <a href="../pages/projects.html">المشاريع</a>
+        <a href="../pages/resources.html">المصادر</a>
+        <a href="../pages/faq.html">الأسئلة</a>
+        <a href="../pages/contact.html">تواصل</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-action="open-search" aria-label="بحث" title="بحث (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" data-action="toggle-theme" aria-label="الوضع الداكن"></button>
+        <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="قائمة الموبايل">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../pages/about.html">عن الدورة</a>
+    <a href="../pages/instructor.html">المدرّس</a>
+    <a href="../pages/sessions.html" class="active">الجلسات</a>
+    <a href="../pages/projects.html">المشاريع</a>
+    <a href="../pages/resources.html">المصادر</a>
+    <a href="../pages/faq.html">الأسئلة الشائعة</a>
+    <a href="../pages/contact.html">تواصل معنا</a>
+  </nav>
+
+  <main>
+    <div class="container lesson-layout">
+
+      <!-- Sidebar -->
+      <aside class="lesson-sidebar" aria-label="فهرس الدرس">
+        <div class="sidebar-title">فهرس الجلسة 1</div>
+        <nav class="sidebar-nav">
+          <a href="#intro">مقدمة الجلسة</a>
+          <a href="#objectives">أهداف الجلسة</a>
+          <a href="#what-you-learn">إيه اللي هتتعلمه</a>
+          <a href="#theory">الشرح الكامل</a>
+          <a href="#keywords">الكلمات الإنجليزية</a>
+          <a href="#scenarios">سيناريوهات عملية</a>
+          <a href="#steps">خطوات إنشاء حساب ChatGPT</a>
+          <a href="#media">صور وفيديو</a>
+          <a href="#activities">أنشطة ومشروع</a>
+          <a href="#mistakes">أخطاء شائعة</a>
+          <a href="#summary">الملخص</a>
+          <a href="#homework">الواجب</a>
+          <a href="#quiz">اختبار تفاعلي</a>
+          <a href="#questions">أسئلة تدريبية</a>
+          <a href="#resources">مصادر إضافية</a>
+        </nav>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>تقدم الشهادة</span>
+            <span data-progress-text>0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">الجلسات المكتملة: <span data-progress-count>0 / 5</span></p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="lesson-content">
+
+        <!-- Banner -->
+        <header class="lesson-banner">
+          <div class="lesson-banner-inner">
+            <p class="session-label">الجلسة 1 من 12 — AI Kids Masterclass</p>
+            <h1>مقدمة في الذكاء الاصطناعي</h1>
+            <p style="opacity:0.9;font-size:1.05rem;max-width:640px;">Introduction to AI — رحلتك الأولى في عالم الذكاء الاصطناعي. هتفهم إيه هو AI من غير تعقيد، وتعمل أول حساب ChatGPT بإيدك.</p>
+            <div class="lesson-banner-meta">
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                90 دقيقة تقريبًا
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                مبتدئ — من الصفر
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                تطبيق عملي + كويز
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <!-- 1. Introduction -->
+        <section id="intro" class="content-block reveal">
+          <h2>📖 مقدمة الجلسة</h2>
+          <p>أهلاً بيك في <strong>Yeqeen Academy — AI Kids Masterclass</strong>! دي أول جلسة في رحلتك مع الذكاء الاصطناعي، ومن هنا هتبدأ تفهم حاجة كانت زمان بتبان صعبة و«للكبار بس» — بس دلوقتي بقت في إيدك زي أي لعبة أو تطبيق على موبايلك.</p>
+          <p>الذكاء الاصطناعي (AI) مش سحر ولا روبوت هياخد مكانك في المدرسة. هو <strong>أداة ذكية</strong> بتساعدك تفكر أسرع، تتعلم أحسن، وتعمل حاجات كنت متخيل إنها مستحيلة — زي إنك تكتب قصة، ترسم صورة، أو تلخّص درس طويل في دقايق.</p>
+          <div class="callout callout-note">
+            <div class="callout-title">📌 ملاحظة مهمة</div>
+            <p>كلمة <strong>AI</strong> اختصار لـ <strong>Artificial Intelligence</strong> — يعني «ذكاء اصطناعي» أو «ذكاء صنعه الإنسان». هنستخدم المصطلحين: العربي والإنجليزي — عشان لما تسمعهم في أي فيديو أو تطبيق تبقى عارفهم على طول.</p>
+          </div>
+          <p>في الجلسة دي مش هنكتفي بالنظري. هنشرح المفاهيم بأمثلة من حياتك اليومية (يوتيوب، Face ID، ChatGPT)، وبعدين <strong>هنعمل حساب ChatGPT خطوة بخطوة</strong> — مع صورة توضيحية لكل خطوة عشان متتوهش.</p>
+          <div class="callout callout-tip">
+            <div class="callout-title">💡 نصيحة قبل ما تبدأ</div>
+            <p>جهّز دفتر أو ملف على الكمبيوتر، واكتب فيه أي كلمة إنجليزية جديدة. ولو حاجة مش واضحة، ارجع للقسم اللي فات أو اسأل مدرّسك — مفيش سؤال «غبي» في AI Kids Masterclass!</p>
+          </div>
+        </section>
+
+        <!-- 2. Objectives -->
+        <section id="objectives" class="content-block reveal">
+          <h2>🎯 أهداف الجلسة</h2>
+          <p>بنهاية الجلسة دي، المفروض تكون قادر على:</p>
+          <ul>
+            <li>تشرح إيه هو الذكاء الاصطناعي (AI) بكلماتك وبأمثلة من حياتك</li>
+            <li>تميّز بين الإنسان والكمبيوتر العادي والذكاء الاصطناعي</li>
+            <li>تفهم الفرق بين Machine Learning و Deep Learning و Generative AI</li>
+            <li>تعرف أهم محطات تاريخ AI من 1950 لحد 2026</li>
+            <li>تطبّق قواعد الأمان والأخلاقيات لما تستخدم AI</li>
+            <li>تعرف أشهر أدوات AI المستخدمة حاليًا</li>
+            <li>تنشئ حساب ChatGPT بنفسك وتسأله أول سؤال عن AI</li>
+            <li>تحل أسئلة الكويز وتتدرب على 20 سؤال مراجعة</li>
+          </ul>
+        </section>
+
+        <!-- 3. What You Learn -->
+        <section id="what-you-learn" class="content-block reveal">
+          <h2>✨ إيه اللي هتتعلمه</h2>
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="ic-icon">🧠</div>
+              <h4>المفاهيم الأساسية</h4>
+              <p>AI، ML، DL، Generative AI — كلها بشرح بسيط وأمثلة مصرية.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">⚖️</div>
+              <h4>مقارنات واضحة</h4>
+              <p>إنسان vs كمبيوتر vs AI — إمتى كل واحد يشتغل إزاي.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🛡️</div>
+              <h4>أمان وأخلاقيات</h4>
+              <p>قواعد ذهبية: الخصوصية، الصدق، وعدم الغش.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🖥️</div>
+              <h4>تطبيق عملي</h4>
+              <p>9 خطوات مفصّلة لإنشاء حساب ChatGPT مع mockups.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">📊</div>
+              <h4>تاريخ وتطور</h4>
+              <p>من Turing لـ ChatGPT — ليه AI بقى ترند دلوقتي.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">✅</div>
+              <h4>اختبار وتدريب</h4>
+              <p>كويز تفاعلي + 20 سؤال مع إجابات نموذجية.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Theory -->
+        <section id="theory" class="content-block reveal">
+          <h2>📚 الشرح الكامل</h2>
+
+          <h3>إيه هو الذكاء الاصطناعي (AI)؟</h3>
+          <p><strong>Artificial Intelligence (AI)</strong> — الذكاء الاصطناعي — يعني إننا نعلّم الكمبيوتر يعمل حاجات كانت زمان محتاجة «عقل إنسان»: يفهم، يتعلم، يقرر، ويتكلم معاك.</p>
+          <p>الفرق الكبير: الكمبيوتر العادي بيعمل اللي انت برمجته بالظبط. AI بيتعلم من <strong>البيانات (Data)</strong> وبيحاول يتوقع أو ينتج حاجة جديدة.</p>
+
+          <div class="example-box real">
+            <div class="example-label">مثال من حياتك — YouTube</div>
+            <p>لما تفتح يوتيوب وتلاقي فيديوهات «مقترحة لك» — ده AI! النظام بيتعلم إنت بتحب تتفرج على إيه (ألعاب؟ كورة؟ رسم؟) ويقترح فيديوهات مشابهة. كل ما تتفرج أكتر، كل ما الاقتراحات بتتحسن.</p>
+          </div>
+
+          <div class="example-box real">
+            <div class="example-label">مثال من حياتك — Face ID</div>
+            <p>لما موبايلك يفتح بوجهك — ده AI كمان! الموبايل «اتدرب» على ملامح وجهك من زوايا مختلفة. لو لبست نظارة أو غيّرت شعرك شوية، لسه بيعرفك — لأنه تعلم <strong>النمط (Pattern)</strong> مش صورة واحدة بس.</p>
+          </div>
+
+          <div class="example-box funny">
+            <div class="example-label">مثال مضحك — الببغاء 🦜</div>
+            <p>تخيّل ببغاء بيسمعك تقول «أنا جعان» فياكل، و«صباح الخير» فيرد «صباح النور». الببغاء <strong>مش فاهم</strong> — بس بيكرر. ده زي الكمبيوتر العادي: يكرر قواعد.</p>
+            <p>AI مختلف: زي طفل بيسأل «ليه جعان؟» و«إيه معنى صباح الخير؟» ويتعلم من إجاباتك. مع الوقت بيفهم <strong>السياق (Context)</strong> — يعني إيه اللي حوالين الكلام.</p>
+          </div>
+
+          <h3>إنسان VS كمبيوتر عادي VS AI</h3>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>الميزة</th>
+                  <th>إنسان 🧑</th>
+                  <th>كمبيوتر عادي 💻</th>
+                  <th>ذكاء اصطناعي 🤖</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>التعلم</strong></td>
+                  <td>يتعلم من التجربة والأخطاء</td>
+                  <td>مش بيتعلم — بيعمل أوامر ثابتة</td>
+                  <td>يتعلم من البيانات (Data) ويتحسن</td>
+                </tr>
+                <tr>
+                  <td><strong>السرعة</strong></td>
+                  <td>بطيء في الحسابات الكبيرة</td>
+                  <td>سريع جدًا في العمليات المحسوبة</td>
+                  <td>سريع + يقدر يتعامل مع صور ونصوص</td>
+                </tr>
+                <tr>
+                  <td><strong>الإبداع</strong></td>
+                  <td>إبداع حقيقي ومشاعر</td>
+                  <td>مفيش إبداع — نسخ ولصق منطقي</td>
+                  <td>يقدر يولّد نصوص وصور جديدة (Generative)</td>
+                </tr>
+                <tr>
+                  <td><strong>الأخطاء</strong></td>
+                  <td>أخطاء بشرية (نسيان، تعب)</td>
+                  <td>أخطاء برمجية (Bug) — نفس الخطأ يتكرر</td>
+                  <td>ممكن «يهلوس» — ي invent معلومات غلط</td>
+                </tr>
+                <tr>
+                  <td><strong>مثال</strong></td>
+                  <td>تكتب قصة من خيالك</td>
+                  <td>آلة حاسبة: 5×5=25</td>
+                  <td>ChatGPT يكتبلك قصة عن بطل خارق</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-fact">
+            <div class="callout-title">🔬 حقيقة علمية</div>
+            <p>AI مش «واعي» زي الإنسان — مفيش مشاعر حقيقية. هو <strong>نماذج رياضية (Models)</strong> بتتوقع الكلمة أو الصورة اللي «الأرجح» تيجي بعد كده بناءً على مليارات الأمثلة اتعلمها.</p>
+          </div>
+
+          <h3>Machine Learning — تعلم الآلة</h3>
+          <p><strong>Machine Learning (ML)</strong> — تعلم الآلة — يعني: بدل ما نكتب كل قاعدة بإيدنا، بندي الكمبيوتر <strong>آلاف أو ملايين الأمثلة</strong> ونسيبه يلاقي الأنماط (Patterns) بنفسه.</p>
+          <p>مثال: عشان AI يعرف «قطة» من «كلب»، بنورّيه 100,000 صورة قطة و100,000 صورة كلب. بعد التدريب، لما تورّيه صورة جديدة، يقدر يقول: دي قطة ولا كلب — ونسبة ثقته (Confidence) كام.</p>
+
+          <div class="example-box real">
+            <div class="example-label">مثال ML — فلتر سناب / انستجرام</div>
+            <p>الفلاتر اللي بتحط «آذان أرنب» أو «نظارات» على وشك — اتدربت على صور وجوه كتير عشان تعرف فين العين والأنف والفم. ده Machine Learning في التعرف على الوجه (Face Detection).</p>
+          </div>
+
+          <h3>Deep Learning — التعلم العميق</h3>
+          <p><strong>Deep Learning (DL)</strong> — التعلم العميق — نوع متقدم من ML بيستخدم <strong>Neural Networks</strong> — شبكات عصبية — شببه شبكة neuron في دماغك.</p>
+
+          <div class="example-box real">
+            <div class="example-label">تشبيه المصنع 🏭</div>
+            <p>تخيّل مصنع فيه <strong>5 خطوط إنتاج</strong>:</p>
+            <ul>
+              <li><strong>الخط 1:</strong> يشوف الحواف والألوان في الصورة</li>
+              <li><strong>الخط 2:</strong> يجمع الأشكال البسيطة</li>
+              <li><strong>الخط 3:</strong> يعرف «ودن» و«ذيل»</li>
+              <li><strong>الخط 4:</strong> يربط: ودان مدببة + ذيل = على الأرجح قطة</li>
+              <li><strong>الخط 5:</strong> القرار النهائي: «قطة — 97%»</li>
+            </ul>
+            <p>كل «خط» = <strong>Layer (طبقة)</strong> في الشبكة العصبية. «Deep» = كتير طبقات = فهم أعمق.</p>
+          </div>
+
+          <h3>Generative AI — الذكاء التوليدي</h3>
+          <p><strong>Generative AI</strong> — الذكاء التوليدي — يعني AI مش بس «يفهم» — <strong>بيولّد</strong> حاجة جديدة: نص، صورة، فيdeo، موسيقى، كود برمجي.</p>
+          <p>أشهر أمثلة: <strong>ChatGPT</strong> (نص)، <strong>Midjourney / DALL·E</strong> (صور)، <strong>Runway / Sora</strong> (فيديو). في الجلسات الجاية هنتعمق في كل نوع.</p>
+
+          <div class="tabs">
+            <div class="tab-buttons">
+              <button class="tab-btn active" data-tab="tab-ml">ML</button>
+              <button class="tab-btn" data-tab="tab-dl">DL</button>
+              <button class="tab-btn" data-tab="tab-gen">Generative</button>
+            </div>
+            <div class="tab-panel active" data-panel="tab-ml">
+              <p><strong>Machine Learning:</strong> يتعلم من البيانات — مثل: تصنيف إيميل spam، توقع الطقس، اقتراحات نتفلiks.</p>
+            </div>
+            <div class="tab-panel" data-panel="tab-dl">
+              <p><strong>Deep Learning:</strong> ML + شبكات عميقة — مثل: التعرف على الوجه، ترجمة فورية، Siri وAlexa.</p>
+            </div>
+            <div class="tab-panel" data-panel="tab-gen">
+              <p><strong>Generative AI:</strong> يولّد محتوى جديد — مثل: ChatGPT، Gemini، Claude، Midjourney.</p>
+            </div>
+          </div>
+
+          <h3>تاريخ الذكاء الاصطناعي 📅</h3>
+          <div class="roadmap">
+            <div class="roadmap-item">
+              <div class="roadmap-dot">1950</div>
+              <div class="roadmap-content">
+                <h4>اختبار Turing</h4>
+                <p>Alan Turing سأل: «الآلة تقدر تفكر؟» — أساس فلسفة AI.</p>
+              </div>
+            </div>
+            <div class="roadmap-item">
+              <div class="roadmap-dot">1956</div>
+              <div class="roadmap-content">
+                <h4>ولادة مصطلح AI</h4>
+                <p>مؤتمر Dartmouth — أول مرة يُستخدم «Artificial Intelligence» رسميًا.</p>
+              </div>
+            </div>
+            <div class="roadmap-item">
+              <div class="roadmap-dot">1997</div>
+              <div class="roadmap-content">
+                <h4>Deep Blue يكسب كاسباروف</h4>
+                <p>كمبيوتر IBM هزم بطل الشطرنج العالم — صدمة للعالم!</p>
+              </div>
+            </div>
+            <div class="roadmap-item">
+              <div class="roadmap-dot">2012</div>
+              <div class="roadmap-content">
+                <h4>ثورة Deep Learning</h4>
+                <p>ImageNet — AI بدأ يتفوق على البشر في التعرف على الصور.</p>
+              </div>
+            </div>
+            <div class="roadmap-item">
+              <div class="roadmap-dot">2022</div>
+              <div class="roadmap-content">
+                <h4>ChatGPT ينطلق</h4>
+                <p>OpenAI — ملايين الناس جربوا AI «يتكلم» لأول مرة بسهولة.</p>
+              </div>
+            </div>
+            <div class="roadmap-item">
+              <div class="roadmap-dot">2023–2026</div>
+              <div class="roadmap-content">
+                <h4>عصر Generative AI</h4>
+                <p>GPT-4، Gemini، Claude، Sora، وأدوات صور وفيديو — AI في كل مكان.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3>أمان وأخلاقيات AI 🛡️</h3>
+          <p>AI أداة قوية — لازم نستخدمها صح. دي القواعد الذهبية في Yeqeen Academy:</p>
+          <ol>
+            <li><strong>لا تشارك معلومات شخصية:</strong> اسمك الكامل، عنوانك، رقم موبايلك، أو صورك الخاصة — NEVER!</li>
+            <li><strong>لا تغش في الامتحانات:</strong> AI يساعدك تفهم — مش يحل بدالك وتسلّم كده.</li>
+            <li><strong>تحقق من المعلومات:</strong> AI ممكن يقول معلومة غلط بثقة — راجع مصدر موثوق.</li>
+            <li><strong>احترم حقوق الناس:</strong> متستخدمش AI يقلّد صوت أو صورة حد من غير إذنه.</li>
+            <li><strong>اسأل ولي أمرك:</strong> قبل ما تعمل حساب أو تدفع فلوس — دايمًا خد إذن.</li>
+            <li><strong>كن صادق:</strong> لو استخدمت AI في واجب، قول لمدرّسك إزاي ساعدك.</li>
+          </ol>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">⚠️ تحذير</div>
+            <p>لو ChatGPT أو أي AI طلب منك رقم بطاقة أو كلمة سر — <strong>متديهوش!</strong> الأدوات الرسمية مش بتطلب كده في الشات. اتكلم مع أهلك فورًا.</p>
+          </div>
+
+          <h3>أشهر أدوات AI (2026)</h3>
+          <ul>
+            <li><strong>ChatGPT</strong> (OpenAI) — محادثة، كتابة، برمجة، تحليل</li>
+            <li><strong>Gemini</strong> (Google) — بحث، صور، تكامل مع Google</li>
+            <li><strong>Claude</strong> (Anthropic) — نصوص طويلة وتحليل</li>
+            <li><strong>Copilot</strong> (Microsoft) — Word, Excel, PowerPoint</li>
+            <li><strong>Midjourney / DALL·E / Ideogram</strong> — توليد صور</li>
+            <li><strong>Runway / Pika / Kling</strong> — توليد فيديو</li>
+            <li><strong>Perplexity</strong> — بحث مع مصادر</li>
+          </ul>
+
+          <h3>كيف AI «يفكر»؟ — مخطط التدفق</h3>
+          <p>أي نظام AI تقريبًا بيمشي على 4 خطوات:</p>
+          <div class="diagram-box">
+            <div class="flow-row">
+              <div class="flow-node">📊 Data<br><small>بيانات</small></div>
+              <span class="flow-arrow">←</span>
+              <div class="flow-node alt">🏋️ Training<br><small>تدريب</small></div>
+              <span class="flow-arrow">←</span>
+              <div class="flow-node">🧠 Model<br><small>نموذج</small></div>
+              <span class="flow-arrow">←</span>
+              <div class="flow-node alt">🎯 Prediction<br><small>توقع / إنتاج</small></div>
+            </div>
+            <p style="text-align:center;margin-top:20px;font-size:0.9rem;color:var(--text-muted);">Data → Training → Model → Prediction — من البيانات للنتيجة اللي بتشوفها</p>
+          </div>
+
+          <h3>أسئلة شائعة (FAQ)</h3>
+          <div class="accordion" data-single="true">
+            <div class="accordion-item">
+              <button class="accordion-header" type="button">
+                هل AI هياخد شغل الناس كلها؟
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <p>AI هيغيّر شغل كتير — بس اللي يتعلم يستخدمه صح هيكون عنده ميزة. زي ما الآلة الحاسبة ما ألغتش الرياضيات — AI مش هيلغي الإبداع والتفكير.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header" type="button">
+                هل ChatGPT «فاهم» اللي بقوله؟
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <p>ChatGPT بيتوقع الكلمات المناسبة — مش «فاهم» زي إنسان. بس النتيجة غالبًا مفيدة جدًا لو سألت صح.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header" type="button">
+                هل لازم أعرف برمجة عشان أستخدم AI؟
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <p>لا! ChatGPT وGemini وغيرهم مصممين للكلام العادي. البرمجة بتيجي في جلسات متقدمة — مش دلوقتي.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Keywords -->
+        <section id="keywords" class="content-block reveal">
+          <h2>🔤 الكلمات الإنجليزية المهمة</h2>
+          <p>في AI Kids Masterclass، كل مصطلح إنجليزي لازم تعرف معناه. استخدم الجدول ده كمرجع — واطبعه لو حابب!</p>
+          <div class="table-wrap">
+            <table class="keywords-table data-table">
+              <thead>
+                <tr>
+                  <th>المصطلح بالإنجليزي</th>
+                  <th>النطق التقريبي</th>
+                  <th>المعنى بالعربي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Artificial Intelligence (AI)</td><td>آرتيفيشال إنتيليجنس</td><td>الذكاء الاصطناعي</td></tr>
+                <tr><td>Machine Learning (ML)</td><td>ماشين ليرنينج</td><td>تعلم الآلة — التعلم من البيانات</td></tr>
+                <tr><td>Deep Learning (DL)</td><td>ديب ليرنينج</td><td>التعلم العميق — شبكات عصبية عميقة</td></tr>
+                <tr><td>Generative AI</td><td>جينيراتيف AI</td><td>ذكاء يولّد محتوى جديد</td></tr>
+                <tr><td>Neural Network</td><td>نيورال نتورك</td><td>شبكة عصبية — م inspired بالدماغ</td></tr>
+                <tr><td>Data</td><td>داتا</td><td>البيانات — صور، نصوص، أرقام</td></tr>
+                <tr><td>Training</td><td>ترينينج</td><td>التدريب — تعليم النموذج</td></tr>
+                <tr><td>Model</td><td>موديل</td><td>النموذج — «دماغ» AI الجاهز</td></tr>
+                <tr><td>Prediction</td><td>بريديكشن</td><td>التوقع أو الإنتاج</td></tr>
+                <tr><td>Prompt</td><td>برومبت</td><td>الأمر أو السؤال اللي بتكتبه لـ AI</td></tr>
+                <tr><td>ChatGPT</td><td>شات جي بي تي</td><td>روبوت محادثة من OpenAI</td></tr>
+                <tr><td>Algorithm</td><td>ألجوريثم</td><td>خوارزمية — خطوات حل المشكلة</td></tr>
+                <tr><td>Pattern</td><td>باترن</td><td>نمط — تكرار أو شكل متشابه</td></tr>
+                <tr><td>Context</td><td>كون텍스트</td><td>السياق — اللي حوالين الكلام</td></tr>
+                <tr><td>Hallucination</td><td>هالوسينيشن</td><td>هلوسة — AI ي invent معلومة غلط</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Scenarios -->
+        <section id="scenarios" class="content-block reveal">
+          <h2>🎬 سيناريوهات عملية من حياتك</h2>
+          <p>قبل ما ندخل ChatGPT، شوف AI شغال إزاي في مواقف حقيقية — وإزاي تستخدمه صح:</p>
+          <div class="scenario-list">
+            <article class="scenario-card">
+              <h4>السيناريو 1: مذاكرة امتحان علوم 🧪</h4>
+              <p><strong>الموقف:</strong> عندك امتحان بكرة عن «الطاقة المتجددة» والدرس طويل.</p>
+              <p><strong>استخدام AI صح:</strong> تطلب من ChatGPT: «لخّصلي درس الطاقة المتجددة في 5 نقاط لطالب 12 سنة بالعربي» — وبعدين تقرأ الكتاب وتتأكد.</p>
+              <p><strong>استخدام غلط:</strong> تنسخ الإجابة في الامتحان من غير ما تفهم — ده غش!</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 2: مشروع مدرسة عن مصر القديمة 🏛️</h4>
+              <p><strong>الموقف:</strong> المدرّسة طلبت عرض تقديمي عن الأهرامات.</p>
+              <p><strong>استخدام AI صح:</strong> تطلب أفكار للشرائح، وتولّد صورة توضيحية، وتكتب النص بأسلوبك بعد ما تتأكد من المعلومات.</p>
+              <p><strong>استخدام غلط:</strong> تسلّم عرض كامل من AI من غير ما تقرأ أو تعدّل — المدرّسة هتعرف!</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 3: لعبة فيديو و AI NPC 🎮</h4>
+              <p><strong>الموقف:</strong> في لعبة جديدة، شخصية (NPC) بترد عليك بكلام مختلف كل مرة.</p>
+              <p><strong>الشرح:</strong> ده Generative AI — اللعبة مش مخزنة كل جملة؛ AI بيولّد ردود حسب كلامك. زي ChatGPT بس جوه اللعبة!</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 4: فيديو «For You» على TikTok 📱</h4>
+              <p><strong>الموقف:</strong> كل ما تتفرج، الفيديوهات اللي بتظهر بتبقى «على ذوقك».</p>
+              <p><strong>الشرح:</strong> خوارزمية (Algorithm) + ML بتتعلم: إنت بتوقف على فيديو كام ثانية؟ بتعمل like؟ بتشارك؟ — وبت rank الفيديوهات. AI مش «بيسمعك» — بيحلل <strong>سلوكك (Behavior)</strong>.</p>
+            </article>
+          </div>
+          <div class="callout callout-tip">
+            <div class="callout-title">💡 قاعدة ذهبية</div>
+            <p>AI = <strong>مساعد</strong> مش <strong>بديل</strong>. أنت اللي بتفكر، AI اللي بيسرّع الشغل.</p>
+          </div>
+        </section>
+
+        <!-- 7. Steps - ChatGPT Signup -->
+        <section id="steps" class="content-block reveal">
+          <h2>🛠️ خطوة بخطوة: إنشاء حساب ChatGPT</h2>
+          <p>دلوقتي هنعمل أهم حاجة عملية في الجلسة: <strong>حساب ChatGPT</strong> — أشهر أداة Generative AI في العالم. اتبع الخطوات بالترتيب، ومع كل خطوة في صورة mockup توضيحية.</p>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">⚠️ قبل ما تبدأ</div>
+            <p>① خد <strong>إذن ولي أمرك</strong> — محتاج إيميل (Gmail أو Outlook). ② استخدم جهاز في مكان آمن (البيت أو المدرسة). ③ <strong>ماتكتبش</strong> اسمك الكامل الحقيقي لو مش مطلوب — ممكن اسم مستعار.</p>
+          </div>
+
+          <div class="steps-practical">
+
+            <!-- Step 1 -->
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">1</span>
+                <h4>افتح موقع chatgpt.com</h4>
+                <p>من المتصفح (Chrome، Edge، Safari، Firefox) — اكتب العنوان بالظبط في شريط العنوان.</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> افتح المتصفح → اضغط على شريط العنوان فوق → اكتب <code style="direction:ltr;">chatgpt.com</code> → Enter. لو ظهرت صفحة OpenAI أو ChatGPT — تمام! لو ظهر «الموقع مش متاح»، جرب VPN أو اسأل مدرّسك (بعض الشبكات المدرسية بتمنع المواقع).
+                </div>
+                <div class="step-detail">
+                  <strong>نصيحة:</strong> احفظ الموقع في المفضلة (Bookmarks) — Ctrl+D على ويندوز — عشان ترجعله بسرعة.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">https://chatgpt.com</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-logo">ChatGPT</div>
+                    <p style="font-size:0.8rem;color:var(--text-muted);">Get started with ChatGPT</p>
+                    <div class="mock-btn">Log in</div>
+                    <div class="mock-btn" style="background:var(--card);color:var(--primary);border:2px solid var(--primary);">Sign up</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 2 -->
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">2</span>
+                <h4>اضغط Sign up (إنشاء حساب)</h4>
+                <p>لو عندك حساب قبل كده، اضغط Log in. إحنا دلوقتي بنعمل حساب جديد — Sign up.</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> في منتصف الصفحة أو أعلى اليمين، دور على زر <strong>Sign up</strong> أو «إنشاء حساب». اضغط عليه مرة واحدة. هتتحول لصفحة التسجيل — ممكن يعرض خيارات: Continue with Google، Continue with Microsoft، أو Sign up with email.
+                </div>
+                <div class="step-detail">
+                  <strong>أيهما تختار؟</strong> لو عندك Gmail، «Continue with Google» أسهل — بس لازم إذن أهلك. «Sign up with email» مناسب لو عندك إيميل Outlook أو Yahoo.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/auth/signup</div>
+                  </div>
+                  <div class="browser-body">
+                    <p style="font-weight:800;margin-bottom:8px;">Create your account</p>
+                    <div class="mock-btn" style="width:85%;">Continue with Google</div>
+                    <div class="mock-btn" style="width:85%;background:var(--card);color:var(--text);border:1px solid var(--border);">Continue with Microsoft</div>
+                    <div class="mock-btn" style="width:85%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));">Sign up with email</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 3 -->
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">3</span>
+                <h4>أدخل الإيميل (Email)</h4>
+                <p>اكتب إيميل صحيح — هيجيلك عليه كود تأكيد. استخدم إيميل أنت أو أهلك بيسمحوا بيه.</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> اختر «Sign up with email» → في خانة Email اكتب مثلًا: <code style="direction:ltr;">student2026@gmail.com</code> (مثال — استخدم إيميلك الحقيقي). تأكد مفيش غلطة — حرف واحد غلط = الكود مش هيوصل. اضغط Continue أو التالي.
+                </div>
+                <div class="step-detail">
+                  <strong>أمان:</strong> متستخدمش إيميل مدرسة لو السياسة بتمنع — ومتشاركش الإيميل مع حد غريب.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/auth/signup/email</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-form">
+                      <label style="font-size:0.75rem;font-weight:700;width:100%;text-align:right;">Email address</label>
+                      <div class="mock-field" style="direction:ltr;text-align:left;">student2026@gmail.com</div>
+                      <div class="mock-btn" style="margin-top:8px;">Continue</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 4 -->
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">4</span>
+                <h4>اختر كلمة سر قوية (Password)</h4>
+                <p>Password = كلمة السر — سرك مع ChatGPT. لازم تكون قوية ومحدش يعرفها.</p>
+                <div class="step-detail">
+                  <strong>قواعد كلمة سر قوية:</strong> 8 أحرف على الأقل + حرف كبير (A) + حرف صغير (a) + رقم (3) + رمز (!@#). مثال: <code style="direction:ltr;">MyAi2026!</code> — بس <strong>متستخدمش</strong> المثال ده؛ اختر واحدة خاصة بيك!
+                </div>
+                <div class="step-detail">
+                  <strong>مهم:</strong> اكتبها في مكان آمن (دفتر عند أهلك) — ChatGPT <strong>مش</strong> هيعرضها تاني. وماتشاركهاش مع صحابك حتى لو «أصدقاء».
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/auth/signup/password</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-form">
+                      <label style="font-size:0.75rem;font-weight:700;">Create password</label>
+                      <div class="mock-field" style="direction:ltr;">••••••••••</div>
+                      <p style="font-size:0.7rem;color:var(--success);">✓ 8+ characters ✓ Number ✓ Symbol</p>
+                      <div class="mock-btn">Continue</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 5 -->
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">5</span>
+                <h4>استلم كود التحقق من الإيميل</h4>
+                <p>Verification code = كود تأكيد — OpenAI بيبعتلك 6 أرقام (أو حروف) على الإيميل عشان يتأكد إن الإيميل بتاعك.</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> افتح تاب جديد → روح Gmail/Outlook → دور في Inbox على رسالة من <strong>OpenAI</strong> أو <strong>ChatGPT</strong>. لو مش ظاهرة، شوف Spam/Junk. انسخ الكود — غالبًا 6 digits زي: 847291.
+                </div>
+                <div class="step-detail">
+                  <strong>لو الكود ماوصلش:</strong> استنى دقيقتين → اضغط Resend code في صفحة ChatGPT → تأكد الإيميل مكتوب صح.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">mail.google.com — Inbox</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div style="width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:right;">
+                      <p style="font-size:0.7rem;color:var(--text-muted);">From: OpenAI &lt;noreply@openai.com&gt;</p>
+                      <p style="font-weight:800;font-size:0.85rem;">Your ChatGPT verification code</p>
+                      <p style="font-size:1.4rem;font-weight:900;color:var(--primary);letter-spacing:4px;direction:ltr;text-align:center;margin:12px 0;">847291</p>
+                      <p style="font-size:0.75rem;">Enter this code on ChatGPT to verify your email.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 6 -->
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">6</span>
+                <h4>الصق الكود واضغط Continue</h4>
+                <p>ارجع لتبويب ChatGPT — الصق الكود في الخانات الستة واضغط Continue.</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> في صفحة «Verify your email»، في 6 مربعات صغيرة. اكتب كل رقم — أو الصق الكود كامل (Ctrl+V). لو الكود صح، هتعدي للخطوة الجاية. لو غلط، هيظهر خطأ — ارجع للإيميل وتأكد.
+                </div>
+                <div class="step-detail">
+                  <strong>مهلة الكود:</strong> الكود بيexpire بعد وقت — لو فات، اطلب Resend.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/auth/verify</div>
+                  </div>
+                  <div class="browser-body">
+                    <p style="font-weight:800;">Verify your email</p>
+                    <div style="display:flex;gap:6px;direction:ltr;">
+                      <div class="mock-field" style="width:36px;text-align:center;padding:10px 4px;">8</div>
+                      <div class="mock-field" style="width:36px;text-align:center;padding:10px 4px;">4</div>
+                      <div class="mock-field" style="width:36px;text-align:center;padding:10px 4px;">7</div>
+                      <div class="mock-field" style="width:36px;text-align:center;padding:10px 4px;">2</div>
+                      <div class="mock-field" style="width:36px;text-align:center;padding:10px 4px;">9</div>
+                      <div class="mock-field" style="width:36px;text-align:center;padding:10px 4px;">1</div>
+                    </div>
+                    <div class="mock-btn">Continue</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 7 -->
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">7</span>
+                <h4>أدخل الاسم وتاريخ الميلاد</h4>
+                <p>ChatGPT بيطلب Name و Birthdate — عشان يعرف إنك fit للاستخدام (في حدود عمرية).</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> Name: ممكن اسم مستعار زي «Youssef AI» — مش لازم اسمك الثلاثي. Birthdate: اكتب تاريخ ميلادك الحقيقي — OpenAI بيستخدمه للتحقق من العمر. اضغط Continue أو Agree.
+                </div>
+                <div class="step-detail">
+                  <strong>خصوصية:</strong> متكتبش عنوان أو رقم موبايل هنا — الصفحة دي مش محتاجاهم.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com/onboarding</div>
+                  </div>
+                  <div class="browser-body">
+                    <div class="mock-form">
+                      <label style="font-size:0.75rem;font-weight:700;">Full name</label>
+                      <div class="mock-field">Youssef AI</div>
+                      <label style="font-size:0.75rem;font-weight:700;">Birthday</label>
+                      <div class="mock-field" style="direction:ltr;">01 / 05 / 2012</div>
+                      <div class="mock-btn">Continue</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 8 -->
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">8</span>
+                <h4>وصلت لصفحة الشات — Ask anything!</h4>
+                <p>مبروك! 🎉 دي الواجهة الرئيسية — مربع كبير في النص مكتوب «Ask anything» أو «Message ChatGPT».</p>
+                <div class="step-detail">
+                  <strong>بالتفصيل:</strong> على الشمال (أو فوق في الموبايل) قائمة Conversations — محادثاتك القديمة. في النص: مربع الكتابة. على اليمين ممكن إعدادات. اضغط في المربع — المؤشر يومض — وابدأ اكتب.
+                </div>
+                <div class="step-detail">
+                  <strong>أزرار مفيدة:</strong> زر الإرسال (سهم) أو Enter — يرسل سؤالك. ممكن يكون في Attach (مرفقات) — هنتعلمها في الجلسة 2.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;padding:16px;">
+                    <div class="mock-chat">
+                      <p style="font-weight:800;font-size:0.9rem;text-align:center;margin-bottom:8px;">ChatGPT</p>
+                      <div class="mock-input" style="width:100%;">Ask anything...</div>
+                      <p style="font-size:0.65rem;color:var(--text-light);text-align:center;">ChatGPT can make mistakes. Check important info.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 9 -->
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">9</span>
+                <h4>اسأل أول سؤال عن AI 🤖</h4>
+                <p>دلوقتي جرب! اكتب سؤالك الأول — ده «أول Prompt» ليك في Yeqeen Academy.</p>
+                <div class="step-detail">
+                  <strong>Prompt جاهز للنسخ:</strong> «اشرحلي إيه هو الذكاء الاصطناعي AI بكلمات بسيطة لطالب 12 سنة بالعربي المصري، مع 3 أمثلة من حياتي اليومية.»
+                </div>
+                <div class="step-detail">
+                  <strong>بعد الإرسال:</strong> ChatGPT هيكتب رد — اقرأه ب slowly. لو حاجة مش واضحة، اسأل: «ممكن توضّح أكتر؟» — ده اسمه <strong>Follow-up</strong> (متابعة).
+                </div>
+                <div class="step-detail">
+                  <strong>تحقق:</strong> قارن رد ChatGPT باللي اتعلمته في الدرس — هل متطابق؟ في حاجة زيادة؟ في غلط؟
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">chatgpt.com — New chat</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div class="mock-chat">
+                      <div class="mock-bubble user">اشرحلي إيه هو الذكاء الاصطناعي AI بكلمات بسيطة لطالب 12 سنة بالعربي المصري، مع 3 أمثلة من حياتي اليومية.</div>
+                      <div class="mock-bubble bot">الذكاء الاصطناعي (AI) يعني إن الكمبيوتر يتعلم من البيانات ويساعدك — زي اقتراحات يوتيوب، Face ID، وردود ChatGPT زي دلوقتي! 🎯</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div><!-- /.steps-practical -->
+
+          <div class="callout callout-tip">
+            <div class="callout-title">🎉 مبروك!</div>
+            <p>لو وصلت للخطوة 9، إنت رسميًا عندك حساب ChatGPT وسألت أول سؤال — ده إنجاز كبير في الجلسة 1. اضغط «أكملت الجلسة» في الشريط تحت عشان تسجّل تقدمك.</p>
+          </div>
+        </section>
+
+        <!-- 8. Media -->
+        <section id="media" class="content-block reveal">
+          <h2>🖼️ صور وفيديو توضيحي</h2>
+          <p>الأماكن دي مخصصة لوسائط إضافية من المدرّس أو من الكتاب المطبوع. ممكن تضيف روابط YouTube أو صور حقيقية لاحقًا.</p>
+          <div class="media-placeholder image">
+            <span class="ph-icon">🖼️</span>
+            <span class="ph-label">صورة: مخطط AI vs Human vs Computer</span>
+            <span class="ph-desc">Placeholder — infografic يوضح الفروقات الثلاثة</span>
+          </div>
+          <div class="media-placeholder image">
+            <span class="ph-icon">📸</span>
+            <span class="ph-label">صورة: Neural Network كمصنع</span>
+            <span class="ph-desc">Placeholder — رسم الطبقات (Layers) كخطوط إنتاج</span>
+          </div>
+          <div class="media-placeholder video">
+            <span class="ph-icon">▶️</span>
+            <span class="ph-label">فيديو: «إيه هو AI في 3 دقايق»</span>
+            <span class="ph-desc">Placeholder — فيdeo تعليمي من Yeqeen Academy (قريبًا)</span>
+          </div>
+          <div class="media-placeholder video">
+            <span class="ph-icon">🎬</span>
+            <span class="ph-label">فيديو: جولة في واجهة ChatGPT</span>
+            <span class="ph-desc">Placeholder — screen recording لخطوات التسجيل</span>
+          </div>
+        </section>
+
+        <!-- 9. Activities -->
+        <section id="activities" class="content-block reveal">
+          <h2>🎯 أنشطة ومشروع وتحدي</h2>
+
+          <h3>أنشطة سريعة (15–20 دقيقة)</h3>
+          <div class="activity-grid">
+            <div class="activity-card">
+              <span class="act-num">1</span>
+              <h4>AI Detective 🔍</h4>
+              <p>افتح 3 تطبيقات على موبايلك (يوتيوب، سناب، تيك توك). اكتب في كل واحد: «فين AI هنا؟» — مثال: اقتراحات، فلاتر، بحث صوتي.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">2</span>
+              <h4>جدول المقارنة ✏️</h4>
+              <p>ارسم جدول بإيدك: إنسان / كمبيوتر / AI — واملأ 3 صفوف من عندك (مش من الدرس).</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">3</span>
+              <h4>Timeline Challenge 📅</h4>
+              <p>رتّب على ورقة: 1950، 2022، 1997، 2012 — من الأقدم للأحدث. اكتب جنب كل سنة إيه اللي حصل.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">4</span>
+              <h4>قواعد الأمان 🛡️</h4>
+              <p>اكتب 6 قواعد أمان AI على بطاقة — علّقها جنب الكمبيوتر في البيت.</p>
+            </div>
+          </div>
+
+          <div class="project-box">
+            <h3>📁 المشروع المصغر — «AI في بيتي»</h3>
+            <p><strong>المدة:</strong> 30–45 دقيقة | <strong>التسليم:</strong> صورة أو PDF أو عرض بسيط</p>
+            <ol>
+              <li>اعمل «جولة» في البيت أو المدرسة — دور على 5 أماكن AI ممكن يكون موجود (تلفزيون smart، موبايل، لاب توب، Alexa، كamera مراقبة).</li>
+              <li>لكل مكان: اكتب اسم الجهاز + إيه AI بيعمل فيه + هل هو ML ولا Generative؟</li>
+              <li>ارسم mind map (خريطة ذهنية) بسيطة — AI في الوسط، والـ 5 أمثلة حواليه.</li>
+              <li>اختياري: اسأل ChatGPT «ساعدني أرتب mind map عن AI في البيت» — بس <strong>عدّل</strong> النتيجة بأسلوبك.</li>
+            </ol>
+          </div>
+
+          <div class="challenge-box">
+            <h3>🏆 التحدي — «AI Myth Buster»</h3>
+            <p>ChatGPT أحيانًا بيقول حاجات غلط بثقة. التحدي:</p>
+            <ol>
+              <li>اسأله: «مين اخترع الإنترنت؟» — واكتب الرد.</li>
+              <li>ابحث في Google أو Wikipedia — هل الرد صح؟</li>
+              <li>لو غلط، اكتب: «AI Hallucination حصلت هنا لأن...» — جملة واحدة.</li>
+            </ol>
+            <p style="margin-top:12px;font-weight:700;color:var(--primary);">الجائزة: فهم إن AI مش «Google مضمون» — دايمًا verify!</p>
+          </div>
+        </section>
+
+        <!-- 10. Mistakes -->
+        <section id="mistakes" class="content-block reveal">
+          <h2>❌ أخطاء شائعة — اتحاشاها!</h2>
+          <ul>
+            <li><strong>«AI = روبوت واعي»:</strong> غلط — AI مش بيحس ولا بيفكر زي البشر. بيتوقع من patterns.</li>
+            <li><strong>«ChatGPT دايمًا صح»:</strong> غلط — ممكن يhallucinate. راجع المعلومات المهمة.</li>
+            <li><strong>«أشارك كلمة السر مع صاحبي»:</strong> NEVER — ده حسابك وخصوصيتك.</li>
+            <li><strong>«أكتب اسمي وعنواني في الشات»:</strong> خطر — Personal info ممنوعة.</li>
+            <li><strong>«أنسخ واجب كامل من AI»:</strong> غش — استخدمه للفهم مش للتسليم الجاهز.</li>
+            <li><strong>«Machine Learning = Deep Learning»:</strong> DL نوع من ML — مش نفس الحاجة.</li>
+            <li><strong>«AI هيستبدلني»:</strong> اللي يتعلم AI هيستخدمه — مش هيترفد من المدرسة!</li>
+            <li><strong>«أعمل حساب من غير إذن أهلي»:</strong> دايمًا اسأل الأول — في حدود عمرية وقوانين.</li>
+          </ul>
+          <div class="callout callout-warn">
+            <div class="callout-title">⚠️ أكبر غلطة</div>
+            <p>إنك <strong>متجربش</strong> — القراءة بس مش كفاية. لازم تفتح chatgpt.com وتسأل سؤال حقيقي!</p>
+          </div>
+        </section>
+
+        <!-- 11. Summary -->
+        <section id="summary" class="content-block reveal">
+          <h2>📝 ملخص الجلسة</h2>
+          <div class="summary-box">
+            <ul>
+              <li><strong>AI (Artificial Intelligence)</strong> = كمبيوتر يتعلم من Data ويساعد في فهم وتوليد محتوى.</li>
+              <li><strong>ML</strong> يتعلم من أمثلة؛ <strong>DL</strong> شبكات عميقة؛ <strong>Generative AI</strong> يولّد نص/صورة/فيديو.</li>
+              <li>إنسان ≠ كمبيوتر ≠ AI — كل واحد له نقاط قوة.</li>
+              <li>تاريخ AI: من Turing 1950 → ChatGPT 2022 → explosion 2023–2026.</li>
+              <li>أمان: لا personal info، لا غش، verify المعلومات، إذن الأهل.</li>
+              <li>عملي: عملت حساب ChatGPT في 9 خطوات وسألت أول Prompt.</li>
+              <li>Data → Training → Model → Prediction — دورة حياة أي AI.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 12. Homework -->
+        <section id="homework" class="content-block reveal">
+          <h2>📚 الواجب المنزلي</h2>
+          <div class="homework-box">
+            <h3>واجب الجلسة 1 — موعد التسليم: قبل الجلسة 2</h3>
+            <ol>
+              <li><strong>كتابة (10 دق):</strong> اكتب فقرة (5–8 جمل) بالعربي: «إيه AI وليه مهم ليا؟» — من غير نسخ من ChatGPT!</li>
+              <li><strong>ChatGPT (15 دق):</strong> اسأل 3 أسئلة مختلفة: واحد عن ML، واحد عن الأمان، واحد عن تاريخ AI. screenshot للردود (من غير معلومات شخصية).</li>
+              <li><strong>مشروع مصغر:</strong> سلّم «AI في بيتي» من قسم الأنشطة — أو نسخة مختصرة (3 أمثلة بدل 5).</li>
+              <li><strong>كلمات:</strong> احفظ 5 مصطلحات من جدول Keywords — واختبر نفسك: AI، ML، Prompt، Data، Model.</li>
+              <li><strong>كويز:</strong> حل أسئلة قسم «اختبار تفاعلي» تحت — لازم 4/5 على الأقل.</li>
+            </ol>
+            <p style="margin-top:16px;"><strong>تسليم:</strong> Google Classroom / WhatsApp المدرّس / ورقة مطبوعة — حسب نظام مجموعتك.</p>
+          </div>
+        </section>
+
+        <!-- 13. Quiz -->
+        <section id="quiz" class="content-block reveal">
+          <h2>✅ اختبار تفاعلي</h2>
+          <p>اختبر فهمك — اضغط على الإجابة. مش هتقدر تغيّر بعد ما تختار!</p>
+
+          <div class="quiz-box" data-correct="b" data-explain="AI = Artificial Intelligence — الذكاء الاصطناعي، مش Automatic Internet ولا Advanced Image.">
+            <p class="quiz-question">1. كلمة AI اختصار لإيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) Automatic Internet</button>
+              <button class="quiz-option" data-value="b" type="button">B) Artificial Intelligence</button>
+              <button class="quiz-option" data-value="c" type="button">C) Advanced Image</button>
+              <button class="quiz-option" data-value="d" type="button">D) Apple Intelligence فقط</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="c" data-explain="Generative AI بيولّد محتوى جديد — نص، صور، فيdeo.">
+            <p class="quiz-question">2. أي نوع AI بيقدر يكتب قصة أو يرسم صورة من الصفر؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) Machine Learning بس</button>
+              <button class="quiz-option" data-value="b" type="button">B) Calculator</button>
+              <button class="quiz-option" data-value="c" type="button">C) Generative AI</button>
+              <button class="quiz-option" data-value="d" type="button">D) Spam Filter بس</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="a" data-explain="Face ID بيتعلم patterns من وجهك — ده ML/DL في التعرف على الوجه.">
+            <p class="quiz-question">3. Face ID في الموبايل مثال على إيه؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) AI يتعلم من البيانات (ML)</button>
+              <button class="quiz-option" data-value="b" type="button">B) كمبيوتر عادي بدون تعلم</button>
+              <button class="quiz-option" data-value="c" type="button">C) إنسان بيفتح الموبايل عن بعد</button>
+              <button class="quiz-option" data-value="d" type="button">D) Bluetooth</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="d" data-explain="ChatGPT انطلق تقريبًا نهاية 2022 — وده اللي خلّى AI mainstream.">
+            <p class="quiz-question">4. ChatGPT بدأ ينتشر بقوة في أي سنة تقريبًا؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) 1956</button>
+              <button class="quiz-option" data-value="b" type="button">B) 1997</button>
+              <button class="quiz-option" data-value="c" type="button">C) 2010</button>
+              <button class="quiz-option" data-value="d" type="button">D) 2022</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="b" data-explain="Prompt = السؤال أو الأمر اللي بتكتبه لـ AI.">
+            <p class="quiz-question">5. «Prompt» معناها إيه في AI؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) كلمة سر الحساب</button>
+              <button class="quiz-option" data-value="b" type="button">B) السؤال أو الأمر للـ AI</button>
+              <button class="quiz-option" data-value="c" type="button">C) نوع من الفيروسات</button>
+              <button class="quiz-option" data-value="d" type="button">D) زر الحذف</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="c" data-explain="Deep Learning نوع متقدم من ML بشبكات عصبية عميقة — مش العكس.">
+            <p class="quiz-question">6. العلاقة بين Deep Learning و Machine Learning:</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) مفيش علاقة</button>
+              <button class="quiz-option" data-value="b" type="button">B) ML جزء من DL</button>
+              <button class="quiz-option" data-value="c" type="button">C) DL نوع متقدم من ML</button>
+              <button class="quiz-option" data-value="d" type="button">D) نفس الحاجة بالظبط</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <h3>صح أم غلط؟</h3>
+
+          <div class="tf-box" data-correct="false" data-explain="AI ممكن يقول معلومات غلط — Hallucination. لازم تتحقق.">
+            <p class="quiz-question">7. ChatGPT دايمًا بيقول معلومات 100% صح.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="true" data-explain="صح — مشاركة personal info في الشات خطر.">
+            <p class="quiz-question">8. ممنوع أكتب رقم موبايلي أو عنوان بيتي في ChatGPT.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="false" data-explain="الكمبيوتر العادي مش بيتعلم — AI بيتعلم من Data.">
+            <p class="quiz-question">9. الكمبيوتر العادي والـ AI نفس الشيء.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="true" data-explain="صح — Data → Training → Model → Prediction.">
+            <p class="quiz-question">10. أي نظام AI بيمر بمراحل: بيانات، تدريب، نموذج، توقع.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </section>
+
+        <!-- 14. Training Questions -->
+        <section id="questions" class="content-block reveal">
+          <h2>💬 20 سؤال تدريبي مع إجابات نموذجية</h2>
+          <p>استخدم الأسئلة دي للمراجعة قبل الامتحان أو الجلسة 2. اضغط الزر عشان تظهر/تخفي الإجابات.</p>
+          <button class="btn btn-outline reveal-answers-btn" data-action="reveal-answers" type="button">أظهر الإجابات</button>
+
+          <div class="qa-list">
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">1.</span> إيه معنى AI بالعربي؟</div>
+              <div class="qa-a">الذكاء الاصطناعي — Artificial Intelligence — يعني ذكاء صنعه الإنسان ويظهر في أنظمة كمبيوتر تتعلم وتساعد في مهام تحتاج تفكير.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">2.</span> اديني مثالين لـ AI في حياتك اليومية.</div>
+              <div class="qa-a">اقتراحات YouTube/TikTok، Face ID، فلاتر Snapchat، مساعد Google، ترجمة فورية، وChatGPT.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">3.</span> إيه الفرق بين كمبيوتر عادي و AI؟</div>
+              <div class="qa-a">الكمبيوتر العادي ينفّذ أوامر ثابتة (مثل 2+2). AI يتعلم من Data ويحسّن أداءه ويتعامل مع صور ونصوص بدون برمجة كل حالة لوحدها.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">4.</span> إيه Machine Learning؟</div>
+              <div class="qa-a">Machine Learning = تعلم الآلة — الكمبيوتر يتعلم من أمثلة كتير (صور، نصوص) ويلاقي Patterns بدل ما نكتب كل قاعدة بإيدنا.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">5.</span> إيه Deep Learning؟</div>
+              <div class="qa-a">Deep Learning = التعلم العميق — ML باستخدام Neural Networks بطبقات كتير (Layers) — زي خطوط مصنع — لفهم أعمق للصور والصوت واللغة.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">6.</span> إيه Generative AI؟</div>
+              <div class="qa-a">Generative AI يولّد محتوى جديد: نص (ChatGPT)، صور (Midjourney)، فيdeo (Runway). مش بس يصنّف — بيـ«يخلق».</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">7.</span> إيه Neural Network؟</div>
+              <div class="qa-a">Neural Network = شبكة عصبية — نموذج رياضي inspired بخلايا الدماغ — طبقات متصلة ت proces البيانات من input لـ output.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">8.</span> إيه Data في AI؟</div>
+              <div class="qa-a">Data = البيانات — أي معلومات للتدريب: صور، نصوص، أرقام، فيdeo. بدون Data مفيش تعلم.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">9.</span> إيه Training؟</div>
+              <div class="qa-a">Training = التدريب — مرحلة إن AI «يتمرن» على Data كتير لحد ما الـ Model يبقى جاهز للاستخدام.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">10.</span> إيه Model؟</div>
+              <div class="qa-a">Model = النموذج — النتيجة بعد Training — «الدماغ» الجاهز اللي بيستخدم للتوقع أو التوليد (زي GPT-4).</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">11.</span> اشرح مثالب الببغاء في الدرس.</div>
+              <div class="qa-a">الببغاء بيكرر كلام من غير فهم — زي كمبيوتر عادي. AI بيتعلم السياق ويربط معلومات — أقرب للطفل اللي بيسأل «ليه؟».</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">12.</span> إيه اختبار Turing؟</div>
+              <div class="qa-a">اختبار Turing (1950) — Alan Turing اقترح: لو آلة تقدر تخلي إنسان يعتقد إنه بيتكلم مع إنسان — ممكن نقول «في ذكاء». أساس فلسفة AI.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">13.</span> إيه Deep Blue؟</div>
+              <div class="qa-a">Deep Blue — كمبيوتر IBM هزم بطل الشطرنج Garry Kasparov 1997 — أظهر قوة AI في games.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">14.</span> ليه 2022 مهمة في تاريخ AI؟</div>
+              <div class="qa-a">2022 — إطلاق ChatGPT للعامة — ملايين جربوا Generative AI بسهولة — بدأ «عصر AI للكل».</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">15.</span> اذكر 3 قواعد أمان AI.</div>
+              <div class="qa-a">① لا personal info ② لا غش في الامتحانات ③ verify المعلومات المهمة. (+ إذن الأهل، احترام حقوق الناس، صدق مع المدرّس).</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">16.</span> إيه Hallucination؟</div>
+              <div class="qa-a">Hallucination = هلوسة AI — لما النموذج ي invent معلومة غلط بثقة (أسماء، تواريخ، مراجع وهمية). لازم تتحقق.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">17.</span> إيه Prompt؟</div>
+              <div class="qa-a">Prompt = الأمر أو السؤال اللي بتكتبه لـ AI — جودة الـ Prompt = جودة الرد. هنتعلم Prompt Engineering في الجلسة 2.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">18.</span> اذكر 4 أدوات AI مشهورة.</div>
+              <div class="qa-a">ChatGPT، Gemini، Claude، Copilot — (+ Midjourney للصور، Runway للفيديو، Perplexity للبحث).</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">19.</span> اشرح مخطط Data → Training → Model → Prediction.</div>
+              <div class="qa-a">① نجمع Data ② ندرب (Training) ③ نحصل على Model ④ Model يعمل Prediction (توقع أو توليد) لما المستخدم يسأل.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">20.</span> إيه أول خطوة عملية عملتها في الجلسة؟</div>
+              <div class="qa-a">إنشاء حساب ChatGPT (9 خطوات) + أول Prompt عن شرح AI — ده أساس الجلسات الجاية في Yeqeen Academy.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15. Resources -->
+        <section id="resources" class="content-block reveal">
+          <h2>🔗 مصادر إضافية</h2>
+          <p>مصادر موثوقة للتعمق — مع إشراف ولي الأمر للروابط الخارجية.</p>
+          <div class="resource-links">
+            <a href="https://chatgpt.com" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">💬</span>
+              <span>ChatGPT — chatgpt.com (التطبيق العملي الرئيسي)</span>
+            </a>
+            <a href="https://openai.com" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">🏢</span>
+              <span>OpenAI — الشركة behind ChatGPT</span>
+            </a>
+            <a href="https://www.youtube.com/results?search_query=AI+for+kids+arabic" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">▶️</span>
+              <span>YouTube — فيديوهات «AI for kids» (ابحث مع أهلك)</span>
+            </a>
+            <a href="../pages/resources.html" class="resource-link">
+              <span class="rl-icon">📚</span>
+              <span>صفحة المصادر — Yeqeen Academy</span>
+            </a>
+            <a href="session-2.html" class="resource-link">
+              <span class="rl-icon">➡️</span>
+              <span>الجلسة 2 — ChatGPT Masterclass (التالي)</span>
+            </a>
+            <a href="../pages/faq.html" class="resource-link">
+              <span class="rl-icon">❓</span>
+              <span>الأسئلة الشائعة — FAQ</span>
+            </a>
+          </div>
+          <div class="callout callout-note" style="margin-top:24px;">
+            <div class="callout-title">📌 الجلسة الجاية</div>
+            <p>في <strong>الجلسة 2</strong> هنتعلم Projects، Memory، Voice، Search، Canvas، وكتابة الـ <strong>Prompt</strong> القوي — جهّز حساب ChatGPT اللي عملته النهارده!</p>
+          </div>
+        </section>
+
+
+      </div><!-- /.lesson-content -->
+    </div><!-- /.lesson-layout -->
+  </main>
+
+  <!-- Complete Bar -->
+  <div class="complete-bar">
+    <div class="cert-progress">
+      <svg class="cert-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="18" fill="none" stroke="var(--border)" stroke-width="4"/>
+        <circle class="cert-ring-fill" cx="22" cy="22" r="18" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+      </svg>
+      <span>تقدم الشهادة: <strong data-progress-text>0%</strong></span>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <a href="../pages/sessions.html" class="btn btn-outline">كل الجلسات</a>
+      <button class="btn btn-primary" data-action="complete-lesson" data-session="1">أكملت الجلسة — سجّل تقدمي</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo" style="margin-bottom:16px;">
+            <div class="logo-mark">Y</div>
+            <div class="logo-text">Yeqeen Academy<span>AI Kids Masterclass</span></div>
+          </a>
+          <p>منصة تعليمية احترافية لتعلّم الذكاء الاصطناعي من الصفر للاحتراف — لطلاب السن من 10 إلى 16 سنة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>التنقل</h4>
+          <a href="../index.html">الرئيسية</a>
+          <a href="../pages/about.html">عن الدورة</a>
+          <a href="../pages/sessions.html">الجلسات</a>
+          <a href="../pages/projects.html">المشاريع</a>
+        </div>
+        <div class="footer-col">
+          <h4>التعلم</h4>
+          <a href="session-1.html">الجلسة 1</a>
+          <a href="session-2.html">الجلسة 2</a>
+          <a href="../pages/resources.html">المصادر</a>
+          <a href="../pages/faq.html">الأسئلة الشائعة</a>
+        </div>
+        <div class="footer-col">
+          <h4>تواصل</h4>
+          <a href="../pages/contact.html">اتصل بنا</a>
+          <a href="../pages/instructor.html">المدرّس</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Yeqeen Academy. جميع الحقوق محفوظة.</span>
+        <span>تعلّم الذكاء الاصطناعي من الصفر للاحتراف</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

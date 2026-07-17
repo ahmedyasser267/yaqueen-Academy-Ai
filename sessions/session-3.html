@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الجلسة 3 — أدوات البحث والمحادثة بالذكاء الاصطناعي | Yeqeen Academy">
+  <meta name="keywords" content="Gemini, Claude, Perplexity, Copilot, Meta AI, Grok, AI tools, Yeqeen Academy">
+  <meta name="author" content="Yeqeen Academy">
+  <title>الجلسة 3 — أدوات البحث والمحادثة | Yeqeen Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23D60000' rx='20' width='100' height='100'/><text y='68' x='50' text-anchor='middle' font-size='55' fill='white' font-family='Arial' font-weight='bold'>Y</text></svg>">
+</head>
+<body data-session="3">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">Yeqeen Academy</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <p style="color:var(--text-muted);font-size:0.9rem;">جاري التحميل...</p>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-label="بحث">
+    <div class="search-box">
+      <input type="search" id="search-input" class="search-input" placeholder="ابحث عن جلسة أو درس..." aria-label="بحث في الدروس" autocomplete="off">
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" role="banner">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo" aria-label="Yeqeen Academy الصفحة الرئيسية">
+        <div class="logo-mark">Y</div>
+        <div class="logo-text">
+          Yeqeen Academy
+          <span>AI Kids Masterclass</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../pages/about.html">عن الدورة</a>
+        <a href="../pages/instructor.html">المدرّس</a>
+        <a href="../pages/sessions.html" class="active">الجلسات</a>
+        <a href="../pages/projects.html">المشاريع</a>
+        <a href="../pages/resources.html">المصادر</a>
+        <a href="../pages/faq.html">الأسئلة</a>
+        <a href="../pages/contact.html">تواصل</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-action="open-search" aria-label="بحث" title="بحث (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" data-action="toggle-theme" aria-label="الوضع الداكن"></button>
+        <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="قائمة الموبايل">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../pages/about.html">عن الدورة</a>
+    <a href="../pages/instructor.html">المدرّس</a>
+    <a href="../pages/sessions.html" class="active">الجلسات</a>
+    <a href="../pages/projects.html">المشاريع</a>
+    <a href="../pages/resources.html">المصادر</a>
+    <a href="../pages/faq.html">الأسئلة الشائعة</a>
+    <a href="../pages/contact.html">تواصل معنا</a>
+  </nav>
+
+  <main>
+    <div class="container lesson-layout">
+
+      <!-- Sidebar -->
+      <aside class="lesson-sidebar" aria-label="فهرس الدرس">
+        <div class="sidebar-title">فهرس الجلسة 3</div>
+        <nav class="sidebar-nav">
+          <a href="#intro">مقدمة الجلسة</a>
+          <a href="#objectives">أهداف الجلسة</a>
+          <a href="#what-you-learn">إيه اللي هتتعلمه</a>
+          <a href="#theory">الشرح الكامل</a>
+          <a href="#keywords">الكلمات الإنجليزية</a>
+          <a href="#scenarios">سيناريوهات عملية</a>
+          <a href="#steps">مقارنة 3 أدوات</a>
+          <a href="#media">صور وفيديو</a>
+          <a href="#activities">أنشطة ومشروع</a>
+          <a href="#mistakes">أخطاء شائعة</a>
+          <a href="#summary">الملخص</a>
+          <a href="#homework">الواجب</a>
+          <a href="#quiz">اختبار تفاعلي</a>
+          <a href="#questions">أسئلة تدريبية</a>
+          <a href="#resources">مصادر إضافية</a>
+        </nav>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>تقدم الشهادة</span>
+            <span data-progress-text>0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">الجلسات المكتملة: <span data-progress-count>0 / 5</span></p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="lesson-content">
+
+        <!-- Banner -->
+        <header class="lesson-banner">
+          <div class="lesson-banner-inner">
+            <p class="session-label">الجلسة 3 من 12 — AI Kids Masterclass</p>
+            <h1>أدوات البحث والمحادثة بالذكاء الاصطناعي</h1>
+            <p style="opacity:0.9;font-size:1.05rem;max-width:640px;">Choosing AI Tools — Gemini، Claude، Perplexity، Copilot، Meta AI، Grok. كل أداة لها ميزة — وإنت هتعرف تختار الصح للمهمة.</p>
+            <div class="lesson-banner-meta">
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                50 دقيقة تقريبًا
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                متوسط — بعد ChatGPT
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                مقارنة 6 أدوات + جدول
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <!-- 1. Introduction -->
+        <section id="intro" class="content-block reveal">
+          <h2>📖 مقدمة الجلسة</h2>
+          <p>ChatGPT مش الأداة الوحيدة! في عالم AI في <strong>أدوات كتير</strong> — كل واحدة من شركة مختلفة، وكل واحدة «شاطرة» في حاجة. زي ما في المطبخ: السكينة للتقطيع، القدر للطبخ، الخلاط للعصير — <strong>مش كل أداة لكل شغلانة</strong>.</p>
+          <div class="example-box real">
+            <div class="example-label">تشبيه المطبخ 🍳</div>
+            <ul>
+              <li><strong>Perplexity</strong> = كتاب وصفات مع مراجع — «منين جبت المعلومة؟»</li>
+              <li><strong>Gemini</strong> = مساعد Google — يعرف Gmail وDrive لو ربطت حسابك</li>
+              <li><strong>Claude</strong> = مدرّس صبور — يشرح طويل وعميق</li>
+              <li><strong>Copilot</strong> = شريك Word وExcel — للعروض والجداول</li>
+              <li><strong>Meta AI</strong> = صاحب على Instagram/WhatsApp — سريع واجتماعي</li>
+              <li><strong>Grok</strong> = يتابع X (Twitter) — أخبار وترندات لحظية</li>
+            </ul>
+          </div>
+          <p>في الجلسة دي هتتعرف على <strong>6 أدوات</strong>، تقارنهم، وتجرب نفس السؤال على 3 منهم — «إيه هو تغير المناخ؟» — وتشوف الفرق في المصادر والعمق والشكل.</p>
+        </section>
+
+        <!-- 2. Objectives -->
+        <section id="objectives" class="content-block reveal">
+          <h2>🎯 أهداف الجلسة</h2>
+          <ul>
+            <li>تشرح الفرق بين أدوات المحادثة والبحث AI</li>
+            <li>تعرف 6 أدوات: Gemini، Claude، Perplexity، Copilot، Meta AI، Grok</li>
+            <li>تميّز: مجاني vs مدفوع، Integration، Source Citation، Real-time Data</li>
+            <li>تختار الأداة المناسبة: بحث بمصادر، Office، Google، مقارنة، أخبار</li>
+            <li>تطبّق نفس السؤال على Perplexity وGemini وClaude وتقارن في جدول</li>
+            <li>تحل الكويز و20 سؤال مراجعة عن الأدوات الستة</li>
+          </ul>
+        </section>
+
+        <!-- 3. What You Learn -->
+        <section id="what-you-learn" class="content-block reveal">
+          <h2>✨ إيه اللي هتتعلمه</h2>
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="ic-icon">🔍</div>
+              <h4>Perplexity</h4>
+              <p>بحث مع مصادر — Source Citation — للمشاريع المدرسية.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">🌐</div>
+              <h4>Gemini</h4>
+              <p>Google AI — تكامل Gmail، Drive، YouTube.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">📖</div>
+              <h4>Claude</h4>
+              <p>Anthropic — شرح عميق ونصوص طويلة.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">📊</div>
+              <h4>Copilot</h4>
+              <p>Microsoft — Word، Excel، PowerPoint.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">📱</div>
+              <h4>Meta AI</h4>
+              <p>داخل Instagram، WhatsApp، Facebook.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-icon">⚡</div>
+              <h4>Grok</h4>
+              <p>xAI — Real-time من منصة X.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Theory -->
+        <section id="theory" class="content-block reveal">
+          <h2>📚 الشرح الكامل</h2>
+
+          <h3>ليه في أكتر من أداة AI؟</h3>
+          <p>كل شركة بت compete في: <strong>جودة الرد</strong>، <strong>السرعة</strong>، <strong>المصادر</strong>، <strong>التكامل</strong> مع تطبيقاتك، و<strong>السعر</strong> (Free Tier vs Subscription). مفيش «أفضل أداة على طول» — في <strong>أفضل أداة للمهمة</strong>.</p>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">💡 قاعدة Yeqeen</div>
+            <p>قبل ما تفتح أي أداة، اسأل: <strong>إيه المهمة؟</strong> بحث بمصادر؟ واجب Word؟ شرح طويل؟ أخبار النهارده؟</p>
+          </div>
+
+          <h3>بطاقات الأدوات الستة</h3>
+          <div class="tools-grid">
+
+            <article class="tool-card">
+              <h4>Gemini</h4>
+              <p class="tool-company">Google — gemini.google.com</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>مساعد AI من Google — محادثة، صور، بحث، كود.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>لو حسابك Google — Gmail، Drive، Calendar — Gemini يقدر يساعد في سياق Google.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>Free tier سخي؛ Gemini Advanced (Google One AI) مدفuoع.</dd>
+                <dt>مميزات</dt>
+                <dd>Integration مع Google، Multimodal (صور+نص)، بحث Google.</dd>
+                <dt>عيوب</dt>
+                <dd>محتاج حساب Google؛ بعض الميزات أمريكا/أوروبا أولًا.</dd>
+                <dt>بدائل</dt>
+                <dd>ChatGPT، Claude.</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Claude</h4>
+              <p class="tool-company">Anthropic — claude.ai</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>مساعد محادثة يركز على الأمان والشرح الطويل.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>شرح عميق، تحليل ملفات طويلة، كتابة منظمة.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>Free محدود؛ Claude Pro اشتراك شهري.</dd>
+                <dt>مميزات</dt>
+                <dd>ردود طويلة ومنظمة، أسلوب «مدرّس»، Projects.</dd>
+                <dt>عيوب</dt>
+                <dd>بحث Real-time أضعف من Perplexity؛ Free tier محدود.</dd>
+                <dt>بدائل</dt>
+                <dd>ChatGPT، Gemini.</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Perplexity</h4>
+              <p class="tool-company">Perplexity AI — perplexity.ai</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>محرك «إجابات» — Answer Engine — مع Source Citation.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>بحث مدرسي، مشاريع محتاجة <strong>مصادر</strong>، مقارنة حقائق.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>Free جيد؛ Pro لموديلات أقوى وبحث أكتر.</dd>
+                <dt>مميزات</dt>
+                <dd>روابط مصادر تحت كل إجابة، Focus modes (Academic, Writing).</dd>
+                <dt>عيوب</dt>
+                <dd>أقل «محادثة casual» من ChatGPT؛ مش Office integration.</dd>
+                <dt>بدائل</dt>
+                <dd>Google Search + ChatGPT، You.com.</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Copilot</h4>
+              <p class="tool-company">Microsoft — copilot.microsoft.com</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>مساعد Microsoft — في Edge، Windows، Office 365.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>عروض PowerPoint، جداول Excel، Word — مدرسة أو بيت Windows.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>Copilot مجاني محدود؛ Copilot Pro / Microsoft 365 مدفuoع.</dd>
+                <dt>مميزات</dt>
+                <dd>Integration قوي مع Office؛ Designer للصور.</dd>
+                <dt>عيوب</dt>
+                <dd>أفضل ميزات داخل Microsoft 365؛ مش للبحث الأكاديمي العميق.</dd>
+                <dt>بدائل</dt>
+                <dd>ChatGPT + Google Docs، Gemini.</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Meta AI</h4>
+              <p class="tool-company">Meta — meta.ai</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>مساعد AI داخل Instagram، WhatsApp، Facebook، Messenger.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>أسئلة سريعة، توليد صور، داخل تطبيقات Meta اللي بتستخدمها.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>مجاني داخل تطبيقات Meta (بدون اشتراك منفصل غالبًا).</dd>
+                <dt>مميزات</dt>
+                <dd>سهل الوصول من الموبايل؛ توليد صور؛ اجتماعي.</dd>
+                <dt>عيوب</dt>
+                <dd>أقل عمق للبحث الأكاديمي؛ خصوصية — فكر قبل ما تشارك.</dd>
+                <dt>بدائل</dt>
+                <dd>ChatGPT app، Gemini app.</dd>
+              </dl>
+            </article>
+
+            <article class="tool-card">
+              <h4>Grok</h4>
+              <p class="tool-company">xAI — grok.com / X app</p>
+              <dl class="tool-meta-row">
+                <dt>إيه هي؟</dt>
+                <dd>مساعد AI من Elon Musk / xAI — مرتبط بمنصة X.</dd>
+                <dt>ليه تستخدمها؟</dt>
+                <dd>Real-time Data — أخبار، ترندات، أحداث لحظية على X.</dd>
+                <dt>مجاني / مدفوع</dt>
+                <dd>جزء من X Premium؛ Free tier يتغير حسب السياسة.</dd>
+                <dt>مميزات</dt>
+                <dd>وصول لبيانات X؛ أسلوب casual؛ Real-time.</dd>
+                <dt>عيوب</dt>
+                <dd>محتاج حساب X؛ مش الأفضل لمشاريع مدرسية رسمية؛ verify المصادر.</dd>
+                <dt>بدائل</dt>
+                <dd>Perplexity، Google News + ChatGPT.</dd>
+              </dl>
+            </article>
+
+          </div>
+
+          <h3>مقارنة سريعة — إمتى تستخدم إيه؟</h3>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>المهمة</th>
+                  <th>الأداة الأنسب</th>
+                  <th>ليه؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>بحث مدرسي بمصادر</td>
+                  <td><strong>Perplexity</strong></td>
+                  <td>Source Citation — روابط تحت الإجابة</td>
+                </tr>
+                <tr>
+                  <td>Google / Gmail / Drive</td>
+                  <td><strong>Gemini</strong></td>
+                  <td>Integration مع Google</td>
+                </tr>
+                <tr>
+                  <td>شرح طويل وعميق</td>
+                  <td><strong>Claude</strong></td>
+                  <td>ردود منظمة ومفصّلة</td>
+                </tr>
+                <tr>
+                  <td>Word / PowerPoint / Excel</td>
+                  <td><strong>Copilot</strong></td>
+                  <td>Microsoft 365 Integration</td>
+                </tr>
+                <tr>
+                  <td>سؤال سريع على Instagram</td>
+                  <td><strong>Meta AI</strong></td>
+                  <td>مدمج في التطبيق</td>
+                </tr>
+                <tr>
+                  <td>أخبار وترندات لحظية</td>
+                  <td><strong>Grok</strong></td>
+                  <td>Real-time Data من X</td>
+                </tr>
+                <tr>
+                  <td>محادثة عامة + Projects</td>
+                  <td><strong>ChatGPT</strong></td>
+                  <td>من الجلسة 2 — متعدد الميزات</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Free Tier vs Subscription</h3>
+          <p><strong>Free Tier</strong> = نسخة مجانية فيها حدود (عدد أسئلة، سرعة، موديل أضعف). <strong>Subscription</strong> = اشتراك شهري (Plus, Pro, Advanced) — موديل أقوى وميزات أكتر. للتعلّم في Yeqeen Academy، <strong>النسخ المجانية كافية</strong> — اسأل ولي أمرك قبل أي دفع.</p>
+
+          <div class="tabs">
+            <div class="tab-buttons">
+              <button class="tab-btn active" data-tab="tab-search">بحث</button>
+              <button class="tab-btn" data-tab="tab-office">Office</button>
+              <button class="tab-btn" data-tab="tab-social">اجتماعي</button>
+            </div>
+            <div class="tab-panel active" data-panel="tab-search">
+              <p><strong>للبحث:</strong> Perplexity أولًا → Gemini للبحث Google → Claude للتحليل بعد ما تجمع مصادر.</p>
+            </div>
+            <div class="tab-panel" data-panel="tab-office">
+              <p><strong>للOffice:</strong> Copilot في Word/PPT → أو ChatGPT/Gemini لو مش عندك Microsoft 365.</p>
+            </div>
+            <div class="tab-panel" data-panel="tab-social">
+              <p><strong>للاجتماعي:</strong> Meta AI في انستجرام — Grok لأخبار X — بس verify قبل ما تسلّم مشروع!</p>
+            </div>
+          </div>
+
+          <h3>أسئلة شائعة</h3>
+          <div class="accordion" data-single="true">
+            <div class="accordion-item">
+              <button class="accordion-header" type="button">
+                هل لازم أستخدم كل الأدوات؟
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <p>لا! اختار 2–3 تناسبك: مثل ChatGPT + Perplexity للمدرسة، وGemini لو Google، وCopilot لو Office.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header" type="button">
+                إيه Source Citation؟
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <p>Source Citation = ذكر المصدر — Perplexity بيعرض روابط [1][2] تحت الإجابة عشان تتحقق وت cite في مشروعك.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header" type="button">
+                ChatGPT vs Perplexity؟
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <p>ChatGPT = محادثة متعددة الميزات (Projects, Voice). Perplexity = بحث إجابات مع مصادر — الأفضل للمراجع المدرسية.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Keywords -->
+        <section id="keywords" class="content-block reveal">
+          <h2>🔤 الكلمات الإنجليزية المهمة</h2>
+          <div class="table-wrap">
+            <table class="keywords-table data-table">
+              <thead>
+                <tr>
+                  <th>المصطلح بالإنجليزي</th>
+                  <th>النطق التقريبي</th>
+                  <th>المعنى بالعربي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Search Engine</td><td>سيرش إنجين</td><td>محرك بحث — Google، Perplexity</td></tr>
+                <tr><td>Source Citation</td><td>سورس سايتيشن</td><td>ذكر المصدر — رابط أو مرجع</td></tr>
+                <tr><td>Integration</td><td>إنتegration</td><td>تكامل — ربط الأداة بتطبيقات تانية</td></tr>
+                <tr><td>Subscription</td><td>سبسكربشن</td><td>اشتراك مدفuoع شهري أو سنوي</td></tr>
+                <tr><td>Real-time Data</td><td>ريل تايم داتا</td><td>بيانات لحظية — أخبار النهارده</td></tr>
+                <tr><td>Free Tier</td><td>فري تير</td><td>النسخة المجانية بحدود</td></tr>
+                <tr><td>Answer Engine</td><td>أنسwr إنجين</td><td>محرك إجابات — Perplexity</td></tr>
+                <tr><td>Multimodal</td><td>مالتي مودال</td><td>نص + صور + صوت معًا</td></tr>
+                <tr><td>LLM</td><td>LLM</td><td>Large Language Model — نموذج لغة كبير</td></tr>
+                <tr><td>Alternative</td><td>ألternativ</td><td>بديل — أداة تانية لنفس الغرض</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Scenarios -->
+        <section id="scenarios" class="content-block reveal">
+          <h2>🎬 سيناريوهات عملية</h2>
+          <div class="scenario-list">
+            <article class="scenario-card">
+              <h4>السيناريو 1: مشروع بحث بمصادر 📚</h4>
+              <p><strong>الموقف:</strong> المدرّسة طلبت 3 مصادر عن «تلوث النيل».</p>
+              <p><strong>الأداة:</strong> Perplexity — اسأل → انسخ الروابط [1][2][3] → اقرأ المصادر بنفسك → اكتب بأسلوبك.</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 2: عرض PowerPoint 📊</h4>
+              <p><strong>الموقف:</strong> عندك عرض عن الحضارة المصرية في Word/PPT.</p>
+              <p><strong>الأداة:</strong> Copilot — «اعمل 5 slides عن الأهرامات» — راجع وعدّل.</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 3: ملف PDF على Google Drive 📁</h4>
+              <p><strong>الموقف:</strong> المدرّس رفع PDF على Drive.</p>
+              <p><strong>الأداة:</strong> Gemini — اسأل عن محتوى الملف لو مربوط — أو حمّل واسأل Claude للشرح العميق.</p>
+            </article>
+            <article class="scenario-card">
+              <h4>السيناريو 4: قارن 3 أدوات ⚖️</h4>
+              <p><strong>الموقف:</strong> نفس السؤال: «إيه هو تغير المناخ؟»</p>
+              <p><strong>التطبيق:</strong> Perplexity (مصادر) → Gemini (شكل Google) → Claude (عمق) — املأ جدول المقارنة في قسم الخطوات.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 7. Steps -->
+        <section id="steps" class="content-block reveal">
+          <h2>🛠️ خطوة بخطوة: نفس السؤال على 3 أدوات</h2>
+          <p>هنسأل <strong>«إيه هو تغير المناخ؟»</strong> على Perplexity، Gemini، Claude — ونقارن.</p>
+
+          <div class="steps-practical">
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">1</span>
+                <h4>Perplexity — اسأل وشوف المصادر</h4>
+                <p>افتح <code style="direction:ltr;">perplexity.ai</code> → اكتب: «إيه هو تغير المناخ؟»</p>
+                <div class="step-detail">
+                  <strong>لاحظ:</strong> تحت الإجابة روابط [1][2][3] — Source Citation. اضغط رابط واحد وتأكد المعلومة.
+                </div>
+                <div class="step-detail">
+                  <strong>Focus:</strong> جرّب Academic mode لو متاح — للمصادر الأكاديمية.
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">https://perplexity.ai</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div class="mock-chat">
+                      <div class="mock-bubble user">إيه هو تغير المناخ؟</div>
+                      <div class="mock-bubble bot">تغير المناخ = ارتفاع حرارة الأرض بسبب غازات...<br><span style="font-size:0.65rem;color:var(--info);">[1] NASA [2] IPCC [3] UN</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">2</span>
+                <h4>Gemini — نفس السؤال — لاحظ الشكل</h4>
+                <p>افتح <code style="direction:ltr;">gemini.google.com</code> → نفس السؤال بالعربي.</p>
+                <div class="step-detail">
+                  <strong>لاحظ:</strong> Gemini ممكن يعرض إجابة منظمة + اقتراح «Related» + زر Google Search. Format مختلف عن Perplexity.
+                </div>
+                <div class="step-detail">
+                  <strong>Integration:</strong> لو سألت «لخّصلي الإيميل الأخير» — محتاج ربط Gmail (بإذن ولي الأمر).
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">https://gemini.google.com</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div class="mock-chat">
+                      <div class="mock-logo" style="font-size:1rem;">Gemini</div>
+                      <div class="mock-bubble bot"><strong>تغير المناخ</strong> يعني...<br>• احتباس حراري<br>• انبعاثات CO₂<br><span style="font-size:0.65rem;">🔍 Search on Google</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-info">
+                <span class="step-number">3</span>
+                <h4>Claude — نفس السؤال — لاحظ العمق</h4>
+                <p>افتح <code style="direction:ltr;">claude.ai</code> → نفس السؤال.</p>
+                <div class="step-detail">
+                  <strong>لاحظ:</strong> Claude غالبًا يكتب فقرات أطول، تعريف + أسباب + أمثلة — «عمق» أكتر من bullet سريع.
+                </div>
+                <div class="step-detail">
+                  <strong>Prompt أقوى:</strong> «اشرح تغير المناخ لطالب 12 سنة في 3 فقرات — من غير مصادر وهمية.»
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">https://claude.ai</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;">
+                    <div class="mock-chat">
+                      <div class="mock-bubble user">إيه هو تغير المناخ؟</div>
+                      <div class="mock-bubble bot" style="font-size:0.75rem;line-height:1.6;">تغير المناخ phenomenon طويل المدى...<br><br>الأسباب الرئيسية...<br><br>التأثير على مصر...</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-card reverse">
+              <div class="step-info">
+                <span class="step-number">4</span>
+                <h4>قارن الثلاثة في جدول</h4>
+                <p>املأ الجدول من تجربتك — أو استخدم النموذج تحت.</p>
+                <div class="step-detail">
+                  <strong>اسأل نفسك:</strong> مين أعطاني مصادر؟ مين أ organiz؟ مين أطول؟ مين أنسب لمشروع المدرسة؟
+                </div>
+              </div>
+              <div class="step-visual">
+                <div class="browser-mock">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">دفتر المقارنة</div>
+                  </div>
+                  <div class="browser-body" style="align-items:stretch;font-size:0.7rem;">
+                    <table style="width:100%;border-collapse:collapse;">
+                      <tr style="background:var(--primary-soft);"><th>أداة</th><th>مصادر</th><th>عمق</th></tr>
+                      <tr><td>Perplexity</td><td>✅✅✅</td><td>⭐⭐</td></tr>
+                      <tr><td>Gemini</td><td>⭐⭐</td><td>⭐⭐</td></tr>
+                      <tr><td>Claude</td><td>⭐</td><td>✅✅✅</td></tr>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <h3>جدول مقارنة — إمتى تستخدم كل أداة</h3>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>الأداة</th>
+                  <th>الأقوى في</th>
+                  <th>Free Tier</th>
+                  <th>Integration</th>
+                  <th>Real-time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Perplexity</strong></td>
+                  <td>Source Citation، بحث</td>
+                  <td>✅ جيد</td>
+                  <td>محدود</td>
+                  <td>✅</td>
+                </tr>
+                <tr>
+                  <td><strong>Gemini</strong></td>
+                  <td>Google ecosystem</td>
+                  <td>✅ جيد</td>
+                  <td>Google ✅✅</td>
+                  <td>✅</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude</strong></td>
+                  <td>شرح عميق، نصوص طويلة</td>
+                  <td>✅ محدود</td>
+                  <td>محدود</td>
+                  <td>⚠️</td>
+                </tr>
+                <tr>
+                  <td><strong>Copilot</strong></td>
+                  <td>Word, Excel, PPT</td>
+                  <td>✅ محدود</td>
+                  <td>Microsoft ✅✅</td>
+                  <td>✅</td>
+                </tr>
+                <tr>
+                  <td><strong>Meta AI</strong></td>
+                  <td>Instagram, WhatsApp</td>
+                  <td>✅</td>
+                  <td>Meta apps</td>
+                  <td>⚠️</td>
+                </tr>
+                <tr>
+                  <td><strong>Grok</strong></td>
+                  <td>أخبار X، ترندات</td>
+                  <td>⚠️ X Premium</td>
+                  <td>X platform</td>
+                  <td>✅✅</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 8. Media -->
+        <section id="media" class="content-block reveal">
+          <h2>🖼️ صور وفيديو توضيحي</h2>
+          <div class="media-placeholder image">
+            <span class="ph-icon">🖼️</span>
+            <span class="ph-label">صورة: تشبيه المطبخ — 6 أدوات AI</span>
+            <span class="ph-desc">Placeholder — infografic Kitchen Analogy</span>
+          </div>
+          <div class="media-placeholder image">
+            <span class="ph-icon">📸</span>
+            <span class="ph-label">صورة: Perplexity Source Citations</span>
+            <span class="ph-desc">Placeholder — screenshot روابط [1][2][3]</span>
+          </div>
+          <div class="media-placeholder video">
+            <span class="ph-icon">▶️</span>
+            <span class="ph-label">فيديو: مقارنة 3 أدوات في 5 دقايق</span>
+            <span class="ph-desc">Placeholder — Yeqeen Academy</span>
+          </div>
+          <div class="media-placeholder video">
+            <span class="ph-icon">🎬</span>
+            <span class="ph-label">فيديو: Copilot في PowerPoint</span>
+            <span class="ph-desc">Placeholder — Integration مع Office</span>
+          </div>
+        </section>
+
+        <!-- 9. Activities -->
+        <section id="activities" class="content-block reveal">
+          <h2>🎯 أنشطة ومشروع وتحدي</h2>
+
+          <h3>أنشطة سريعة</h3>
+          <div class="activity-grid">
+            <div class="activity-card">
+              <span class="act-num">1</span>
+              <h4>Tool Tour 🌐</h4>
+              <p>افتح 6 مواقع (مع إذن أهلك) — اكتب جملة واحدة: «دي الأداة بتاعة مين؟»</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">2</span>
+              <h4>Source Hunt 🔍</h4>
+              <p>Perplexity: «إيه أهرامات الجiza؟» — افتح 2 مصادر — هل متطابقين؟</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">3</span>
+              <h4>Office Try 📊</h4>
+              <p>Copilot أو Gemini: «3 عناوين slides عن كرة القدم» — انسخ للعرض.</p>
+            </div>
+            <div class="activity-card">
+              <span class="act-num">4</span>
+              <h4>Compare Table ✏️</h4>
+              <p>املأ جدول المقارنة من تجربتك — مش من الدرس.</p>
+            </div>
+          </div>
+
+          <div class="project-box">
+            <h3>📁 المشروع المصغر — «أداة المدرسة المثالية»</h3>
+            <p><strong>المدة:</strong> 40 دقيقة</p>
+            <ol>
+              <li>اختار موضوع واجب (علوم، تاريخ، جغرافيا).</li>
+              <li>استخدم Perplexity للمصادر — Gemini للملخص — Claude للشرح العميق.</li>
+              <li>اكتب نصف صفحة: «ليه استخدمت كل أداة؟»</li>
+              <li>سلّم جدول مقارنة + 3 screenshots (من غير بيانات شخصية).</li>
+            </ol>
+          </div>
+
+          <div class="challenge-box">
+            <h3>🏆 التحدي — «AI Tool Picker»</h3>
+            <p>لكل موقف، اختار أداة واحدة — الأفضل:</p>
+            <ol>
+              <li>مشروع بحث ب3 مصادر → ?</li>
+              <li>تعديل Excel → ?</li>
+              <li>سؤال سريع على WhatsApp → ?</li>
+              <li>ترند تويتر النهارده → ?</li>
+            </ol>
+            <p style="margin-top:12px;font-weight:700;color:var(--primary);">الإجابات: Perplexity، Copilot، Meta AI، Grok</p>
+          </div>
+        </section>
+
+        <!-- 10. Mistakes -->
+        <section id="mistakes" class="content-block reveal">
+          <h2>❌ أخطاء شائعة — اتحاشاها!</h2>
+          <ul>
+            <li><strong>«أداة واحدة لكل حاجة»:</strong> ChatGPT مش Perplexity — للمصادر استخدم Perplexity.</li>
+            <li><strong>نسخ مصادر من غير قراءة:</strong> Source Citation مش كفاية — <strong>اقرأ</strong> المصدر.</li>
+            <li><strong>تصديق Grok/Meta AI 100%:</strong> Real-time مش دايمًا دقيق — verify.</li>
+            <li><strong>دفع Subscription من غير إذن:</strong> Free tier كافي للتعلّم.</li>
+            <li><strong>ربط Gmail/Drive من غير أهل:</strong> Integration = صلاحيات — اسأل الأول.</li>
+            <li><strong>خلط أسماء الأدوات:</strong> Copilot ≠ ChatGPT — شركات مختلفة.</li>
+            <li><strong>نسيان ChatGPT:</strong> لسه أداة قوية — الجلسة 3 <strong>تكمّل</strong> مش تستبدل.</li>
+            <li><strong>مشاريع مدرسية من Grok بس:</strong> الأفضل Perplexity + Claude للتحليل.</li>
+          </ul>
+        </section>
+
+        <!-- 11. Summary -->
+        <section id="summary" class="content-block reveal">
+          <h2>📝 ملخص الجلسة</h2>
+          <div class="summary-box">
+            <ul>
+              <li>6 أدوات: Gemini، Claude، Perplexity، Copilot، Meta AI، Grok — كل واحدة لمهمة.</li>
+              <li><strong>Perplexity</strong> = Source Citation؛ <strong>Copilot</strong> = Office؛ <strong>Gemini</strong> = Google.</li>
+              <li><strong>Claude</strong> = عمق؛ <strong>Meta AI</strong> = اجتماعي؛ <strong>Grok</strong> = Real-time X.</li>
+              <li>Free Tier vs Subscription — اسأل قبل الدفع.</li>
+              <li>عملي: نفس السؤال على 3 أدوات + جدول مقارنة.</li>
+              <li>تشبيه المطبخ: اختار الأداة المناسبة للشغلانة.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 12. Homework -->
+        <section id="homework" class="content-block reveal">
+          <h2>📚 الواجب المنزلي</h2>
+          <div class="homework-box">
+            <h3>واجب الجلسة 3 — قبل الجلسة 4</h3>
+            <ol>
+              <li><strong>حسابات:</strong> اعمل حساب مجاني على Perplexity + Gemini + Claude (بإذن الأهل).</li>
+              <li><strong>مقارنة:</strong> اسأل «إيه هو الذكاء الاصطناعي؟» على الثلاثة — املأ جدول.</li>
+              <li><strong>مصادر:</strong> من Perplexity، اجمع 3 روابط لموضوع دراسي — اقرأهم.</li>
+              <li><strong>مشروع:</strong> سلّم «أداة المدرسة المثالية» أو نسخة مختصرة.</li>
+              <li><strong>كلمات:</strong> احفظ: Source Citation، Integration، Free Tier، Real-time Data.</li>
+              <li><strong>كويز:</strong> 4/5 على الأقل.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 13. Quiz -->
+        <section id="quiz" class="content-block reveal">
+          <h2>✅ اختبار تفاعلي</h2>
+
+          <div class="quiz-box" data-correct="c" data-explain="Perplexity مشهور بـ Source Citation — روابط المصادر تحت الإجابة.">
+            <p class="quiz-question">1. أي أداة الأفضل للبحث مع ذكر المصادر؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) Meta AI</button>
+              <button class="quiz-option" data-value="b" type="button">B) Grok</button>
+              <button class="quiz-option" data-value="c" type="button">C) Perplexity</button>
+              <button class="quiz-option" data-value="d" type="button">D) Calculator</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="a" data-explain="Gemini من Google — Integration مع Gmail وDrive.">
+            <p class="quiz-question">2. Gemini من أنهي شركة؟</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) Google</button>
+              <button class="quiz-option" data-value="b" type="button">B) Microsoft</button>
+              <button class="quiz-option" data-value="c" type="button">C) Meta</button>
+              <button class="quiz-option" data-value="d" type="button">D) Apple</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="b" data-explain="Copilot = Microsoft — Word, Excel, PowerPoint.">
+            <p class="quiz-question">3. Copilot الأنسب لـ:</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) Instagram stories</button>
+              <button class="quiz-option" data-value="b" type="button">B) Word و PowerPoint</button>
+              <button class="quiz-option" data-value="c" type="button">C) ألعاب فيديو</button>
+              <button class="quiz-option" data-value="d" type="button">D) تحرير فيديو</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="d" data-explain="Claude من Anthropic — معروف بالشرح العميق.">
+            <p class="quiz-question">4. Claude من شركة:</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) OpenAI</button>
+              <button class="quiz-option" data-value="b" type="button">B) Google</button>
+              <button class="quiz-option" data-value="c" type="button">C) xAI</button>
+              <button class="quiz-option" data-value="d" type="button">D) Anthropic</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-box" data-correct="a" data-explain="Grok مرتبط بـ X — Real-time Data وترندات.">
+            <p class="quiz-question">5. Grok الأقوى في:</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" type="button">A) Real-time أخبار X</button>
+              <button class="quiz-option" data-value="b" type="button">B) Source Citation أكاديمي</button>
+              <button class="quiz-option" data-value="c" type="button">C) Excel formulas</button>
+              <button class="quiz-option" data-value="d" type="button">D) Gmail</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <h3>صح أم غلط؟</h3>
+
+          <div class="tf-box" data-correct="false" data-explain="مفيش أداة واحدة best لكل حاجة — اختار حسب المهمة.">
+            <p class="quiz-question">6. ChatGPT أفضل أداة في كل المواقف.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="true" data-explain="Meta AI متاح داخل Instagram وWhatsApp وFacebook.">
+            <p class="quiz-question">7. Meta AI موجود داخل تطبيقات Meta.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="true" data-explain="Free Tier = نسخة مجانية بحدود — كافية للتعلّم.">
+            <p class="quiz-question">8. Free Tier يعني نسخة مجانية بحدود.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="tf-box" data-correct="false" data-explain="Integration = ربط الأداة بتطبيقات — مش «إintegration» غلط.">
+            <p class="quiz-question">9. Integration يعني فصل الأداة عن التطبيقات.</p>
+            <div class="tf-row">
+              <button class="tf-btn" data-value="true" type="button">صح ✓</button>
+              <button class="tf-btn" data-value="false" type="button">غلط ✗</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </section>
+
+        <!-- 14. Training Questions -->
+        <section id="questions" class="content-block reveal">
+          <h2>💬 20 سؤال تدريبي مع إجابات نموذجية</h2>
+          <button class="btn btn-outline reveal-answers-btn" data-action="reveal-answers" type="button">أظهر الإجابات</button>
+
+          <div class="qa-list">
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">1.</span> إيه Gemini؟</div>
+              <div class="qa-a">مساعد AI من Google — gemini.google.com — محادثة، صور، تكامل Google.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">2.</span> إيه Claude؟</div>
+              <div class="qa-a">مساعد AI من Anthropic — claude.ai — شرح عميق ونصوص طويلة.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">3.</span> إيه Perplexity؟</div>
+              <div class="qa-a">Answer Engine — perplexity.ai — إجابات مع Source Citation (روابط مصادر).</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">4.</span> إيه Copilot؟</div>
+              <div class="qa-a">مساعد Microsoft — copilot.microsoft.com — Word, Excel, PowerPoint, Windows.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">5.</span> إيه Meta AI؟</div>
+              <div class="qa-a">مساعد Meta — meta.ai — داخل Instagram, WhatsApp, Facebook.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">6.</span> إيه Grok؟</div>
+              <div class="qa-a">مساعد xAI — grok.com / X app — Real-time Data من منصة X.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">7.</span> إيه Source Citation؟</div>
+              <div class="qa-a">ذكر المصدر — Perplexity يعرض [1][2] روابط تحت الإجابة للتحقق.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">8.</span> إيه Integration؟</div>
+              <div class="qa-a">تكامل — ربط AI بتطبيقات: Gemini+Google، Copilot+Office.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">9.</span> إيه Free Tier؟</div>
+              <div class="qa-a">النسخة المجانية — فيها حدود (أسئلة، سرعة) — كافية للتعلّم.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">10.</span> إيه Real-time Data؟</div>
+              <div class="qa-a">بيانات لحظية — أخبار اليوم — Grok, Perplexity, Search.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">11.</span> إمتى أستخدم Perplexity؟</div>
+              <div class="qa-a">بحث مدرسي، مشاريع محتاجة مصادر، مقارنة حقائق مع روابط.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">12.</span> إمتى أستخدم Gemini؟</div>
+              <div class="qa-a">لو Google ecosystem — Gmail, Drive, YouTube — Integration.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">13.</span> إمتى أستخدم Claude؟</div>
+              <div class="qa-a">شرح عميق، تحليل ملف طويل، كتابة منظمة متعددة الفقرات.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">14.</span> إمتى أستخدم Copilot؟</div>
+              <div class="qa-a">Word, Excel, PowerPoint — عروض مدرسة — Microsoft 365.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">15.</span> إمتى أستخدم Meta AI؟</div>
+              <div class="qa-a">أسئلة سريعة داخل Instagram/WhatsApp — توليد صور casual.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">16.</span> إمتى أستخدم Grok؟</div>
+              <div class="qa-a">ترندات X، أخبار لحظية — مش مشاريع أكاديمية رسمية.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">17.</span> اشرح تشبيه المطبخ.</div>
+              <div class="qa-a">كل أداة AI = أداة مطبخ — Perplexity=وصفات+مراجع، Copilot=قدر Office — اختار المناسب.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">18.</span> قارن Perplexity و Claude لنفس السؤال.</div>
+              <div class="qa-a">Perplexity: مصادر + إجابة مختصرة. Claude: فقرات أطول + عمق — بدون مصادر قوية زي Perplexity.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">19.</span> إيه Subscription؟</div>
+              <div class="qa-a">اشتراك مدفuoع — Plus, Pro, Advanced — موديل أقوى — اسأل ولي الأمر.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q"><span class="q-num">20.</span> إيه أهم إنجاز عملي في الجلسة 3؟</div>
+              <div class="qa-a">نفس السؤال «تغير المناخ» على Perplexity + Gemini + Claude + جدول مقارنة + معرفة 6 أدوات.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15. Resources -->
+        <section id="resources" class="content-block reveal">
+          <h2>🔗 مصادر إضافية</h2>
+          <div class="resource-links">
+            <a href="https://gemini.google.com" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">🌐</span>
+              <span>Gemini — gemini.google.com</span>
+            </a>
+            <a href="https://claude.ai" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">📖</span>
+              <span>Claude — claude.ai</span>
+            </a>
+            <a href="https://perplexity.ai" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">🔍</span>
+              <span>Perplexity — perplexity.ai</span>
+            </a>
+            <a href="https://copilot.microsoft.com" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">📊</span>
+              <span>Copilot — copilot.microsoft.com</span>
+            </a>
+            <a href="https://meta.ai" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">📱</span>
+              <span>Meta AI — meta.ai</span>
+            </a>
+            <a href="https://grok.com" class="resource-link" target="_blank" rel="noopener noreferrer">
+              <span class="rl-icon">⚡</span>
+              <span>Grok — grok.com</span>
+            </a>
+            <a href="session-2.html" class="resource-link">
+              <span class="rl-icon">⬅️</span>
+              <span>الجلسة 2 — ChatGPT Masterclass</span>
+            </a>
+            <a href="session-4.html" class="resource-link">
+              <span class="rl-icon">➡️</span>
+              <span>الجلسة 4 — توليد الصور (قريبًا)</span>
+            </a>
+          </div>
+          <div class="callout callout-note" style="margin-top:24px;">
+            <div class="callout-title">📌 الجلسة الجاية</div>
+            <p>في <strong>الجلسة 4</strong> هنتعلم توليد الصور بالذكاء الاصطناعي — Midjourney، Ideogram، Leonardo!</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Complete Bar -->
+  <div class="complete-bar">
+    <div class="cert-progress">
+      <svg class="cert-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="18" fill="none" stroke="var(--border)" stroke-width="4"/>
+        <circle class="cert-ring-fill" cx="22" cy="22" r="18" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+      </svg>
+      <span>تقدم الشهادة: <strong data-progress-text>0%</strong></span>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <a href="session-2.html" class="btn btn-outline">الجلسة السابقة</a>
+      <a href="../pages/sessions.html" class="btn btn-outline">كل الجلسات</a>
+      <button class="btn btn-primary" data-action="complete-lesson" data-session="3">أكملت الجلسة — سجّل تقدمي</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo" style="margin-bottom:16px;">
+            <div class="logo-mark">Y</div>
+            <div class="logo-text">Yeqeen Academy<span>AI Kids Masterclass</span></div>
+          </a>
+          <p>منصة تعليمية احترافية لتعلّم الذكاء الاصطناعي من الصفر للاحتراف — لطلاب السن من 10 إلى 16 سنة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>التنقل</h4>
+          <a href="../index.html">الرئيسية</a>
+          <a href="../pages/about.html">عن الدورة</a>
+          <a href="../pages/sessions.html">الجلسات</a>
+          <a href="../pages/projects.html">المشاريع</a>
+        </div>
+        <div class="footer-col">
+          <h4>التعلم</h4>
+          <a href="session-1.html">الجلسة 1</a>
+          <a href="session-2.html">الجلسة 2</a>
+          <a href="session-3.html">الجلسة 3</a>
+          <a href="../pages/faq.html">الأسئلة الشائعة</a>
+        </div>
+        <div class="footer-col">
+          <h4>تواصل</h4>
+          <a href="../pages/contact.html">اتصل بنا</a>
+          <a href="../pages/instructor.html">المدرّس</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Yeqeen Academy. جميع الحقوق محفوظة.</span>
+        <span>تعلّم الذكاء الاصطناعي من الصفر للاحتراف</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
