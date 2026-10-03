@@ -11,7 +11,7 @@
   const STORAGE_KEY = 'yeqeen_academy_progress';
   const THEME_KEY = 'yeqeen_theme';
   const TOTAL_SESSIONS = 12;
-  const AVAILABLE_SESSIONS = 5; // Beta: sessions 1–5
+  const AVAILABLE_SESSIONS = TOTAL_SESSIONS;
 
   /* ---------- Lesson Search Index ---------- */
   const LESSON_INDEX = [
@@ -20,6 +20,13 @@
     { title: 'اختيار أداة الذكاء الاصطناعي', desc: 'Session 3 — Gemini Claude Perplexity', url: 'sessions/session-3.html', tags: 'gemini claude perplexity copilot grok' },
     { title: 'توليد الصور بالذكاء الاصطناعي', desc: 'Session 4 — AI Image Generation', url: 'sessions/session-4.html', tags: 'midjourney ideogram leonardo صور' },
     { title: 'توليد الفيديو بالذكاء الاصطناعي', desc: 'Session 5 — AI Video Generation', url: 'sessions/session-5.html', tags: 'runway pika kling فيديو' },
+    { title: 'التصميم بالذكاء الاصطناعي', desc: 'Session 6 — AI Design', url: 'sessions/session-6.html', tags: 'canva adobe express figma تصميم' },
+    { title: 'البرمجة بالذكاء الاصطناعي', desc: 'Session 7 — AI Coding', url: 'sessions/session-7.html', tags: 'cursor copilot replit برمجة كود' },
+    { title: 'الصوت والموسيقى بالذكاء الاصطناعي', desc: 'Session 8 — AI Audio and Music', url: 'sessions/session-8.html', tags: 'suno elevenlabs udio صوت موسيقى' },
+    { title: 'الإنتاجية بالذكاء الاصطناعي', desc: 'Session 9 — AI Productivity', url: 'sessions/session-9.html', tags: 'notion otter grammarly إنتاجية' },
+    { title: 'الذكاء الاصطناعي في المدرسة', desc: 'Session 10 — AI at School', url: 'sessions/session-10.html', tags: 'مدرسة مذاكرة تعلم أخلاقيات' },
+    { title: 'الأتمتة بالذكاء الاصطناعي', desc: 'Session 11 — AI Automation', url: 'sessions/session-11.html', tags: 'zapier make n8n أتمتة' },
+    { title: 'مشروع التخرج', desc: 'Session 12 — Capstone Project', url: 'sessions/session-12.html', tags: 'مشروع تخرج portfolio شهادة' },
     { title: 'الصفحة الرئيسية', desc: 'Yeqeen Academy Home', url: 'index.html', tags: 'home رئيسية' },
     { title: 'عن الدورة', desc: 'About the Course', url: 'pages/about.html', tags: 'about دورة' },
     { title: 'المدرّس', desc: 'Instructor', url: 'pages/instructor.html', tags: 'instructor مدرس' },

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الجلسة 6 — التصميم بالذكاء الاصطناعي | Yeqeen Academy">
+  <title>الجلسة 6 — التصميم بالذكاء الاصطناعي | Yeqeen Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>.legacy-lesson-layout{display:none;}</style>
+</head>
+<body>
+  <div id="loading-screen" aria-hidden="true"><div class="loader-logo">Yeqeen Academy</div><div class="loader-bar"><div class="loader-bar-fill"></div></div><p style="color:var(--text-muted);font-size:0.9rem;">جاري التحميل...</p></div>
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-label="بحث"><div class="search-box"><input type="search" id="search-input" class="search-input" placeholder="ابحث عن جلسة أو درس..." aria-label="بحث في الدروس" autocomplete="off"><div id="search-results" class="search-results"></div></div></div>
+  <header class="navbar" role="banner"><div class="container nav-inner"><a href="../index.html" class="logo"><div class="logo-mark">Y</div><div class="logo-text">Yeqeen Academy<span>AI Kids Masterclass</span></div></a><nav class="nav-links" aria-label="القائمة الرئيسية"><a href="../index.html">الرئيسية</a><a href="../pages/about.html">عن الدورة</a><a href="../pages/instructor.html">المدرّس</a><a href="../pages/sessions.html" class="active">الجلسات</a><a href="../pages/projects.html">المشاريع</a><a href="../pages/resources.html">المصادر</a><a href="../pages/faq.html">الأسئلة</a><a href="../pages/contact.html">تواصل</a></nav><div class="nav-actions"><button class="icon-btn" data-action="open-search" aria-label="بحث" title="بحث (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button><button class="icon-btn" data-action="toggle-theme" aria-label="الوضع الداكن"></button><button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header>
+  <nav class="mobile-nav" aria-label="قائمة الموبايل"><a href="../index.html">الرئيسية</a><a href="../pages/sessions.html" class="active">الجلسات</a><a href="../pages/projects.html">المشاريع</a><a href="../pages/resources.html">المصادر</a></nav>
+  <main>
+    <div class="container lesson-layout">
+      <aside class="lesson-sidebar" aria-label="فهرس الدرس">
+        <div class="sidebar-title">خطة الجلسة 6</div>
+        <nav class="sidebar-nav">
+          <a href="#objectives-full">أهداف التعلم</a>
+          <a href="#prerequisites">المتطلبات السابقة</a>
+          <a href="#intro-full">مقدمة الجلسة</a>
+          <a href="#concepts-full">شرح المفاهيم</a>
+          <a href="#design-basics">أساسيات التصميم</a>
+          <a href="#canva-ai">Canva AI</a>
+          <a href="#adobe-express">Adobe Express</a>
+          <a href="#prompt-engineering">كتابة Prompt</a>
+          <a href="#practical-examples">أمثلة عملية</a>
+          <a href="#scenarios-full">سيناريوهات</a>
+          <a href="#practical-steps">التطبيق العملي</a>
+          <a href="#class-activity">نشاط أثناء الحصة</a>
+          <a href="#ai-design-challenge">المشروع النهائي</a>
+          <a href="#design-mistakes">أخطاء التصميم</a>
+          <a href="#english-terms">الكلمات الإنجليزية</a>
+          <a href="#quiz-full">اختبار تفاعلي</a>
+          <a href="#practice-questions">أسئلة التدريب</a>
+          <a href="#homework-full">الواجب</a>
+          <a href="#summary-full">ماذا تعلمنا اليوم؟</a>
+          <a href="#teacher-script">Script المدرس</a>
+          <a href="#timeline">خطة الـ50 دقيقة</a>
+          <a href="#resources-full">مصادر إضافية</a>
+        </nav>
+        <div class="progress-box">
+          <div class="progress-label"><span>تقدم الشهادة</span><span data-progress-text>0%</span></div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">الجلسات المكتملة: <span data-progress-count>0 / 12</span></p>
+        </div>
+      </aside>
+
+      <div class="lesson-content">
+        <header class="lesson-banner">
+          <div class="lesson-banner-inner">
+            <p class="session-label">الجلسة 6 من 12 — AI Kids Masterclass</p>
+            <h1>التصميم بالذكاء الاصطناعي</h1>
+            <p style="opacity:0.9;font-size:1.05rem;max-width:680px;">من صورة وفيديو إلى رسالة بصرية واضحة: خطط، صمّم، راجع، ثم شارك بوستر نادي البرمجة من صنعك.</p>
+            <div class="lesson-banner-meta"><span>⏱ 50 دقيقة</span><span>مناسبة للمبتدئين</span><span>مشروع عملي + كويز</span></div>
+          </div>
+        </header>
+
+        <section id="objectives-full" class="content-block reveal">
+          <h2>3. أهداف التعلم</h2>
+          <p>في نهاية الجلسة، الطالب يقدر أن:</p>
+          <ul>
+            <li>يشرح أن التصميم رسالة منظمة، مش مجرد ألوان وزخارف.</li>
+            <li>يفرق بين التصميم اليدوي، والتصميم بمساعدة AI، والتصميم الذي ينفذه AI باقتراحات تحتاج مراجعة.</li>
+            <li>يحدد الهدف والجمهور والرسالة قبل فتح أداة التصميم.</li>
+            <li>يستخدم مبادئ Layout وContrast وAlignment وWhite Space ببساطة.</li>
+            <li>يختار صورة وألوانًا وخطوطًا تساعد على توصيل فكرة واحدة.</li>
+            <li>يكتب Prompt يصف النوع والجمهور والمقاس والأسلوب والعناصر المطلوبة.</li>
+            <li>ينشئ بوسترًا لنادي البرمجة، ثم يراجعه ويحسنه ويتأكد من حقوق عناصره.</li>
+            <li>يشرح ما الذي أنشأه بنفسه وما الذي اقترحه AI.</li>
+          </ul>
+        </section>
+
+        <section id="prerequisites" class="content-block reveal">
+          <h2>4. المتطلبات السابقة</h2>
+          <ul>
+            <li>لا نحتاج أي خبرة سابقة في التصميم أو الرسم.</li>
+            <li>يفضل أن يكون الطالب قد جرّب توليد الصور في الجلسة 4، والفيديو في الجلسة 5؛ لكن يمكن استخدام صورة جاهزة مرخصة إذا لم تتوفر.</li>
+            <li>جهاز متصل بالإنترنت ومتصفح حديث، أو ورقة وأقلام لتنفيذ التخطيط دون حساب.</li>
+            <li>موافقة ولي الأمر قبل التسجيل في Canva أو Adobe Express أو رفع أي ملف.</li>
+            <li>ممنوع إدخال الاسم الكامل أو رقم الهاتف أو عنوان المنزل أو صور أشخاص دون إذن.</li>
+          </ul>
+          <div class="callout callout-note"><div class="callout-title">بديل بلا حساب</div><p>يستطيع الطالب رسم التصميم على ورقة، أو العمل على قالب محلي يجهزه المدرس. تعلّم مبادئ التصميم لا يعتمد على الاشتراك في أداة مدفوعة.</p></div>
+        </section>
+
+        <section id="intro-full" class="content-block reveal">
+          <h2>5. مقدمة جذابة</h2>
+          <p>تخيل إن المدرسة أعلنت عن نادي برمجة، لكن الإعلان مليان كلام صغير، والألوان متعبة، ومحدش عرف ميعاد الاجتماع. هل المشكلة إن المعلومة مش مهمة؟ لأ، المشكلة إن التصميم ماوصلهاش.</p>
+          <p>في الجلسة 4 اتعلمنا نولّد صورة، وفي الجلسة 5 حرّكنا الصورة في فيديو. النهارده هنتعلم نختار الصورة المناسبة، ونرتبها مع الكلام والألوان عشان نصنع تصميمًا يقول فكرته بسرعة.</p>
+          <div class="example-box real"><div class="example-label">سؤال افتتاحي للطلاب</div><p>لو شفت بوسترين على باب المدرسة، واحد مليان تفاصيل والتاني واضح من أول نظرة، أنهي واحد هتقف تقراه؟ إيه اللي خلاه أسهل؟</p></div>
+          <div class="callout callout-tip"><div class="callout-title">فكرة الجلسة</div><p><strong>AI يساعدك في التصميم، لكنه لا يصمم بدلًا منك بالكامل.</strong> أنت تحدد الهدف والجمهور والرسالة، وتختار العناصر، وتراجع النتيجة وتعدلها، وتتأكد من الحقوق قبل النشر.</p></div>
+        </section>
+
+        <section id="concepts-full" class="content-block reveal">
+          <h2>6. شرح المفاهيم</h2>
+          <h3>ما هو التصميم؟</h3><p>التصميم طريقة لترتيب الكلمات والصور والألوان حتى يفهم شخص آخر فكرة أو معلومة. زي ترتيب أدواتك على المكتب: لو كل حاجة فوق بعض، مش هتعرف توصل للقلم؛ ولو كل حاجة في مكان واضح، هتلاقيها بسرعة.</p>
+          <h3>التصميم التقليدي والتصميم بمساعدة AI</h3><p>في التصميم التقليدي، الشخص يختار الفكرة ويرسم أو يضع النصوص والصور بنفسه. في التصميم بمساعدة AI، الأداة تقترح عنوانًا أو صورة أو تخطيطًا أو تعديلات. في الحالتين الإنسان يحدد المطلوب ويراجع ويقرر. AI قد يخطئ في العربية أو يفهم الطلب بشكل مختلف، لذلك لا نعتمد على أول نتيجة.</p>
+          <h3>ما هو AI Design Assistant؟</h3><p>هو مساعد داخل أداة تصميم. ممكن يقترح Layout، يختصر فقرة، يزيل خلفية، أو يولّد صورة من وصف. تخيله زميلًا سريعًا يرسم مسودة أولى: أنت تختار ما يناسبك، تصلح ما لا يناسبك، ولا تعطيه بيانات خاصة.</p>
+          <h3>كيف نختار أداة؟</h3><p>اختر الأداة حسب المهمة، لا حسب شهرتها. نحتاج قالبًا وبوسترًا؟ Canva أو Adobe Express قد يساعدان. نحتاج صورة؟ نستخدم أداة الصور التي تعلمناها سابقًا ثم نضيفها إلى التصميم. راجع شروط العمر والخصوصية والخطة قبل فتح حساب؛ أسماء الأزرار والميزات قد تتغير.</p>
+        </section>
+
+        <section id="design-basics" class="content-block reveal">
+          <h2>7. أساسيات التصميم</h2>
+          <p>سنشرح كل قاعدة بمثال يمكن للمدرس رسمه على السبورة: مستطيل يمثل الورقة، مربعات تمثل النص والصورة.</p>
+          <div class="table-wrap"><table class="compare-table"><thead><tr><th>المفهوم</th><th>شرح بسيط</th><th>مثال بصري متخيل</th></tr></thead><tbody>
+            <tr><td><strong>Layout — التخطيط</strong></td><td>مكان كل عنصر وحجمه على الصفحة.</td><td>عنوان فوق، صورة في المنتصف، وموعد واضح أسفلها.</td></tr>
+            <tr><td><strong>Contrast — التباين</strong></td><td>فرق واضح يساعدنا نميز النص عن الخلفية.</td><td>كتابة كحلية على خلفية فاتحة بدل أصفر فاتح على أبيض.</td></tr>
+            <tr><td><strong>Alignment — المحاذاة</strong></td><td>ترتيب العناصر على خط أو بداية متناسقة.</td><td>بدايات العنوان والتفاصيل على خط واحد، بدل كل سطر في مكان.</td></tr>
+            <tr><td><strong>Spacing / White Space — المساحة</strong></td><td>مسافة هادئة حول العناصر؛ ليست مساحة ضائعة.</td><td>اترك هواء حول العنوان حتى لا يلتصق بالصورة والحواف.</td></tr>
+            <tr><td><strong>Hierarchy — ترتيب الأهمية</strong></td><td>نجعل الأهم أكبر أو أوضح، ثم الأقل أهمية.</td><td>اسم النادي كبير، والموعد متوسط، والملاحظة الصغيرة أصغر.</td></tr>
+            <tr><td><strong>Consistency — الاتساق</strong></td><td>استخدام أسلوب متقارب في الألوان والخطوط والأشكال.</td><td>لونان أساسيان وخط واضح بدل تغيير الشكل في كل سطر.</td></tr>
+          </tbody></table></div>
+          <h3>الألوان</h3><p>ابدأ بلون أساسي ولون مساعد ولون محايد للنص أو الخلفية. اسأل: هل النص واضح؟ وهل اللون يناسب إحساس الموضوع؟ الأزرق قد يناسب التقنية، لكن لا توجد قاعدة تلزمنا به. جرّب الألوان على الشاشة وصغّر التصميم؛ إذا اختفى النص، زد التباين.</p>
+          <h3>الخطوط وترتيب النص</h3><p>اختر خطًا عربيًا واضحًا، واستخدم خطًا واحدًا أو خطين كحد أقصى. اكتب عنوانًا قصيرًا، ثم أهم معلومة، ثم التفاصيل الضرورية. تجنب الفقرات الطويلة والخط المزخرف في النص الصغير. اقرأ النص من بعيد أو صغّر الشاشة: هل عرفت العنوان والموعد فورًا؟</p>
+          <h3>الصورة والفكرة الواحدة</h3><p>اختر صورة تساعد على شرح الرسالة، لا صورة جميلة لكنها بعيدة عن الموضوع. بوستر نادي البرمجة يناسبه طالب يعمل على حاسوب أو أشكال كود مبسطة، وليس صورة شاطئ. احذف أي عنصر لا يساعد المشاهد على فهم الفكرة أو معرفة الخطوة التالية.</p>
+          <div class="callout callout-fact"><div class="callout-title">اختبار الثلاث ثواني</div><p>اعرض التصميم ثلاث ثوانٍ ثم أخفه. اسأل زميلك: ما الموضوع؟ ما أهم معلومة؟ ماذا أفعل؟ إذا لم يعرف، بسّط التصميم وأعد ترتيب الأولويات.</p></div>
+        </section>
+
+        <section id="canva-ai" class="content-block reveal">
+          <h2>8. Canva AI</h2>
+          <p>Canva أداة تصميم فيها قوالب جاهزة وأدوات مساعدة بالذكاء الاصطناعي. قد تساعدك في اقتراح تصميم أو صورة أو صياغة نص، حسب الميزات المتاحة لحسابك والمنطقة. لا تفترض أن كل ميزة مجانية أو متاحة لكل الأعمار.</p>
+          <h3>تجول آمن وسريع</h3><ol><li>افتح الموقع أو التطبيق بموافقة ولي أمرك، وتحقق من شروط العمر والحساب.</li><li>اختر نوع العمل مثل Poster أو منشور، ثم راجع المقاس قبل البدء.</li><li>ابدأ بقالب بسيط أو صفحة فارغة؛ القالب نقطة بداية وليس تصميمًا نهائيًا.</li><li>استخدم مساعد التصميم لاقتراح فكرة أو عنوان، وليس لإدخال معلومات خاصة.</li><li>استبدل النصوص والصور التجريبية بمحتوى صحيح يناسب مشروعك.</li><li>عاين التصميم، ثم نزّله بالصيغة المطلوبة بعد التأكد من الترخيص.</li></ol>
+          <div class="callout callout-warn"><div class="callout-title">تنبيه</div><p>قد تتغير أسماء ميزات Canva AI وحدود الاستخدام. إذا لم تظهر الميزة عندك، نفّذ التصميم بقالب عادي؛ هدف الدرس تعلم التفكير التصميمي، لا حفظ مكان زر.</p></div>
+        </section>
+
+        <section id="adobe-express" class="content-block reveal">
+          <h2>9. Adobe Express</h2>
+          <p>Adobe Express أداة لإنشاء تصاميم سريعة مثل بوستر أو منشور أو صفحة عرض. توفر قوالب وأدوات تحرير وبعض ميزات AI بحسب الخطة والحساب. تشبه Canva في أن الأداة تساعدك على التنفيذ، بينما قرارات الرسالة والتصميم مسؤوليتك.</p>
+          <div class="table-wrap"><table class="compare-table"><thead><tr><th>السؤال</th><th>Canva</th><th>Adobe Express</th></tr></thead><tbody><tr><td>ماذا تقدم؟</td><td>قوالب وتصميمات تعاونية وأدوات مساعدة.</td><td>قوالب وأدوات تصميم سريعة وتكامل مع منتجات Adobe.</td></tr><tr><td>متى أختارها؟</td><td>عندما أريد البدء بقالب والعمل بسهولة.</td><td>عندما تناسبني أدوات Adobe أو ملفاتها.</td></tr><tr><td>ما الذي لا يتغير؟</td><td colspan="2">أحدد الهدف، أراجع النص والصورة، وأتحقق من الحقوق قبل المشاركة.</td></tr></tbody></table></div>
+          <p>لا نحتاج أن نجرب حسابات كثيرة في الحصة. المدرس يعرض الأداة على الشاشة، والطلاب يخططون على ورقة أو يعملون في أداة واحدة متاحة لهم.</p>
+        </section>
+
+        <section id="prompt-engineering" class="content-block reveal">
+          <h2>10. Prompt Engineering للتصميم</h2>
+          <p>Prompt هو الوصف أو التعليمات التي نعطيها للأداة. كلما كان محددًا، زادت فرصة أن تقترح نتيجة قريبة من فكرتنا. نطلب من الأداة <strong>تصميمًا أو تخطيطًا</strong> ونضيف النص النهائي بأنفسنا إذا كان توليد الكتابة العربية داخل الصور غير دقيق.</p>
+          <div class="example-box real"><div class="example-label">Prompt ضعيف</div><p>«اعمل بوستر عن البرمجة»</p><p>المشكلة: لا نعرف الجمهور أو المقاس أو الموعد أو الألوان أو شكل الصورة، لذلك قد نخمن نتيجة بعيدة عن حاجتنا.</p></div>
+          <h3>نطوره خطوة خطوة</h3><ol><li><strong>النوع:</strong> بوستر إعلاني رأسي.</li><li><strong>الجمهور:</strong> طلاب المدرسة من 10 إلى 16 سنة.</li><li><strong>الموضوع والرسالة:</strong> دعوة للانضمام إلى نادي البرمجة، واللقاء يوم الثلاثاء بعد انتهاء اليوم الدراسي في معمل الحاسوب.</li><li><strong>الأسلوب:</strong> مرح، بسيط، مناسب للطلاب، وليس مزدحمًا.</li><li><strong>الألوان والعناصر:</strong> كحلي وأخضر فاتح وأبيض، حاسوب ورسوم كود بسيطة.</li><li><strong>النص المطلوب:</strong> اترك مساحة واضحة لإضافة العنوان والموعد يدويًا؛ لا تخترع معلومات أخرى.</li><li><strong>المقاس والجو العام:</strong> A4 رأسي، مشجع وواضح من مسافة.</li></ol>
+          <div class="example-box real"><div class="example-label">Prompt أفضل</div><p dir="ltr">Create a clean vertical A4 school poster layout for a beginner coding club for students aged 10–16. Friendly and energetic, with a simple laptop illustration and small code symbols. Use navy, light green, and white with strong text contrast. Leave a large empty area at the top for an Arabic headline and a clear area near the bottom for the meeting details. Keep generous whitespace, one main image, and no extra text, logos, or invented details.</p></div>
+          <p><strong>ليه ده أفضل؟</strong> وصف نوع التصميم والجمهور والموضوع والألوان والعناصر والمقاس والجو العام، وطلب مساحة للنص حتى لا تنتج الأداة كلمات عربية غير سليمة. وبعد النتيجة نكتب التفاصيل الصحيحة بأيدينا.</p>
+          <div class="callout callout-tip"><div class="callout-title">قاعدة التطوير</div><p>ولّد اقتراحًا، ثم غيّر شيئًا واحدًا كل مرة: «قلل العناصر»، «اترك مساحة أكبر للعنوان»، أو «اجعل الصورة أصغر». قارن النسخ واختر ما يخدم الرسالة.</p></div>
+        </section>
+
+        <section id="practical-examples" class="content-block reveal">
+          <h2>11. أمثلة عملية</h2>
+          <div class="scenario-list">
+            <article class="scenario-card"><h4>قبل وبعد ترتيب المعلومات</h4><p>قبل: اسم النادي والموعد والمكان كلها بنفس الحجم. بعد: عنوان كبير، موعد واضح، ومكان في سطر أخير. الهدف أن يعرف القارئ أهم معلومة أولًا.</p></article>
+            <article class="scenario-card"><h4>صورة مناسبة وصورة مشتتة</h4><p>لإعلان نادي البرمجة، صورة حاسوب أو أشكال كود تخدم الفكرة. صورة وجبة أو منظر طبيعي قد تكون جميلة لكنها لا تشرح النشاط.</p></article>
+            <article class="scenario-card"><h4>لون واضح ولون مربك</h4><p>نص كحلي على خلفية فاتحة واضح. نص أصفر فاتح على أبيض ضعيف؛ نغير لون النص أو الخلفية حتى يظهر الفرق.</p></article>
+          </div>
+        </section>
+
+        <section id="scenarios-full" class="content-block reveal">
+          <h2>12. خمسة سيناريوهات عملية</h2>
+          <div class="scenario-list">
+            <article class="scenario-card"><h4>1. بوستر نادي البرمجة</h4><p><strong>الجمهور:</strong> طلاب 10–16 سنة. <strong>الرسالة:</strong> انضم للنادي يوم الثلاثاء بعد المدرسة. <strong>العناصر:</strong> حاسوب، رموز كود، مساحة للعنوان والموعد. <strong>الألوان:</strong> كحلي وأخضر فاتح وأبيض.</p><p><strong>Prompt:</strong> بوستر A4 رأسي لنادي برمجة مدرسي للمبتدئين، مرح وواضح، حاسوب بسيط ورموز كود قليلة، ألوان كحلي وأخضر وأبيض، اترك مساحة للعنوان والموعد ولا تخترع تفاصيل.</p></article>
+            <article class="scenario-card"><h4>2. إعلان مسابقة مدرسية</h4><p><strong>الجمهور:</strong> طلاب المدرسة. <strong>الرسالة:</strong> سجّل في مسابقة الروبوتات قبل الخميس. <strong>العناصر:</strong> روبوت مرسوم، تاريخ نهائي، وطريقة تسجيل يضيفها المدرس. <strong>الألوان:</strong> برتقالي مع كحلي وخلفية فاتحة.</p><p><strong>Prompt:</strong> صمم تخطيط بوستر لمسابقة روبوتات مدرسية، موجه للطلاب، روبوت كرتوني بسيط، مساحة كبيرة لعنوان المسابقة وموعد التسجيل، تباين واضح، لا تكتب معلومات غير التي سأضيفها.</p></article>
+            <article class="scenario-card"><h4>3. غلاف عرض Presentation</h4><p><strong>الجمهور:</strong> زملاء الصف. <strong>الرسالة:</strong> العرض عن دورة الماء. <strong>العناصر:</strong> سحابة وقطرات وشمس، عنوان واضح، واسم الموضوع فقط. <strong>الألوان:</strong> أزرق وأبيض ولمسة صفراء.</p><p><strong>Prompt:</strong> غلاف شريحة 16:9 لعرض مدرسي عن دورة الماء، رسم مبسط لسحابة ومطر وشمس، مساحة عنوان في المنتصف، أسلوب نظيف وتعليمي، أزرق وأبيض ولمسة صفراء، دون فقرات أو نص مولّد.</p></article>
+            <article class="scenario-card"><h4>4. بوستر عن الذكاء الاصطناعي</h4><p><strong>الجمهور:</strong> زوار معرض المدرسة. <strong>الرسالة:</strong> AI أداة تساعد الإنسان وتحتاج مراجعة. <strong>العناصر:</strong> طالب وأيقونات كتابة وصورة، مع جملة قصيرة. <strong>الألوان:</strong> بنفسجي هادئ مع أبيض وأصفر للتأكيد.</p><p><strong>Prompt:</strong> تصميم توعوي لطلاب عن استخدام AI بمسؤولية، طالب يتعلم مع رموز بسيطة للكتابة والصورة، فكرة واحدة واضحة، مساحة لجملة عربية أضيفها لاحقًا، ألوان متوازنة، بدون شعارات أو معلومات مخترعة.</p></article>
+            <article class="scenario-card"><h4>5. منشور عن Cybersecurity</h4><p><strong>الجمهور:</strong> طلاب المدرسة. <strong>الرسالة:</strong> لا تشارك كلمة المرور. <strong>العناصر:</strong> قفل ورمز تنبيه، وجملة واحدة. <strong>الألوان:</strong> كحلي وأبيض وأحمر للتنبيه بقدر قليل.</p><p><strong>Prompt:</strong> منشور مربع للتوعية بالأمان الرقمي لطلاب المدرسة، أيقونة قفل واضحة، مساحة لعبارة «احتفظ بكلمة مرورك لنفسك»، كحلي وأبيض ولمسة حمراء، تصميم بسيط يسهل قراءته على الهاتف.</p></article>
+          </div>
+        </section>
+
+        <section id="practical-steps" class="content-block reveal">
+          <h2>13. التطبيق العملي: بوستر نادي البرمجة</h2>
+          <p>المدرس يمشي مع الطلاب خطوة خطوة. نستخدم Canva AI أو أداة مشابهة؛ إذا اختلفت الواجهة، نبحث عن الوظيفة نفسها ولا نتوقف عند اسم الزر.</p>
+          <ol>
+            <li><strong>حدد الفكرة:</strong> إعلان يدعو الطلاب للانضمام إلى نادي برمجة للمبتدئين.</li>
+            <li><strong>حدد الجمهور:</strong> طلاب المدرسة من 10 إلى 16 سنة؛ لذلك نستخدم لغة مباشرة ورسمة ودودة.</li>
+            <li><strong>اكتب الرسالة:</strong> «جرّب البرمجة واصنع أول لعبة بسيطة معنا». لا نضيف وعودًا غير حقيقية.</li>
+            <li><strong>حدد المعلومات:</strong> اليوم الثلاثاء، بعد انتهاء اليوم الدراسي، في معمل الحاسوب. يراجع المدرس صحة التفاصيل قبل النشر.</li>
+            <li><strong>اختر الصورة:</strong> صورة مرخصة أو رسم مولّد لحاسوب ورموز كود. لا تستخدم وجه طالب حقيقي دون إذن.</li>
+            <li><strong>اكتب Prompt:</strong> استخدم الوصف الكامل في قسم Prompt Engineering، واطلب من الأداة تخطيطًا لا نصًا نهائيًا.</li>
+            <li><strong>اختر Template:</strong> ابدأ ببوستر رأسي بسيط، أو صفحة فارغة بالمقاس المناسب. لا تختَر قالبًا مزدحمًا.</li>
+            <li><strong>أضف العنوان:</strong> اكتب العنوان بنفسك بخط عربي واضح وحجم كبير. راجع الإملاء والحروف المتصلة.</li>
+            <li><strong>أضف المعلومات:</strong> ضع اليوم والوقت والمكان في مجموعة واحدة. استخدم فقط التفاصيل المؤكدة.</li>
+            <li><strong>اختر الألوان:</strong> لون أساسي، لون مساعد، وخلفية محايدة. اختبر وضوح النص والتباين.</li>
+            <li><strong>رتب العناصر:</strong> العنوان أولًا، الصورة ثانيًا، التفاصيل بعدها. حاذِ النصوص واترك مساحات حولها.</li>
+            <li><strong>راجع التصميم:</strong> نفذ اختبار الثلاث ثواني واسأل زميلًا: ما الإعلان؟ ومتى؟ وأين؟</li>
+            <li><strong>حسّن التصميم:</strong> احذف عنصرًا مشتتًا أو كبّر موعد الاجتماع أو بسّط الجملة. غيّر شيئًا واحدًا ثم قارن.</li>
+            <li><strong>تحقق من الحقوق:</strong> راجع ترخيص القالب والصورة والخط وشروط الأداة، واحصل على إذن للصور أو الشعارات.</li>
+            <li><strong>صدّر وسمّ الملف:</strong> نزّل PNG للمشاركة الرقمية أو PDF للطباعة، باسم واضح مثل coding-club-poster، ثم اعرضه على الهاتف قبل التسليم.</li>
+          </ol>
+          <div class="callout callout-warn"><div class="callout-title">وقفة مراجعة قبل التصدير</div><p>هل الموعد صحيح؟ هل العنوان مقروء؟ هل الصورة تخدم الدعوة؟ هل عندنا إذن لاستخدام كل عنصر؟ إذا كانت إجابة سؤال «لا» أو «مش متأكد»، نراجع قبل النشر.</p></div>
+        </section>
+
+        <section id="class-activity" class="content-block reveal">
+          <h2>14. نشاط أثناء الحصة: أنقذوا البوستر</h2>
+          <p><strong>طريقة التنفيذ:</strong> يعرض المدرس بوسترًا متعمدًا أن يكون سيئًا، ويعطي الطلاب دقيقة صامتة للملاحظة، ثم دقيقتين لمناقشة إصلاحاته مع زميل.</p>
+          <div class="example-box real"><div class="example-label">وصف التصميم السيئ الذي يرسمه المدرس</div><p>خلفية حمراء فاقعة، عنوان أزرق صغير مكتوب بخط مزخرف، 3 صور لا علاقة لها بالموضوع، 6 خطوط مختلفة، كل النصوص في المنتصف لكن دون محاذاة، الموعد مخفي أسفل الحافة، ولا توجد مساحة فارغة. أضاف AI جملة عربية غير مفهومة وشعارًا غير معروف.</p></div>
+          <div class="table-wrap"><table class="compare-table"><thead><tr><th>الخطأ</th><th>لماذا يربك المشاهد؟</th><th>اقتراح الإصلاح</th></tr></thead><tbody>
+            <tr><td>ألوان كثيرة ومتضاربة</td><td>لا نعرف أين ننظر أولًا.</td><td>لون أساسي ومساعد وخلفية محايدة، مع تباين للنص.</td></tr>
+            <tr><td>خط صغير ومزخرف</td><td>العنوان لا يُقرأ من بعيد.</td><td>عنوان عربي واضح وكبير، وخط ثانوي واحد للتفاصيل.</td></tr>
+            <tr><td>صور غير مناسبة</td><td>لا تشرح نادي البرمجة.</td><td>صورة واحدة لحاسوب أو رمز كود، أو حذف الصورة.</td></tr>
+            <tr><td>الموعد مخفي</td><td>القارئ لا يعرف الإجراء أو وقته.</td><td>ضع الموعد والمكان قرب الدعوة وبحجم مقروء.</td></tr>
+            <tr><td>زحام بلا White Space</td><td>العناصر تبدو ملتصقة ويصعب تتبعها.</td><td>احذف الزائد واترك هواء حول العنوان والصورة.</td></tr>
+            <tr><td>نص AI غير مفهوم وشعار بلا إذن</td><td>قد يضلل المشاهد وينتهك الحقوق.</td><td>اكتب النص يدويًا، واحذف الشعار حتى يتوفر إذن.</td></tr>
+          </tbody></table></div>
+          <p><strong>سؤال النقاش:</strong> لو مسموح لكم تصلحوا 3 أشياء فقط قبل انتهاء الوقت، هتختاروا إيه؟ وليه؟ اطلب من كل فريق أن يبرر اختياراته بهدف التصميم والجمهور.</p>
+        </section>
+
+        <section id="ai-design-challenge" class="content-block reveal">
+          <h2>15. المشروع النهائي: AI Design Challenge</h2>
+          <p>أنشئ تصميمًا يساعد جمهورًا محددًا على فهم فكرة أو اتخاذ خطوة. المشروع الأساسي المقترح هو بوستر نادي البرمجة، ويجوز اختيار أحد السيناريوهات الخمسة بموافقة المدرس.</p>
+          <h3>المطلوب والأدوات</h3><ul><li>بوستر رقمي واحد، أو نسخة مرسومة على ورقة إذا لم تتوفر أداة.</li><li>Canva AI أو Adobe Express أو محرر صور مناسب؛ يمكن استخدام صورة من الجلسة 4.</li><li>نسخة من الـPrompt، وملاحظة قصيرة توضح تعديلين أجراهما الطالب بعد اقتراح AI.</li><li>قائمة بمصدر الصورة والخط والقالب، وما إذا كانت تحتاج إلى إذن.</li></ul>
+          <h3>شروط المشروع</h3><ul><li>رسالة واحدة رئيسية، وجمهور واضح.</li><li>عنوان ومعلومة أساسية مقروءان، وتباين ومحاذاة ومساحة مناسبة.</li><li>مراجعة الإملاء والتاريخ والمكان، وعدم قبول معلومة اخترعها AI.</li><li>عدم تضمين صور أو أصوات أو بيانات شخصية دون موافقة.</li><li>استخدام العناصر وفق ترخيصها، وتوضيح دور الأداة عندما يُطلب ذلك.</li></ul>
+          <h3>معايير التقييم — 20 نقطة</h3><div class="table-wrap"><table class="compare-table"><thead><tr><th>المعيار</th><th>النقاط</th><th>ما الذي نبحث عنه؟</th></tr></thead><tbody><tr><td>وضوح الجمهور والرسالة</td><td>4</td><td>يمكن فهم الفكرة والإجراء بسرعة.</td></tr><tr><td>تطبيق مبادئ التصميم</td><td>4</td><td>ترتيب أولوية وتباين ومحاذاة ومساحة جيدة.</td></tr><tr><td>اختيار الصورة والألوان</td><td>3</td><td>العناصر تخدم الموضوع وتناسب الجمهور.</td></tr><tr><td>المراجعة والتحسين</td><td>4</td><td>الطالب عدّل اقتراحات AI وراجع النص والمعلومات.</td></tr><tr><td>الأمان والحقوق</td><td>3</td><td>لا معلومات خاصة، والمصادر والأذونات موضحة.</td></tr><tr><td>شرح الفكرة</td><td>2</td><td>يستطيع الطالب شرح اختياراته بكلماته.</td></tr></tbody></table></div>
+          <div class="challenge-box"><h3>Bonus Challenge</h3><p>صمّم نسختين من البوستر: نسخة للطباعة A4 ونسخة مربعة للهاتف. حافظ على الرسالة نفسها، وعدّل توزيع العناصر والمقاس لكل جمهور.</p></div>
+        </section>
+
+        <section id="design-mistakes" class="content-block reveal">
+          <h2>16. أخطاء شائعة في التصميم</h2>
+          <div class="table-wrap"><table class="compare-table"><thead><tr><th>الخطأ</th><th>كيف أكتشفه؟</th><th>كيف أصلحه؟</th></tr></thead><tbody>
+            <tr><td>كثرة النصوص</td><td>هل أحتاج قراءة فقرة طويلة لأفهم البوستر؟</td><td>اختصر إلى عنوان ورسالة ومعلومتين مهمتين.</td></tr>
+            <tr><td>ألوان كثيرة</td><td>هل تنافس الألوان العنوان؟</td><td>استخدم لونين أساسيين ولونًا محايدًا.</td></tr>
+            <tr><td>خطوط كثيرة</td><td>هل يبدو كل سطر كأنه من تصميم مختلف؟</td><td>اكتفِ بخط واضح أو خطين متناسقين.</td></tr>
+            <tr><td>صورة غير مناسبة</td><td>هل تشرح الصورة الموضوع دون قراءة النص؟</td><td>اختر صورة أقرب للرسالة أو احذفها.</td></tr>
+            <tr><td>Contrast ضعيف</td><td>هل يختفي النص عند تصغير الشاشة؟</td><td>غيّر لون النص أو الخلفية واختبر القراءة.</td></tr>
+            <tr><td>Alignment سيئ</td><td>هل بدايات العناصر تقفز يمينًا ويسارًا؟</td><td>استخدم خط محاذاة واحدًا للمجموعات.</td></tr>
+            <tr><td>ازدحام التصميم</td><td>هل كل مساحة فيها صورة أو شكل أو نص؟</td><td>احذف ما لا يخدم الرسالة واترك مساحة للتنفس.</td></tr>
+            <tr><td>عدم وجود White Space</td><td>هل العناصر ملتصقة بالحواف أو ببعضها؟</td><td>أضف هوامش ومسافات حول النص والصورة.</td></tr>
+            <tr><td>قبول أول نتيجة من AI</td><td>هل راجعت العربية والحقائق والجمهور؟</td><td>اطلب بديلين، اختر، ثم عدّل يدويًا واختبر.</td></tr>
+            <tr><td>عناصر بلا حقوق واضحة</td><td>هل تعرف مصدر الصورة والخط والقالب؟</td><td>راجع الترخيص وشروط الاستخدام، واستبدل العنصر عند الشك.</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section id="english-terms" class="content-block reveal">
+          <h2>17. الكلمات الإنجليزية</h2>
+          <div class="table-wrap"><table class="keywords-table data-table"><thead><tr><th>English Term</th><th>الترجمة</th><th>شرح بسيط</th><th>مثال</th></tr></thead><tbody>
+            <tr><td>Design</td><td>تصميم</td><td>ترتيب عناصر لإيصال فكرة.</td><td>بوستر يدعو لنادي المدرسة.</td></tr>
+            <tr><td>AI Design Assistant</td><td>مساعد تصميم بالذكاء الاصطناعي</td><td>أداة تقترح تخطيطًا أو صورة أو نصًا.</td><td>اقتراح 3 أفكار لغلاف عرض.</td></tr>
+            <tr><td>Prompt</td><td>تعليمات / وصف</td><td>ما نكتبه للأداة لنشرح المطلوب.</td><td>بوستر رأسي لطلاب المدرسة.</td></tr>
+            <tr><td>Layout</td><td>تخطيط</td><td>مكان كل عنصر وحجمه.</td><td>عنوان فوق وصورة في الوسط.</td></tr>
+            <tr><td>Template</td><td>قالب</td><td>تصميم جاهز نبدأ منه ونعدله.</td><td>قالب إعلان فعالية.</td></tr>
+            <tr><td>Contrast</td><td>تباين</td><td>فرق يجعل العناصر مميزة ومقروءة.</td><td>نص داكن على خلفية فاتحة.</td></tr>
+            <tr><td>Alignment</td><td>محاذاة</td><td>ترتيب العناصر على خط متناسق.</td><td>كل التفاصيل تبدأ من الحافة نفسها.</td></tr>
+            <tr><td>Spacing</td><td>مسافات</td><td>مسافة بين العناصر والنصوص.</td><td>ترك فراغ بين العنوان والصورة.</td></tr>
+            <tr><td>White Space</td><td>مساحة فارغة</td><td>مساحة تساعد العين على الراحة.</td><td>هامش حول العنوان.</td></tr>
+            <tr><td>Hierarchy</td><td>ترتيب الأهمية</td><td>إظهار الأهم أولًا بصريًا.</td><td>العنوان أكبر من الموعد.</td></tr>
+            <tr><td>Typography</td><td>تنسيق الخطوط</td><td>اختيار الخط وحجمه وطريقة عرضه.</td><td>خط واضح للعناوين العربية.</td></tr>
+            <tr><td>Color Palette</td><td>مجموعة ألوان</td><td>ألوان مختارة تعمل معًا.</td><td>كحلي وأخضر وأبيض.</td></tr>
+            <tr><td>Audience</td><td>الجمهور</td><td>الأشخاص الذين سيشاهدون العمل.</td><td>طلاب من 10 إلى 16 سنة.</td></tr>
+            <tr><td>Message</td><td>الرسالة</td><td>الفكرة التي نريد أن يتذكرها المشاهد.</td><td>انضم إلى نادي البرمجة.</td></tr>
+            <tr><td>Export</td><td>تصدير</td><td>حفظ التصميم بصيغة نهائية.</td><td>PNG للمشاركة أو PDF للطباعة.</td></tr>
+            <tr><td>License</td><td>ترخيص</td><td>شروط استخدام الصورة أو الخط أو القالب.</td><td>مراجعة إذن استخدام صورة.</td></tr>
+            <tr><td>Iteration</td><td>تطوير متكرر</td><td>تحسين التصميم بعد المراجعة.</td><td>تقليل الزخارف ثم مقارنة النسختين.</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section id="quiz-full" class="content-block reveal">
+          <h2>18. Quiz — 10 أسئلة تفاعلية</h2>
+          <p>اختر إجابة أو اضغط صح/خطأ. ستظهر الإجابة الصحيحة وسببها بعد الاختيار.</p>
+          <div class="quiz-box" data-correct="b" data-explain="التصميم ينظم العناصر ليساعد الجمهور على فهم فكرة أو اتخاذ خطوة."><p class="quiz-question">1. ما الهدف الأساسي من التصميم؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">ملء كل مساحة بزخارف</button><button class="quiz-option" data-value="b" type="button">توصيل فكرة بوضوح للجمهور</button><button class="quiz-option" data-value="c" type="button">استخدام أكبر عدد من الألوان</button><button class="quiz-option" data-value="d" type="button">إخفاء المعلومات المهمة</button></div><div class="quiz-feedback"></div></div>
+          <div class="quiz-box" data-correct="c" data-explain="قبل فتح Canva نحدد الجمهور والرسالة والهدف."><p class="quiz-question">2. ما أول خطوة قبل فتح أداة التصميم؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">اختيار الخط المزخرف</button><button class="quiz-option" data-value="b" type="button">إضافة ملصقات</button><button class="quiz-option" data-value="c" type="button">تحديد الهدف والجمهور والرسالة</button><button class="quiz-option" data-value="d" type="button">تصدير الملف</button></div><div class="quiz-feedback"></div></div>
+          <div class="quiz-box" data-correct="a" data-explain="Contrast واضح، مثل نص داكن على خلفية فاتحة، يحسن القراءة."><p class="quiz-question">3. أي اختيار يجعل العنوان أسهل قراءة؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">نص كحلي على خلفية فاتحة</button><button class="quiz-option" data-value="b" type="button">نص أصفر فاتح على أبيض</button><button class="quiz-option" data-value="c" type="button">نص صغير فوق صورة مزدحمة</button><button class="quiz-option" data-value="d" type="button">ثلاثة خطوط متداخلة</button></div><div class="quiz-feedback"></div></div>
+          <div class="quiz-box" data-correct="d" data-explain="المحاذاة تجعل العناصر تبدو مرتبة ويسهل تتبعها."><p class="quiz-question">4. ماذا تعني Alignment؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">إضافة صور كثيرة</button><button class="quiz-option" data-value="b" type="button">تكبير كل النصوص</button><button class="quiz-option" data-value="c" type="button">اختيار لون جديد</button><button class="quiz-option" data-value="d" type="button">ترتيب العناصر على خط متناسق</button></div><div class="quiz-feedback"></div></div>
+          <div class="quiz-box" data-correct="b" data-explain="المساحة البيضاء تساعد العين وتمنع ازدحام الصفحة."><p class="quiz-question">5. هل White Space مساحة ضائعة؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">نعم، املأها دائمًا</button><button class="quiz-option" data-value="b" type="button">لا، تساعد على وضوح التصميم</button><button class="quiz-option" data-value="c" type="button">هي لون أبيض فقط</button><button class="quiz-option" data-value="d" type="button">تستخدم في الفيديو فقط</button></div><div class="quiz-feedback"></div></div>
+          <div class="quiz-box" data-correct="c" data-explain="Prompt واضح يحدد الجمهور والموضوع والأسلوب والعناصر والمقاس."><p class="quiz-question">6. أي Prompt أفضل لبوستر نادي برمجة؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">اعمل حاجة حلوة</button><button class="quiz-option" data-value="b" type="button">برمجة</button><button class="quiz-option" data-value="c" type="button">بوستر رأسي لطلاب المدرسة، حاسوب بسيط، ألوان واضحة، ومساحة للموعد</button><button class="quiz-option" data-value="d" type="button">ضع أي معلومات</button></div><div class="quiz-feedback"></div></div>
+          <div class="quiz-box" data-correct="a" data-explain="اختبر القراءة على شاشة صغيرة وتحقق من التباين قبل التصدير."><p class="quiz-question">7. موقف: النص يختفي عند تصغير البوستر على الهاتف. ماذا تفعل؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">أزيد التباين وأكبر النص المهم وأعاين من جديد</button><button class="quiz-option" data-value="b" type="button">أضيف ألوانًا أكثر</button><button class="quiz-option" data-value="c" type="button">أصغر النص أكثر</button><button class="quiz-option" data-value="d" type="button">أتجاهل المشكلة</button></div><div class="quiz-feedback"></div></div>
+          <div class="quiz-box" data-correct="d" data-explain="الأفضل رسالة وعنوان مقروء ومساحة وعناصر قليلة مناسبة للموضوع."><p class="quiz-question">8. أي تصميم أفضل لإعلان مدرسي؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">فقرة طويلة وستة خطوط وصور كثيرة</button><button class="quiz-option" data-value="b" type="button">عنوان صغير فوق خلفية مزدحمة</button><button class="quiz-option" data-value="c" type="button">ألوان متقاربة ونص غير واضح</button><button class="quiz-option" data-value="d" type="button">عنوان واضح وصورة مناسبة وموعد مقروء ومساحة هادئة</button></div><div class="quiz-feedback"></div></div>
+          <div class="tf-box" data-correct="true" data-explain="صحيح. AI يقدم اقتراحات، والإنسان يحدد الهدف ويراجع ويقرر."><p class="quiz-question">9. صح أم خطأ: AI يساعد في التصميم، لكن يجب أن أراجع النتيجة وأعدلها.</p><div class="tf-row"><button class="tf-btn" data-value="true" type="button">صح ✓</button><button class="tf-btn" data-value="false" type="button">خطأ ✗</button></div><div class="quiz-feedback"></div></div>
+          <div class="tf-box" data-correct="false" data-explain="خطأ. يجب التحقق من الترخيص والإذن، خصوصًا لصور الأشخاص والشعارات والخطوط."><p class="quiz-question">10. صح أم خطأ: أقدر أنشر أي صورة أو شعار وجدتهم في الإنترنت دون مراجعة.</p><div class="tf-row"><button class="tf-btn" data-value="true" type="button">صح ✓</button><button class="tf-btn" data-value="false" type="button">خطأ ✗</button></div><div class="quiz-feedback"></div></div>
+        </section>
+
+        <section id="practice-questions" class="content-block reveal">
+          <h2>19. أسئلة التدريب — بدون إجابات ظاهرة</h2>
+          <p>استخدمها في نقاش الفصل أو كواجب. حاول الإجابة بكلماتك قبل الرجوع إلى الدرس.</p>
+          <ol><li>اشرح الفرق بين التصميم التقليدي والتصميم بمساعدة AI بمثال من المدرسة.</li><li>من جمهور بوستر نادي البرمجة؟ وكيف يؤثر عمر الجمهور على أسلوب الكلام والصورة؟</li><li>اكتب رسالة واحدة واضحة للبوستر، وحدد أهم معلومة بعد العنوان.</li><li>ما الفرق بين Layout وAlignment؟ أعط مثالًا لكل واحد.</li><li>كيف تختبر أن Contrast في تصميمك كافٍ؟</li><li>اقترح مجموعة من ثلاثة ألوان لبوستر توعوي، واشرح اختيارك.</li><li>ما العناصر التي يجب أن تتضمنها Prompt جيدة لتصميم مدرسي؟</li><li>اذكر طريقتين لاكتشاف ازدحام التصميم وتحسينه.</li><li>ما الذي تراجعه قبل تصدير صورة أو نشرها؟</li><li>كيف تشرح بصدق دورك ودور AI في تصميمك؟</li></ol>
+        </section>
+
+        <section id="homework-full" class="content-block reveal">
+          <h2>20. Homework — من 20 إلى 30 دقيقة</h2>
+          <div class="homework-box"><h3>بوستر فعالية خيالية في المدرسة</h3><ol><li><strong>5 دقائق:</strong> اكتب الجمهور والهدف والرسالة وأهم معلومة على ورقة.</li><li><strong>10–15 دقيقة:</strong> ارسم Layout أو استخدم قالبًا بسيطًا، واختر صورة وألوانًا مناسبة.</li><li><strong>5 دقائق:</strong> اطلب رأي شخص بالغ أو زميل، ثم نفّذ تعديلين واضحين.</li><li><strong>5 دقائق:</strong> راجع الإملاء والتباين والمقاس ومصدر الصورة والترخيص.</li></ol><p><strong>التسليم:</strong> صورة التصميم أو رسمه، والـPrompt، وجملتان: ما الذي اقترحه AI؟ وما الذي غيرته أنت؟ لا تستخدم معلومات حقيقية عن المدرسة أو الطلاب دون إذن.</p></div>
+        </section>
+
+        <section id="summary-full" class="content-block reveal">
+          <h2>21. ماذا تعلمنا اليوم؟</h2>
+          <div class="summary-box"><ul><li>التصميم رسالة واضحة لجمهور محدد.</li><li>قبل الأداة: حدد الهدف والجمهور وأهم معلومة.</li><li>رتّب العناصر، واستخدم تباينًا ومحاذاة ومساحة مريحة.</li><li>اختر صورة وألوانًا وخطوطًا تخدم الفكرة.</li><li>AI يقترح، وأنا أراجع وأعدل وأقرر.</li><li>قبل النشر: تحقق من المعلومات والخصوصية والحقوق.</li></ul></div>
+          <p><strong>تذكرة خروج:</strong> أكمل الجملة: «قبل ما أشارك تصميمًا، هتأكد من ________».</p>
+        </section>
+
+        <section id="teacher-script" class="content-block reveal">
+          <h2>22. Script جاهز للمدرس</h2>
+          <div class="example-box real"><div class="example-label">افتتاح ومراجعة</div><p>«بص يا بطل، تخيل إن عندنا إعلان مهم بس محدش قراه. تفتكر المشكلة في المعلومة ولا في طريقة عرضها؟ النهارده مش جايين نزيّن ورقة وخلاص؛ جايين نوصل فكرة لحد معين. فاكرين في الجلسة 4 عملنا إيه؟ وفي الجلسة 5؟ النهارده هنجمع الصورة والكلام في تصميم مفهوم.»</p></div>
+          <div class="example-box real"><div class="example-label">شرح المبادئ</div><p>«تعالوا نتخيل الورقة مستطيل. العنوان يتحط فين؟ لو العنوان هو أهم حاجة، نخليه واضح وأكبر. طب لو الكتابة فاتحة على خلفية فاتحة، هنشوفها؟ لأ، يبقى محتاجين Contrast. والمساحة الفاضية مش ضايعة؛ دي بتخلي عيننا ترتاح. جرّبوا تقولوا لي إيه العنصر اللي أقدر أشيله من المثال؟»</p></div>
+          <div class="example-box real"><div class="example-label">قبل فتح Canva</div><p>«قبل ما نفتح Canva، جاوبوني: مين هيشوف التصميم؟ عايزين نقول له إيه؟ إيه أهم معلومة؟ إيه الصورة المناسبة؟ وإيه الإجراء اللي نطلبه منه؟ تعالوا نحلل بوستر نادي البرمجة سوا، ونكتب المعلومات المؤكدة بس.»</p></div>
+          <div class="example-box real"><div class="example-label">استخدام AI</div><p>«هنطلب من AI اقتراح Layout وصورة. بس خلي بالكم: هنا الـAI ساعدنا، لكن القرار بتاعنا إحنا. لو كتب عربي غلط أو حط تفاصيل من عنده، هنصلحها أو نمسحها. ما نحطش بيانات شخصية، وما ناخدش أول اقتراح من غير مراجعة.»</p></div>
+          <div class="example-box real"><div class="example-label">النشاط والمشروع</div><p>«بصوا على البوستر ده: إيه أول حاجة شدت عينكم؟ وهل عرفتوا ميعاد النادي؟ كل فريق يختار 3 تعديلات بس ويشرح ليه. بعد كده كل واحد يعمل نسخته، ويجربها على شاشة صغيرة. في الآخر هتقولوا لنا إيه اللي عملتوه بنفسكم وإيه اللي اقترحه AI.»</p></div>
+          <div class="example-box real"><div class="example-label">إغلاق الحصة</div><p>«قبل ما ننشر، هنراجع الإملاء والموعد والصورة والحقوق. التصميم الحلو مش اللي فيه تفاصيل كتير؛ التصميم الحلو هو اللي يوصل فكرته بسرعة. تذكرة الخروج: إيه أول سؤال هتسأله لنفسك قبل ما تفتح أداة تصميم؟»</p></div>
+        </section>
+
+        <section id="timeline" class="content-block reveal">
+          <h2>23. خطة المدرس لمدة 50 دقيقة</h2>
+          <div class="table-wrap"><table class="compare-table"><thead><tr><th>الوقت</th><th>المرحلة</th><th>ماذا يحدث؟</th></tr></thead><tbody>
+            <tr><td>0–5</td><td>Introduction</td><td>اعرض بوسترين مختلفين واسأل: أيهما فهمت أسرع؟ ما الذي لفت نظرك؟</td></tr>
+            <tr><td>5–10</td><td>مراجعة سريعة</td><td>استرجع صورة الجلسة 4 وفيديو الجلسة 5؛ وضح أننا سنختار ونرتب العناصر.</td></tr>
+            <tr><td>10–20</td><td>شرح</td><td>اشرح الهدف والجمهور والرسالة، ثم Layout وContrast وAlignment وWhite Space والخطوط والألوان.</td></tr>
+            <tr><td>20–35</td><td>تطبيق عملي</td><td>حلل بوستر نادي البرمجة، اكتب Prompt، واختر قالبًا وصورة ونصًا. اعمل معاينة واختبر القراءة.</td></tr>
+            <tr><td>35–43</td><td>المشروع</td><td>يعمل كل طالب على نسخته، ثم يراجعها مع زميل ويجري تعديلين. يمكن استخدام ورقة بدل الأداة.</td></tr>
+            <tr><td>43–47</td><td>Quiz</td><td>اختر 5 أسئلة من العشرة أو نفذها كلها كتحدٍ سريع حسب وقت الصف.</td></tr>
+            <tr><td>47–50</td><td>Summary + Homework</td><td>راجع القواعد الست، نفذ تذكرة الخروج، واشرح واجب 20–30 دقيقة والتحقق من الحقوق.</td></tr>
+          </tbody></table></div>
+          <div class="callout callout-note"><div class="callout-title">تجهيز قبل الحصة</div><p>جهز بوسترًا سيئًا للمقارنة، وتأكد من صحة موعد ومكان المثال، واختر قالبًا أو بديلًا ورقيًا. افتح الأداة مسبقًا إن سمحت سياسة المدرسة وبموافقة ولي الأمر.</p></div>
+        </section>
+
+        <section id="resources-full" class="content-block reveal">
+          <h2>24. مصادر إضافية</h2>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><span class="rl-icon">🎨</span><span>Canva — قوالب وأدوات التصميم</span></a>
+            <a class="resource-link" href="https://www.adobe.com/express/" target="_blank" rel="noopener noreferrer"><span class="rl-icon">✏️</span><span>Adobe Express</span></a>
+            <a class="resource-link" href="session-4.html"><span class="rl-icon">⬅️</span><span>الجلسة 4 — توليد الصور</span></a>
+            <a class="resource-link" href="session-5.html"><span class="rl-icon">🎬</span><span>الجلسة 5 — توليد الفيديو</span></a>
+            <a class="resource-link" href="session-7.html"><span class="rl-icon">➡️</span><span>الجلسة 7 — البرمجة بالذكاء الاصطناعي</span></a>
+            <a class="resource-link" href="../pages/resources.html"><span class="rl-icon">📚</span><span>مصادر Yeqeen Academy</span></a>
+          </div>
+          <div class="callout callout-warn" style="margin-top:24px;"><div class="callout-title">قبل إنشاء حساب أو نشر عمل</div><p>راجع شروط العمر والخصوصية والترخيص مع ولي أمرك. بعض الأدوات والميزات قد تكون مدفوعة أو غير متاحة في كل بلد.</p></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="container lesson-layout legacy-lesson-layout">
+    <aside class="lesson-sidebar" aria-label="فهرس الدرس"><div class="sidebar-title">فهرس الجلسة 6</div><nav class="sidebar-nav"><a href="#intro">مقدمة الجلسة</a><a href="#objectives">أهداف الجلسة</a><a href="#theory">الشرح الكامل</a><a href="#keywords">الكلمات الإنجليزية</a><a href="#scenarios">سيناريوهات عملية</a><a href="#steps">خطوات التصميم</a><a href="#activities">المشروع</a><a href="#mistakes">أخطاء شائعة</a><a href="#summary">الملخص</a><a href="#homework">الواجب</a><a href="#quiz">اختبار تفاعلي</a><a href="#questions">أسئلة تدريبية</a><a href="#resources">مصادر إضافية</a></nav><div class="progress-box"><div class="progress-label"><span>تقدم الشهادة</span><span data-progress-text>0%</span></div><div class="progress-bar"><div class="progress-fill"></div></div><p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">الجلسات المكتملة: <span data-progress-count>0 / 12</span></p></div></aside>
+    <div class="lesson-content"><header class="lesson-banner"><div class="lesson-banner-inner"><p class="session-label">الجلسة 6 من 12 — AI Kids Masterclass</p><h1>التصميم بالذكاء الاصطناعي</h1><p style="opacity:0.9;font-size:1.05rem;max-width:640px;">حوّل فكرتك إلى بوستر أو عرض منظم باستخدام Canva AI وAdobe Express ومبادئ التصميم.</p><div class="lesson-banner-meta"><span>⏱ 50 دقيقة تقريبًا</span><span>متوسط — بعد الصور والفيديو</span><span>تطبيق عملي + كويز</span></div></div></header>
+      <section id="intro" class="content-block reveal"><h2>مقدمة الجلسة</h2><p>في الجلستين 4 و5 أنشأت صورًا ومقاطع فيديو. دلوقتي هتتعلم تجمع المحتوى في تصميم واضح يوصل فكرة واحدة: بوستر لنادي المدرسة أو شريحة افتتاحية لعرضك.</p><div class="callout callout-note"><div class="callout-title">الفكرة الأساسية</div><p>AI يسرّع اقتراح النصوص والصور والتخطيطات، لكنه لا يعرف جمهورك وهدفك تلقائيًا. أنت صاحب القرار والمراجع النهائي.</p></div><p>هنستخدم أدوات مثل Canva AI وAdobe Express، مع قواعد بسيطة في التباين، والمحاذاة، والمساحات، وحقوق استخدام الصور.</p></section>
+      <section id="objectives" class="content-block reveal"><h2>أهداف الجلسة</h2><ul><li>تشرح الفرق بين أداة التصميم ومساعد التصميم بالذكاء الاصطناعي.</li><li>تحدد الجمهور والرسالة قبل اختيار الألوان والصور.</li><li>تستخدم قالبًا وتعدّل النص والصورة والتخطيط بدل قبول أول نتيجة.</li><li>تراجع وضوح التصميم وحقوق العناصر قبل مشاركته.</li></ul></section>
+      <section id="theory" class="content-block reveal"><h2>الشرح الكامل</h2><h3>التصميم رسالة قبل أن يكون زينة</h3><p>التصميم الجيد يساعد المشاهد يعرف بسرعة: ما الموضوع؟ ما أهم معلومة؟ وماذا أفعل بعدها؟ ابدأ بهدف واحد وجمهور محدد، ثم اختر عنوانًا قصيرًا وصورة مناسبة.</p><div class="table-wrap"><table class="compare-table"><thead><tr><th>المبدأ</th><th>معناه</th><th>تطبيق سريع</th></tr></thead><tbody><tr><td>Hierarchy</td><td>ترتيب الأهمية بصريًا</td><td>عنوان أوضح وأكبر من التفاصيل</td></tr><tr><td>Contrast</td><td>فرق كافٍ بين العناصر</td><td>نص داكن على خلفية فاتحة</td></tr><tr><td>Alignment</td><td>محاذاة العناصر على خطوط مشتركة</td><td>حافظ على بداية موحدة للنصوص</td></tr><tr><td>Whitespace</td><td>مساحة فارغة حول المحتوى</td><td>لا تملأ كل جزء من الصفحة</td></tr><tr><td>Consistency</td><td>أسلوب متكرر ومتناسق</td><td>استخدم خطين أو لونين أساسيين</td></tr></tbody></table></div><h3>ماذا يفعل AI في أداة التصميم؟</h3><p>قد يقترح تخطيطًا، أو يختصر نصًا، أو يولّد صورة، أو يزيل خلفية. راجع كل نتيجة: الكلمات، شكل الحروف العربية، ملاءمة الصورة، والتباين. لا ترفع صور أشخاص أو بيانات خاصة دون إذن.</p></section>
+      <section id="keywords" class="content-block reveal"><h2>الكلمات الإنجليزية المهمة</h2><div class="table-wrap"><table class="keywords-table data-table"><thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead><tbody><tr><td>Layout</td><td>توزيع العناصر على الصفحة</td></tr><tr><td>Hierarchy</td><td>ترتيب بصري للأهمية</td></tr><tr><td>Contrast</td><td>التباين بين النص والخلفية</td></tr><tr><td>Template</td><td>قالب جاهز قابل للتعديل</td></tr><tr><td>Export</td><td>تصدير التصميم كصورة أو PDF</td></tr><tr><td>Brand Kit</td><td>مجموعة ألوان وخطوط وهوية موحدة</td></tr></tbody></table></div></section>
+      <section id="scenarios" class="content-block reveal"><h2>سيناريوهات عملية</h2><div class="scenario-list"><article class="scenario-card"><h4>إعلان لنادي القراءة</h4><p><strong>الهدف:</strong> دعوة الطلاب لاجتماع الخميس. اجعل الموعد والمكان واضحين قبل الزخارف.</p></article><article class="scenario-card"><h4>شريحة عرض علمي</h4><p><strong>الهدف:</strong> فكرة واحدة عن دورة الماء، مع رسم مبسط وثلاث كلمات مفتاحية بدل فقرة طويلة.</p></article><article class="scenario-card"><h4>غلاف قصة مصورة</h4><p><strong>الهدف:</strong> عنوان مقروء وشخصية رئيسية واضحة، مع التأكد أن الصورة لا توحي بمعلومة خاطئة.</p></article></div></section>
+      <section id="steps" class="content-block reveal"><h2>خطوات تصميم بوستر في Canva</h2><ol><li>افتح Canva بموافقة ولي أمرك واستخدم حسابًا مناسبًا لعمرك.</li><li>اختر مقاس Poster أو منشور، ثم اكتب الهدف والجمهور في سطر.</li><li>اختر قالبًا بسيطًا، وغيّر العنوان والتاريخ والمكان.</li><li>اطلب من مساعد الكتابة اقتراح عنوانين قصيرين، ثم اختر وعدّل بنفسك.</li><li>أضف صورة مرخّصة أو أنشئ صورة مناسبة، ولا تستخدم صورة شخص دون إذن.</li><li>راجع القراءة على شاشة صغيرة، ثم صدّر PNG أو PDF وسمّ الملف بوضوح.</li></ol><div class="callout callout-tip"><div class="callout-title">Prompt مقترح</div><p>اقترح تخطيط بوستر مدرسي لنادي قراءة لطلاب 12–15 سنة. الرسالة: اجتماع الخميس الساعة 2 في المكتبة. اقترح عنوانًا قصيرًا وألوانًا هادئة، ولا تضف معلومات غير مذكورة.</p></div></section>
+      <section id="activities" class="content-block reveal"><h2>المشروع: بوستر فعالية مدرسية</h2><p>صمّم بوسترًا لفعالية خيالية، واحتفظ بنسخة قبل وبعد اقتراحات AI. سلّم التصميم ومعه ثلاثة أسطر: الجمهور، الرسالة الأساسية، وما الذي غيّرته أنت ولماذا.</p><ul><li>العنوان ظاهر من أول نظرة.</li><li>التاريخ والمكان صحيحان ومقروءان.</li><li>الألوان والخطوط متناسقة والصورة مناسبة.</li><li>لا توجد بيانات شخصية أو عناصر بلا إذن.</li></ul></section>
+      <section id="mistakes" class="content-block reveal"><h2>أخطاء شائعة</h2><ul><li>وضع نص طويل داخل البوستر بدل رسالة واحدة.</li><li>استخدام ألوان كثيرة أو تباين ضعيف يصعّب القراءة.</li><li>قبول نص عربي مولّد دون مراجعة الإملاء.</li><li>تصدير التصميم قبل معاينته على الهاتف.</li><li>اعتبار القالب الجاهز ملكية حصرية أو استخدام صورة بلا ترخيص.</li></ul></section>
+      <section id="summary" class="content-block reveal"><h2>ملخص الجلسة</h2><div class="summary-box"><ul><li>ابدأ بالجمهور والهدف والرسالة.</li><li>Hierarchy وContrast وAlignment وWhitespace تجعل التصميم أسهل قراءة.</li><li>AI يقترح، وأنت تراجع النص والصورة والحقوق.</li><li>عاين على الهاتف قبل التصدير والمشاركة.</li></ul></div></section>
+      <section id="homework" class="content-block reveal"><h2>الواجب المنزلي</h2><div class="homework-box"><h3>بوستر + ملاحظات مراجعة</h3><ol><li>أنشئ بوسترًا لفعالية مدرسية أو مجتمعية خيالية.</li><li>اكتب Prompt المستخدم ونسخة العنوان قبل وبعد التعديل.</li><li>دوّن مصدر الصورة أو الأداة التي أنشأتها، واطلب مراجعة شخص بالغ.</li><li>استعد لشرح اختيار لونين ومبدأ تصميم واحد.</li></ol></div></section>
+      <section id="quiz" class="content-block reveal"><h2>اختبار تفاعلي</h2>
+        <div class="quiz-box" data-correct="b" data-explain="Hierarchy يرتب المحتوى حسب أهميته."><p class="quiz-question">1. ما المقصود بـ Visual Hierarchy؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">اختيار ألوان عشوائية</button><button class="quiz-option" data-value="b" type="button">ترتيب العناصر حسب الأهمية</button><button class="quiz-option" data-value="c" type="button">حذف كل الصور</button><button class="quiz-option" data-value="d" type="button">تصدير الملف</button></div><div class="quiz-feedback"></div></div>
+        <div class="quiz-box" data-correct="c" data-explain="التباين يجعل النص واضحًا على الخلفية."><p class="quiz-question">2. ما الذي يساعد على قراءة النص؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">خط صغير جدًا</button><button class="quiz-option" data-value="b" type="button">ألوان متقاربة دائمًا</button><button class="quiz-option" data-value="c" type="button">تباين مناسب</button><button class="quiz-option" data-value="d" type="button">ملء الصفحة بالعناصر</button></div><div class="quiz-feedback"></div></div>
+        <div class="quiz-box" data-correct="a" data-explain="راجع التهجئة والحقائق دائمًا، خصوصًا النص العربي."><p class="quiz-question">3. ماذا تفعل بنص AI داخل التصميم؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">أراجعه وأعدّله</button><button class="quiz-option" data-value="b" type="button">أعتبره صحيحًا تلقائيًا</button><button class="quiz-option" data-value="c" type="button">أحذف العنوان</button><button class="quiz-option" data-value="d" type="button">أشاركه دون معاينة</button></div><div class="quiz-feedback"></div></div>
+        <div class="quiz-box" data-correct="d" data-explain="تأكد من وجود إذن أو ترخيص لاستخدام الصورة."><p class="quiz-question">4. قبل استخدام صورة شخص، يجب أن...</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">أغيّر لونها</button><button class="quiz-option" data-value="b" type="button">أقصّها</button><button class="quiz-option" data-value="c" type="button">أضيف إطارًا</button><button class="quiz-option" data-value="d" type="button">أتحقق من الإذن والحقوق</button></div><div class="quiz-feedback"></div></div>
+        <div class="quiz-box" data-correct="b" data-explain="معاينة الهاتف تكشف مشاكل الحجم والقراءة."><p class="quiz-question">5. لماذا نعاين البوستر على الهاتف؟</p><div class="quiz-options"><button class="quiz-option" data-value="a" type="button">لزيادة عدد الألوان</button><button class="quiz-option" data-value="b" type="button">للتأكد من وضوح النص بالحجم الصغير</button><button class="quiz-option" data-value="c" type="button">لتغيير الموضوع</button><button class="quiz-option" data-value="d" type="button">لإخفاء المصدر</button></div><div class="quiz-feedback"></div></div>
+      </section>
+      <section id="questions" class="content-block reveal"><h2>أسئلة تدريبية</h2><button class="btn btn-outline reveal-answers-btn" data-action="reveal-answers" type="button">أظهر الإجابات</button><div class="qa-list"><div class="qa-item"><div class="qa-q"><span class="q-num">1.</span> ما أول خطوة في التصميم؟</div><div class="qa-a">تحديد الهدف والجمهور والرسالة الأساسية.</div></div><div class="qa-item"><div class="qa-q"><span class="q-num">2.</span> ما فائدة المساحة الفارغة؟</div><div class="qa-a">تريح العين وتبرز المحتوى المهم.</div></div><div class="qa-item"><div class="qa-q"><span class="q-num">3.</span> ما دور AI؟</div><div class="qa-a">اقتراح نصوص وصور وتخطيطات، مع بقاء المراجعة والقرار للمصمم.</div></div><div class="qa-item"><div class="qa-q"><span class="q-num">4.</span> ما الذي يجب مراجعته في النص العربي؟</div><div class="qa-a">الإملاء والمعنى والتواريخ وأي معلومات واقعية.</div></div><div class="qa-item"><div class="qa-q"><span class="q-num">5.</span> متى أستخدم التباين؟</div><div class="qa-a">لتمييز النص والعناصر المهمة عن الخلفية.</div></div><div class="qa-item"><div class="qa-q"><span class="q-num">6.</span> ما فائدة القوالب؟</div><div class="qa-a">تمنح نقطة بداية منظمة يمكن تخصيصها.</div></div><div class="qa-item"><div class="qa-q"><span class="q-num">7.</span> لماذا لا أملأ الصفحة؟</div><div class="qa-a">لأن كثرة العناصر تشتت الرسالة وتضعف القراءة.</div></div><div class="qa-item"><div class="qa-q"><span class="q-num">8.</span> كيف أتحقق من حقوق الصورة؟</div><div class="qa-a">أستخدم عنصرًا مرخصًا أو منشأً لي، وأتبع شروط الأداة.</div></div><div class="qa-item"><div class="qa-q"><span class="q-num">9.</span> ما الذي أراجعه قبل التصدير؟</div><div class="qa-a">القراءة، المحاذاة، المقاس، النصوص، ومصادر العناصر.</div></div><div class="qa-item"><div class="qa-q"><span class="q-num">10.</span> ما مخرجات المشروع؟</div><div class="qa-a">بوستر نهائي وشرح موجز لقرارات التصميم ومراجعات AI.</div></div></div></section>
+      <section id="resources" class="content-block reveal"><h2>مصادر إضافية</h2><div class="resource-links"><a class="resource-link" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><span class="rl-icon">🎨</span><span>Canva — أدوات التصميم</span></a><a class="resource-link" href="https://www.adobe.com/express/" target="_blank" rel="noopener noreferrer"><span class="rl-icon">✏️</span><span>Adobe Express</span></a><a class="resource-link" href="session-5.html"><span class="rl-icon">⬅️</span><span>الجلسة 5 — توليد الفيديو</span></a><a class="resource-link" href="session-7.html"><span class="rl-icon">➡️</span><span>الجلسة 7 — البرمجة بالذكاء الاصطناعي</span></a></div><div class="callout callout-note" style="margin-top:24px;"><div class="callout-title">خصوصيتك أولًا</div><p>استخدم الأدوات بإذن ولي أمرك، ولا ترفع صورًا أو بيانات خاصة.</p></div></section>
+    </div>
+  </div></main>
+  <div class="complete-bar"><div class="cert-progress"><span>تقدم الشهادة: <strong data-progress-text>0%</strong></span></div><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;"><a href="../pages/sessions.html" class="btn btn-outline">كل الجلسات</a><button class="btn btn-primary" data-action="complete-lesson" data-session="6">أكملت الجلسة — سجّل تقدمي</button></div></div>
+  <footer class="footer" role="contentinfo"><div class="container"><div class="footer-bottom"><span>&copy; 2026 Yeqeen Academy. جميع الحقوق محفوظة.</span><a href="../pages/contact.html">تواصل معنا</a></div></div></footer>
+  <script src="../js/script.js"></script>
+</body>
+</html>
